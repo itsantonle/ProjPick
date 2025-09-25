@@ -1,0 +1,9 @@
+join You center
+You: First  project of the week!
+You: So far its....
+- Easy peasy, living breezy!
+	[signal arg_type="dict" arg="{"conf_val":-5}"]
+- I want to go home!
+	[signal arg_type="dict" arg="{"time_val":-1}"]
+- No one can anticipate the storm that's coming
+	[signal arg_type="dict" arg="{"ener_val":20}"]

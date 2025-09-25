@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://doa756lte66hq"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_rewcd"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_7rm71"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_qyfir"]
+
+[sub_resource type="Resource" id="Resource_8kjdg"]
+script = ExtResource("1_rewcd")
+energy_val = 20
+conf_val = -15
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_oaigh"]
+script = ExtResource("2_7rm71")
+choice_text = "You map the tech ecosystem: asset scaffolding, trait triggers, branching logic, and QA rituals."
+cho_cons = SubResource("Resource_8kjdg")
+active = true
+
+[sub_resource type="Resource" id="Resource_gwnxk"]
+script = ExtResource("1_rewcd")
+energy_val = -20
+conf_val = 50
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_n33tk"]
+script = ExtResource("2_7rm71")
+choice_text = "You run the sync like a live fire drill. You surface blockers on the fly, reassign tasks, and push for speed. You force clarity through disruption."
+cho_cons = SubResource("Resource_gwnxk")
+active = true
+
+[sub_resource type="Resource" id="Resource_me7ko"]
+script = ExtResource("1_rewcd")
+energy_val = 13
+conf_val = 15
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_7nc6t"]
+script = ExtResource("2_7rm71")
+choice_text = "Step back and observe the dynamics before acting. (Tech Sync)"
+cho_cons = SubResource("Resource_me7ko")
+active = true
+
+[resource]
+script = ExtResource("3_qyfir")
+id = 47
+title = "Alignment or Entropy"
+spawn_day = 4
+spawn_time = 11
+deadline_day = 4
+deadline_time = 5
+description = "The sprint is in motion. Features are scoped, assets are flowing, and trait-driven logic is branching beautifully—but technical drift is creeping in. One dev is refactoring without documentation, another is blocked on asset scaffolding, and a third is unsure how trait triggers integrate with the new ChoiceButtonType. You’ve called a Tech Sync to recalibrate architecture, clarify ownership, and restore systemic trust. How you lead this moment will shape delivery velocity and modular resilience."
+collectible1 = 2
+collectible2 = 3
+givenup_collectible = 5
+choice1 = SubResource("Resource_oaigh")
+choice2 = SubResource("Resource_n33tk")
+choice3 = SubResource("Resource_7nc6t")

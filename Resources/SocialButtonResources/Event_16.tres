@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://dycxoyyh7n5ou"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_2kb0s"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_xcotd"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_ggub1"]
+
+[sub_resource type="Resource" id="Resource_bxbbr"]
+script = ExtResource("1_2kb0s")
+energy_val = 9
+conf_val = 4
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_i8kbi"]
+script = ExtResource("2_xcotd")
+choice_text = "Do you want to engage with Event 16?"
+cho_cons = SubResource("Resource_bxbbr")
+active = true
+
+[resource]
+script = ExtResource("3_ggub1")
+id = 16
+type = 1
+choice = SubResource("Resource_i8kbi")
+collectible = 8
+event_name = "Confusion Extraordinaire"
+event_description = "Chelsea’s disappearance left a crater. Tasks piled up. Dependencies broke. The backlog mutated into a monster. Adam’s fury is volcanic—emails, pings, passive-aggressive comments in every sync. The team’s morale is shredded. Everyone’s frustrated, but no one’s aligned. The confusion is no longer technical—it’s emotional.You don’t escalate. You listen."
+spawn_day = 3
+spawn_time = 18

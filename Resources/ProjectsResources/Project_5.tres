@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://bh3f3d6xdti3r"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_fmjbe"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_fmbhl"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_cgf1n"]
+
+[sub_resource type="Resource" id="Resource_5tibn"]
+script = ExtResource("1_fmjbe")
+energy_val = -40
+conf_val = -20
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_bpblu"]
+script = ExtResource("2_fmbhl")
+choice_text = "You take the most fragile module and rewrite it yourself over the weekend. You document every line, optimize every function, and present it as a proof of concept."
+cho_cons = SubResource("Resource_5tibn")
+active = true
+
+[sub_resource type="Resource" id="Resource_vbn1y"]
+script = ExtResource("1_fmjbe")
+energy_val = -15
+conf_val = 30
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_sdla1"]
+script = ExtResource("2_fmbhl")
+choice_text = "You support the team by refining existing ideas and present it to leadership as a risk mitigation strategy."
+cho_cons = SubResource("Resource_vbn1y")
+active = true
+
+[sub_resource type="Resource" id="Resource_e0nm3"]
+script = ExtResource("1_fmjbe")
+energy_val = 18
+conf_val = 6
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_nt2nc"]
+script = ExtResource("2_fmbhl")
+choice_text = "Step back and observe the dynamics before acting. (Refactor Sprint)"
+cho_cons = SubResource("Resource_e0nm3")
+active = true
+
+[resource]
+script = ExtResource("3_cgf1n")
+id = 5
+title = "Refactor Sprint Resistance"
+spawn_day = 0
+spawn_time = 15
+deadline_day = 0
+deadline_time = 11
+description = "You’ve proposed a refactor sprint to clean up legacy systems and modularize core logic before scaling. But the team is resistant. Some devs see it as a distraction from feature work. Others fear it’ll expose fragile code. Leadership is skeptical about the ROI. The sprint is at risk of being deprioritized—unless you can shift the narrative."
+collectible1 = 7
+collectible2 = 8
+givenup_collectible = 4
+choice1 = SubResource("Resource_bpblu")
+choice2 = SubResource("Resource_sdla1")
+choice3 = SubResource("Resource_nt2nc")

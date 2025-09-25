@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c5w738ygjjl2y"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_hc3d8"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_eodj8"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_f7rbj"]
+
+[sub_resource type="Resource" id="Resource_nyyvl"]
+script = ExtResource("1_hc3d8")
+energy_val = -30
+conf_val = 15
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_lq07q"]
+script = ExtResource("2_eodj8")
+choice_text = "You analyze the product’s interaction patterns and identify systemic accessibility gaps—repeated contrast failures, inconsistent ARIA roles, and navigation loops."
+cho_cons = SubResource("Resource_nyyvl")
+active = true
+
+[sub_resource type="Resource" id="Resource_vhah2"]
+script = ExtResource("1_hc3d8")
+energy_val = 20
+conf_val = 5
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_ciaxx"]
+script = ExtResource("2_eodj8")
+choice_text = "You build a targeted accessibility checklist tied to compliance standards  and user impact."
+cho_cons = SubResource("Resource_vhah2")
+active = true
+
+[sub_resource type="Resource" id="Resource_jj2jm"]
+script = ExtResource("1_hc3d8")
+energy_val = -18
+conf_val = -16
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_mysgq"]
+script = ExtResource("2_eodj8")
+choice_text = "Step back and observe the dynamics before acting. (Accessibility Review)"
+cho_cons = SubResource("Resource_jj2jm")
+active = true
+
+[resource]
+script = ExtResource("3_f7rbj")
+id = 13
+title = "Inclusion Under Pressure"
+spawn_day = 1
+spawn_time = 18
+deadline_day = 1
+deadline_time = 4
+description = "You’re conducting a final accessibility review before public release. The product technically works—but screen reader support is inconsistent, color contrast fails in key areas, and keyboard navigation is unreliable. Stakeholders are focused on launch velocity, and some devs see accessibility as “nice to have.” You know it’s non-negotiable—but how you lead will determine whether it’s prioritized or postponed."
+collectible1 = 5
+collectible2 = 0
+givenup_collectible = 7
+choice1 = SubResource("Resource_lq07q")
+choice2 = SubResource("Resource_ciaxx")
+choice3 = SubResource("Resource_mysgq")

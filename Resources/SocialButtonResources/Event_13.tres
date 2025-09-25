@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://cum516qjlbrbs"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_undtv"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_e00ep"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_o6tps"]
+
+[sub_resource type="Resource" id="Resource_ufn6y"]
+script = ExtResource("1_undtv")
+energy_val = 7
+conf_val = -7
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_iqymc"]
+script = ExtResource("2_e00ep")
+choice_text = "Do you want to engage with Event 13?"
+cho_cons = SubResource("Resource_ufn6y")
+active = true
+
+[resource]
+script = ExtResource("3_o6tps")
+id = 13
+type = 1
+choice = SubResource("Resource_iqymc")
+collectible = 2
+event_name = "No Confusion, No Hesitation"
+event_description = "Chelsea’s pride is legendary. She’s brilliant, erratic, and convinced she could rebuild the entire system in Python—solo, in a weekend. You didn’t flinch. You challenged her. One module. One session. No shortcuts.But you didn’t just code. You architected.While Chelsea dove into raw logic, you mapped the system.You're winning here, whether she likes it or not!"
+spawn_day = 2
+spawn_time = 10

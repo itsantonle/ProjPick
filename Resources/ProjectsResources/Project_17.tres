@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://ou4e8ykefyso"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_0f4hb"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_uys1f"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_mo3cr"]
+
+[sub_resource type="Resource" id="Resource_c78uu"]
+script = ExtResource("1_0f4hb")
+energy_val = -30
+conf_val = -10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_pi0qx"]
+script = ExtResource("2_uys1f")
+choice_text = "You map the creative pipeline: where ideas flowed, where they stalled, and where they fractured."
+cho_cons = SubResource("Resource_c78uu")
+active = true
+
+[sub_resource type="Resource" id="Resource_3648h"]
+script = ExtResource("1_0f4hb")
+energy_val = -5
+conf_val = -10
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_7j15b"]
+script = ExtResource("2_uys1f")
+choice_text = "You map the creative journey like a rhythm chart. You detect recurring motifs, tonal shifts, and emotional beats across the sprint."
+cho_cons = SubResource("Resource_3648h")
+active = true
+
+[sub_resource type="Resource" id="Resource_548yn"]
+script = ExtResource("1_0f4hb")
+energy_val = 16
+conf_val = 1
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_37wtc"]
+script = ExtResource("2_uys1f")
+choice_text = "Step back and observe the dynamics before acting. (Creative Debrief)"
+cho_cons = SubResource("Resource_548yn")
+active = true
+
+[resource]
+script = ExtResource("3_mo3cr")
+id = 17
+title = "What Did We Actually Make?"
+spawn_day = 1
+spawn_time = 10
+deadline_day = 2
+deadline_time = 16
+description = "The feature shipped. It works. But what did it mean? The team pushed through design pivots, narrative rewrites, and visual experiments. Some ideas landed. Others didn’t. You’re leading a Creative Debrief—not to assign blame, but to understand the emotional and artistic arc of the work. This isn’t just postmortem—it’s post-meaning."
+collectible1 = 2
+collectible2 = 5
+givenup_collectible = 7
+choice1 = SubResource("Resource_pi0qx")
+choice2 = SubResource("Resource_7j15b")
+choice3 = SubResource("Resource_37wtc")

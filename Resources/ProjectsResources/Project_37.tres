@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://d0836jgrr3dsj"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_s7nax"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_yvroi"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_ei1k8"]
+
+[sub_resource type="Resource" id="Resource_df21c"]
+script = ExtResource("1_s7nax")
+energy_val = 20
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_gqj0j"]
+script = ExtResource("2_yvroi")
+choice_text = "You highlight emotional beats, celebrate risk, and inspire the team to take pride in the work."
+cho_cons = SubResource("Resource_df21c")
+active = true
+
+[sub_resource type="Resource" id="Resource_hr33p"]
+script = ExtResource("1_s7nax")
+energy_val = 40
+conf_val = -10
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_ciy5i"]
+script = ExtResource("2_yvroi")
+choice_text = "You ask how the team feels about the feature—what moments they’re proud of, what feels unfinished"
+cho_cons = SubResource("Resource_hr33p")
+active = true
+
+[sub_resource type="Resource" id="Resource_hp2ce"]
+script = ExtResource("1_s7nax")
+energy_val = 0
+conf_val = 17
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_sckg7"]
+script = ExtResource("2_yvroi")
+choice_text = "Step back and observe the dynamics before acting. (Feature Showcase)"
+cho_cons = SubResource("Resource_hp2ce")
+active = true
+
+[resource]
+script = ExtResource("3_ei1k8")
+id = 37
+title = "Feature Showcase"
+spawn_day = 3
+spawn_time = 5
+deadline_day = 3
+deadline_time = 1
+description = "The team just wrapped a major feature—mechanically elegant, narratively rich, and technically ambitious. Now it’s time to present it. Stakeholders want clarity, players want delight, and the team wants recognition. You’ve scheduled a Feature Showcase to reveal the work, gather feedback, and set the tone for adoption. How you lead this moment will shape perception, momentum, and emotional payoff."
+collectible1 = 4
+collectible2 = 8
+givenup_collectible = 0
+choice1 = SubResource("Resource_gqj0j")
+choice2 = SubResource("Resource_ciy5i")
+choice3 = SubResource("Resource_sckg7")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://datvue4486a7"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_q0x3r"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_xtowg"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_ejpan"]
+
+[sub_resource type="Resource" id="Resource_lpx07"]
+script = ExtResource("1_q0x3r")
+energy_val = 0
+conf_val = 40
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_a2dhh"]
+script = ExtResource("2_xtowg")
+choice_text = "You surface blockers on the fly, assign fixes rapidly, and embrace disruption."
+cho_cons = SubResource("Resource_lpx07")
+active = true
+
+[sub_resource type="Resource" id="Resource_lkj6m"]
+script = ExtResource("1_q0x3r")
+energy_val = 30
+conf_val = -20
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_e6ckh"]
+script = ExtResource("2_xtowg")
+choice_text = "You ask how the sprint felt—what moments drained the team, what rituals felt safe."
+cho_cons = SubResource("Resource_lkj6m")
+active = true
+
+[sub_resource type="Resource" id="Resource_jqs6a"]
+script = ExtResource("1_q0x3r")
+energy_val = 2
+conf_val = -19
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_f8we6"]
+script = ExtResource("2_xtowg")
+choice_text = "Step back and observe the dynamics before acting. (Sprint Retrospective)"
+cho_cons = SubResource("Resource_jqs6a")
+active = true
+
+[resource]
+script = ExtResource("3_ejpan")
+id = 39
+title = "Sprint Retrospective"
+spawn_day = 3
+spawn_time = 2
+deadline_day = 4
+deadline_time = 21
+description = "The sprint is complete. Features shipped, bugs were squashed, and feedback rolled in. But beneath the surface, some tasks dragged, some rituals felt stale, and emotional fatigue crept in. You’ve scheduled a Sprint Retrospective to unpack what worked, what didn’t, and what needs redesign. How you lead this moment will shape team trust, future velocity, and emotional resilience."
+collectible1 = 3
+collectible2 = 8
+givenup_collectible = 4
+choice1 = SubResource("Resource_a2dhh")
+choice2 = SubResource("Resource_e6ckh")
+choice3 = SubResource("Resource_f8we6")

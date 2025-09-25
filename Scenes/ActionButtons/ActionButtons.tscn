@@ -1,0 +1,40 @@
+[gd_scene load_steps=3 format=3 uid="uid://dxptkoe2yyeho"]
+
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_8espf"]
+[ext_resource type="Texture2D" uid="uid://dck6dvmva8h0p" path="res://icon.svg" id="2_xqgmg"]
+
+[node name="ActionButtons" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 200)
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+theme = ExtResource("1_8espf")
+color = Color(0.0874383, 0.745697, 0.88492, 0.509804)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_8espf")
+
+[node name="Rest" type="TextureButton" parent="HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_xqgmg")
+
+[node name="Rest2" type="TextureButton" parent="HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_xqgmg")
+
+[node name="Socialize" type="TextureButton" parent="HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_xqgmg")
+
+[node name="Work" type="TextureButton" parent="HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_xqgmg")

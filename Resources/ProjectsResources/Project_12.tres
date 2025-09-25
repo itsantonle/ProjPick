@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://b7j1wntpw5hrw"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_0mcxc"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_xdmg7"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_xgrlm"]
+
+[sub_resource type="Resource" id="Resource_0gxmv"]
+script = ExtResource("1_0mcxc")
+energy_val = 10
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_8eimt"]
+script = ExtResource("2_xdmg7")
+choice_text = "You reframe the session around user impact. You ask: “What emotion should the player feel at this moment?”"
+cho_cons = SubResource("Resource_0gxmv")
+active = true
+
+[sub_resource type="Resource" id="Resource_rqbql"]
+script = ExtResource("1_0mcxc")
+energy_val = -10
+conf_val = -30
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_bdush"]
+script = ExtResource("2_xdmg7")
+choice_text = "You curate the moodboard yourself, refining every image, color palette, and reference. You annotate each choice with rationale and implementation notes."
+cho_cons = SubResource("Resource_rqbql")
+active = true
+
+[sub_resource type="Resource" id="Resource_i26jq"]
+script = ExtResource("1_0mcxc")
+energy_val = -16
+conf_val = -19
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_3b6xn"]
+script = ExtResource("2_xdmg7")
+choice_text = "Step back and observe the dynamics before acting. (Moodboard Session)"
+cho_cons = SubResource("Resource_i26jq")
+active = true
+
+[resource]
+script = ExtResource("3_xgrlm")
+id = 12
+title = "Vision Without Alignment"
+spawn_day = 1
+spawn_time = 21
+deadline_day = 1
+deadline_time = 17
+description = "You’ve gathered the team for a moodboard session to define the visual and emotional tone of a new feature. Designers are pulling references from wildly different genres. Narrative wants ambiguity; marketing wants clarity. Devs are worried about feasibility. The energy is high—but the direction is scattered. You need to guide the session toward a shared vision without killing creativity."
+collectible1 = 0
+collectible2 = 7
+givenup_collectible = 5
+choice1 = SubResource("Resource_8eimt")
+choice2 = SubResource("Resource_bdush")
+choice3 = SubResource("Resource_3b6xn")

@@ -1,0 +1,30 @@
+join You center
+[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+join Adam (Default) center
+set {Chars.Adam.talk_times} += 1.0
+You: You walk into the meeting room. Adam is already seated, eyebrows raised, sipping coffee like it’s popcorn.
+You: The UI mockup glows on screen. Half the features are missing. He looks mad... uh. ?
+- I am so sorry .
+	label confusion
+	update Adam (HoldingBack) [animation="Shake X"]
+	Adam: Looks like you're really having a hard time...  However will we pull this off?
+	You: I'm so sorry.
+	You: I'll do something about it right away.
+- (Point at random things on the screen and hope he gets confused) | [else="disable"]
+	[signal arg_type="dict" arg="{"conf_val":5}"]
+	set {Chars.Adam.affection} -= 1.0
+	Adam: -1 ❤︎ Adam
+	You: !!!
+	update Adam (Unimpressed) [animation="Shake X"]
+	Adam: ???
+	jump confusion
+- Relax it's all part of the jazz | [if {You.traits.charisma} >= 2.0] [else="disable" alt_text="You.... hesitate..  (Collect 2x CharismaticDisruption)"]
+	set {Chars.Adam.is_impressed} += 1.0
+	update Adam (Stressed) [animation="Tada"]
+	set {Chars.Adam.affection} += 2.0
+	[signal arg_type="dict" arg="{"conf_val":-10.0,"ener_val":10.0}"]
+	Adam: +2 ❤︎ Adam
+	You: You spin your laptop around like a magician revealing a rabbit. “Okay, so it’s not *done* done, but the bones are dancing.”
+	Adam: It's partially done...?
+	You: There's progress. Just trust in the process
+	Adam: .....

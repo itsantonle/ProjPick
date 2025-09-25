@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://cpksse8e4j344"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_u6j2m"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_6wkku"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_mj7wx"]
+
+[sub_resource type="Resource" id="Resource_0g0mi"]
+script = ExtResource("1_u6j2m")
+energy_val = -40
+conf_val = 20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_wnl5c"]
+script = ExtResource("2_6wkku")
+choice_text = "You take the most broken scene and rewrite it solo. You refine dialogue, restructure beats, and push updates without waiting for consensus."
+cho_cons = SubResource("Resource_0g0mi")
+active = true
+
+[sub_resource type="Resource" id="Resource_5ax18"]
+script = ExtResource("1_u6j2m")
+energy_val = -20
+conf_val = -10
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_sxqfu"]
+script = ExtResource("2_6wkku")
+choice_text = "You map the narrative architecture: branching logic, trait triggers, emotional pacing, and consequence scaffolding."
+cho_cons = SubResource("Resource_5ax18")
+active = true
+
+[sub_resource type="Resource" id="Resource_1x074"]
+script = ExtResource("1_u6j2m")
+energy_val = -19
+conf_val = 15
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_7jrhk"]
+script = ExtResource("2_6wkku")
+choice_text = "Step back and observe the dynamics before acting. (Narrative QA)"
+cho_cons = SubResource("Resource_1x074")
+active = true
+
+[resource]
+script = ExtResource("3_mj7wx")
+id = 45
+title = "Narrative QA"
+spawn_day = 4
+spawn_time = 15
+deadline_day = 4
+deadline_time = 12
+description = "The narrative system is implemented. Branches trigger, dialogue flows, and emotional arcs are in place. But something feels off—tone shifts mid-scene, trait triggers misfire, and some endings contradict earlier choices. You’ve called a Narrative QA pass to verify emotional fidelity, thematic cohesion, and branching logic. How you lead this moment will determine whether the story sings—or stumbles."
+collectible1 = 6
+collectible2 = 2
+givenup_collectible = 7
+choice1 = SubResource("Resource_wnl5c")
+choice2 = SubResource("Resource_sxqfu")
+choice3 = SubResource("Resource_7jrhk")

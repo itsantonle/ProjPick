@@ -1,0 +1,173 @@
+set {Chars.Jean.talk_times} += 1.0
+[signal arg_type="dict" arg="{"bg":"office"}"]
+join Jean center
+join You center
+You: This is the common set up.
+You: Jean and you see each other more these days.
+if {Chars.Jean.is_romance} == true:
+	update Jean (Blushing) [animation="Tada"]
+	Jean: She's been looking a bit red around you nowadays.
+	You: [i] Maybe you can invite her out by the end of the week to party?[/i]
+	[signal arg_type="dict" arg="{"ener_val":10}"]
+elif {Chars.Jean.affection} >= 6.0:
+	update Jean (Hopeful) [animation="Tada"]
+	Jean: She's looking a little more lively now, maybe she trusts you.
+	[signal arg_type="dict" arg="{"ener_val":10}"]
+else:
+	update Jean (Default)
+	Jean: Same old. She's still tense like clacking away on a keyboard.
+You: You decide maybe she needs a 'push'
+- Get a new job...
+	if {Chars.Jean.told_to_quit} >= 2.0:
+		update Jean (Annoyed) [animation="Shake X"]
+		You: [i] You feel like your poor choice of words has affected your relationship with Jean. [/i]
+		set {Chars.Jean.is_romance} = false
+		set {Chars.Jean.depleted} = true
+		Jean: Are you serious? !
+		Jean: ❤︎ Jean  is DEPLETED
+		set {Chars.Jean.affection} = -1.0
+		Jean: You've been telling me to quit so much
+		update Jean (Annoyed) [animation="Shake X"]
+		Jean: Fine then! I'm quiting by the end of this week!
+		set {Chars.Jean.quit_job} = true
+		leave Jean [animation="Slide Out Right"]
+		You: [i]Oops... [/i]
+		[signal arg_type="dict" arg="{"ener_val":-50}"]
+		[end_timeline]
+	elif {Chars.Jean.told_silence_not_answer} == true:
+		You: Maybe this job is... taking a toll on your mental health.
+		set {Chars.Adam.referred_to} += 1.0
+		You: I mean Adam isn't really making it easy for everyone
+		update Jean (Worried) [animation="Shake X"]
+		Jean: Do you really believe that...?
+		- Yes
+			if {Chars.Jean.affection} >= 6.0:
+				Jean: But... I mean I really don't [b] want [/b] to leave now.
+				if {Chars.Jean.is_romance} == true:
+					Jean: I mean.....
+					[wait time="1.0"]
+					update Jean (Blushing) [animation="Bounce"]
+					Jean: I have you now.
+					[wait time="1.0"]
+					update Jean (Hopeful) [animation="Bounce"]
+					Jean: I mean it's nice to have you around... I mean....
+					label climax
+					Jean: +10 ❤︎ Jean
+					set {Chars.Jean.affection} += 10.0
+					[signal arg_type="dict" arg="{"ener_val":20}"]
+					You: [i] You feel like you're about to make a big decision[/i]
+					[i] Note that choosing to spend Time with Jean in the weekend will lock you out from spending it with Adam or Chelsea instead. [/i]
+					- Do you want to party this weekend?
+						update Jean (Blushing) [animation="Bounce"]
+						Jean: Oh yeah! Definitely!
+						Jean: See you this weekend!
+						set {Chars.Jean.is_weekend_date} = true
+						[end_timeline]
+					- You're a good friend.
+						Jean: H-Hu?
+						update Jean (Happy) [animation="Bounce"]
+						Jean: Thanks...!
+						You: [i]You've chosen to remain friends with Jean [/i]
+						set {Chars.Jean.is_romance} = false
+						[end_timeline]
+				else:
+					Jean: You've been a really great friend to me.
+					Jean: I don't want to let you down by not being the best version of myself.
+					Jean: +3 ❤︎ Jean
+					set {Chars.Jean.affection} += 3.0
+					[signal arg_type="dict" arg="{"ener_val":20}"]
+			else:
+				update Jean (Default) [animation="Shake X"]
+				Jean: Well, I guess you're right.
+				Jean: I've been struggling a lot with this job.
+				update Jean (Happy) [animation="Shake X"]
+				[wait time="1.0"]
+				update Jean (Worried) [animation="Shake X"]
+				Jean: Thank you so much for considering my thoughts these past days....
+				update Jean (Blushing) [animation="Bounce"]
+				update Jean (Default) [animation="Shake X"]
+				leave Jean [animation="Slide Out Right"]
+				set {Chars.Jean.quit_job} = true
+				[signal arg_type="dict" arg="{"conf_val":-10}"]
+				[wait time="1.0"]
+				You: Hopefully you made the right decision?
+				[end_timeline]
+		- No
+			[signal arg_type="dict" arg="{"conf_val":-5}"]
+			update Jean (Hopeful) [animation="Bounce"]
+			Jean: Well.. I'm glad. I don't really want to leave this job y'know.
+	else:
+		update Jean (Worried) [animation="Shake X"]
+		You: You haven't been doing well here at all.
+		You: Maybe it's time for a new job?
+		Jean: Maybe...
+		Jean: I want to try at least...
+		[i]Jean doesn't seem to trust you enough to take your advice... [/i]
+		[end_timeline]
+- You're not broken...
+	You: You’re not broken. You’re just buffering. You’ve been carrying stress like it’s part of the job description.
+	if {Chars.Jean.affection} >= 5.0:
+		label relations
+		Jean: [i]Jean seems like she trusts you enough to open up[/i]
+		update Jean (Worried) [animation="Shake X"]
+		label scaredoffailing
+		Jean: I’ve been scared. Of failing. Of being seen. Of not being enough.
+		- You're enough for me | [if {Chars.Jean.is_romance} == true] [else="disable" alt_text="Your relationship with Jean is only platonic"]
+			update Jean (Blushing) [animation="Bounce"]
+			Jean: H-Huh??
+			Jean: She flusters like a red tomato, you can see her grin awkwardly.
+			Jean: She can't look at your in the eye anymore but she seems to acknowledge your words.
+			You: [i] Maybe you can invite her to the party this weekend? [/i]
+			jump climax
+		- You're enough for the team.
+			update Jean (Hopeful) [animation="Tada"]
+			Jean: +2 ❤︎ Jean
+			set {Chars.Jean.affection} += 2.0
+			[signal arg_type="dict" arg="{"ener_val":20}"]
+			Jean: Thank you. You've been having to deal with me so much.
+			Jean: I'll do my best.
+			You: Counting on it.
+			set {Chars.Jean.is_romance} = false
+			[end_timeline]
+	else:
+		You: You're not broken... Maybe you're just having a hard time?
+		update Jean (Worried) [animation="Shake X"]
+		Jean: Jean flinches. She looks like she wants to say something but does not trust to confide in you.
+		Jean: +2 ❤︎ Jean
+		set {Chars.Jean.affection} += 2.0
+		Jean: Y-Yeah.. I guess. I mean..
+		You: Huh?
+		Jean: I'll do my best.
+		[signal arg_type="dict" arg="{"ener_val":10.0}"]
+		[end_timeline]
+- Stop being a killjoy...
+	Jean: -2 ❤︎ Jean
+	set {Chars.Jean.affection} -= 2.0
+	You: Stop sulking all the time.
+	update Jean [animation="Shake X"]
+	Jean: H-Huh?
+	You: You're always killing the mood. Maybe it's affecting the performance of the team.
+	Jean: Oh.
+	- Tell her to stop overthinking
+		You: Just stop overthinking everything.
+		You: It'll do the team and me a favor.
+		update Jean (Worried) [animation="Shake X"]
+		Jean: She can't help herself and looks away. She looks like she's going to cry.
+		leave Jean [animation="Slide Out Right"]
+		Jean: ❤︎ Jean  is DEPLETED
+		set {Chars.Jean.affection} = -1.0
+		set {Chars.Jean.depleted} = true
+	- Tell her that she doesn't need to try that hard
+		You: You're a person, not a machine.
+		You: You don't need to overwork yourself over the little details.
+		You: Live.
+		if {Chars.Jean.affection} >= 6.0:
+			jump relations
+		else:
+			You: You notice she wants to say something else but...
+			Jean: Y-Yeah! I'll try my best.
+			update Jean (Happy) [animation="Bounce"]
+			Jean: Thank you.
+			Jean: +2 ❤︎ Jean
+			set {Chars.Jean.affection} += 2.0
+			[end_timeline]

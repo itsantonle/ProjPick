@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://d0ar0j2nncig6"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_n7gq5"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_2lvwp"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_2dxt8"]
+
+[sub_resource type="Resource" id="Resource_r4ol4"]
+script = ExtResource("1_n7gq5")
+energy_val = 10
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_r5kbx"]
+script = ExtResource("2_2lvwp")
+choice_text = "You share stories, celebrate risk, and inspire mentees to lead with vision. You turn growth into narrative"
+cho_cons = SubResource("Resource_r4ol4")
+active = true
+
+[sub_resource type="Resource" id="Resource_ohwal"]
+script = ExtResource("1_n7gq5")
+energy_val = 20
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_hn7a4"]
+script = ExtResource("2_2lvwp")
+choice_text = "You ask what each mentee needs—validation, challenge, clarity, rest. You guide the round toward healing and trust."
+cho_cons = SubResource("Resource_ohwal")
+active = true
+
+[sub_resource type="Resource" id="Resource_h8l1r"]
+script = ExtResource("1_n7gq5")
+energy_val = -13
+conf_val = -8
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_1f71j"]
+script = ExtResource("2_2lvwp")
+choice_text = "Step back and observe the dynamics before acting. (Mentorship Round)"
+cho_cons = SubResource("Resource_h8l1r")
+active = true
+
+[resource]
+script = ExtResource("3_2dxt8")
+id = 27
+title = "Mentorship Round"
+spawn_day = 2
+spawn_time = 8
+deadline_day = 2
+deadline_time = 2
+description = "You’ve scheduled a mentorship round—1:1s, feedback loops, and skill-sharing sessions. Some team members are thriving but want more challenge. Others are stuck, unsure how to grow. A few are quietly burning out. You’re not just offering advice—you’re shaping how the team learns, leads, and leans on each other. The way you guide this round will define creative trust and future velocity."
+collectible1 = 4
+collectible2 = 8
+givenup_collectible = 7
+choice1 = SubResource("Resource_r5kbx")
+choice2 = SubResource("Resource_hn7a4")
+choice3 = SubResource("Resource_1f71j")

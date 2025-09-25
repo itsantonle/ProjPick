@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://byrsd2x62haxt"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_p4qe0"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_n6elr"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_r1bvm"]
+
+[sub_resource type="Resource" id="Resource_0yfq7"]
+script = ExtResource("1_p4qe0")
+energy_val = -40
+conf_val = 20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_bqnq4"]
+script = ExtResource("2_n6elr")
+choice_text = "You take the most broken feature and fix it solo."
+cho_cons = SubResource("Resource_0yfq7")
+active = true
+
+[sub_resource type="Resource" id="Resource_3g2as"]
+script = ExtResource("1_p4qe0")
+energy_val = 10
+conf_val = -20
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_mwfg4"]
+script = ExtResource("2_n6elr")
+choice_text = "You align post-launch insights with roadmap goals, retention metrics, and stakeholder expectations."
+cho_cons = SubResource("Resource_3g2as")
+active = true
+
+[sub_resource type="Resource" id="Resource_1rfnr"]
+script = ExtResource("1_p4qe0")
+energy_val = 2
+conf_val = -9
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_gp1eo"]
+script = ExtResource("2_n6elr")
+choice_text = "Step back and observe the dynamics before acting. (Post-Launch Review)"
+cho_cons = SubResource("Resource_1rfnr")
+active = true
+
+[resource]
+script = ExtResource("3_r1bvm")
+id = 50
+title = "Post-Launch Review"
+spawn_day = 4
+spawn_time = 6
+deadline_day = 4
+deadline_time = 3
+description = "The game is live. Players are engaging, feedback is rolling in, and the team is decompressing. Some features delighted, others confused. A few bugs slipped through, and emotional bandwidth is low. You’ve scheduled a Post-Launch Review to unpack what landed, what missed, and what needs redesign. How you lead this moment will shape future velocity, team morale, and systemic resilience."
+collectible1 = 6
+collectible2 = 0
+givenup_collectible = 2
+choice1 = SubResource("Resource_bqnq4")
+choice2 = SubResource("Resource_mwfg4")
+choice3 = SubResource("Resource_gp1eo")

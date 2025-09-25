@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://bbv1ww2g46iud"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_15ghk"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_0yvps"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_a2spd"]
+
+[sub_resource type="Resource" id="Resource_xrexu"]
+script = ExtResource("1_15ghk")
+energy_val = 10
+conf_val = 10
+time_val = 3
+
+[sub_resource type="Resource" id="Resource_ro3rs"]
+script = ExtResource("2_0yvps")
+choice_text = "Do you want to engage with Event 7?"
+cho_cons = SubResource("Resource_xrexu")
+active = true
+
+[resource]
+script = ExtResource("3_a2spd")
+id = 7
+type = 1
+choice = SubResource("Resource_ro3rs")
+collectible = 5
+event_name = "The Bug's Life and Energy"
+event_description = "At first, it was just a tooltip glitch. Then a UI flicker. Then a crash on edge-case input. The bugs weren’t random—they were rhythmic. Like echoes of a deeper flaw pulsing through the system.You don’t panic. You observe.You trace the lifecycle:A refactor triggers a regressionA regression exposes a missing testA missing test reveals a fragile assumption"
+spawn_day = 1
+spawn_time = 21

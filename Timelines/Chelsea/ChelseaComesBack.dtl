@@ -1,0 +1,257 @@
+join Chelsea center
+[signal arg_type="dict" arg="{"bg":"office"}"]
+set {Chars.Chelsea.talk_times} += 1.0
+Chelsea: Chelsea walks in like nothing happened. No apology. No explanation. Just her usual swagger
+join Chelsea center [animation="Slide In Left"]
+Chelsea: She drops her bag, opens her laptop, and stare at you.
+update Chelsea center [animation="Shake X"]
+Chelsea: Not the team.
+Chelsea: You.
+if {Chars.Chelsea.stayed_at_cafe} == true:
+	update Chelsea (Unimpressed) [animation="Tada"]
+	Chelsea: [i]She seems like she appreciates you. Even if she doesn't say it. [/i]
+else:
+	update Chelsea (Anger) [animation="Shake X"]
+	Chelsea: [i]It's a look that's full of hate. [/i]
+	[signal arg_type="dict" arg="{"ener_val":-10}"]
+You: You choose to....
+- Welcome her with cautious optimism
+	set {Chars.Chelsea.affection} += 1.0
+	Chelsea: +1 ❤︎ Chelsea
+	You: Welcome back Chelsea
+	You: Glad to have you back on the team!
+	if {Chars.Chelsea.looked_for_attempts} >= 2.0:
+		update Chelsea (Smug) [animation="Tada"]
+		set {Chars.Chelsea.affection} += 1.0
+		Chelsea: +1 ❤︎ Chelsea
+		Chelsea: Yeah I figured I'd finally pop around after you had to look for me.
+		Chelsea: [i]Chelsea doesn't seem to want to say it but she seems to really appreciate it. [/i]
+	else:
+		update Chelsea (Anger) [animation="Shake X"]
+		Chelsea: Whatever.
+		Chelsea: I still have work here.
+	if {Chars.Chelsea.ratted_to_adam_times} >= 1:
+		update Chelsea (Anger) [animation="Shake X"]
+		set {Chars.Chelsea.affection} -= 1.0
+		Chelsea: -1 ❤︎ Chelsea
+		Chelsea: [b] Plus [/b]
+		Chelsea: Everyone probably already knows I"m coming back.
+		Chelsea: Thanks to you and Mr., Adam.
+	if {Chars.Chelsea.stayed_at_cafe} == true:
+		update Chelsea (Unimpressed) [animation="Shake X"]
+		Chelsea: Besides you've dealt with me enough already.
+		Chelsea: [i] She seems to really feel bad for what happened at the cafe [/i]
+	if {Chars.Chelsea.affection} >= 6.0:
+		update Chelsea (Unimpressed) [animation="Shake X"]
+		Chelsea: Her brows furrow but you can see a bit of a grin there
+		label whatdimiss
+		Chelsea: Yeah, Yeah. So.. What'd I miss?
+		- You missed everything.
+			Chelsea: Duh. Did Adam finally go amok?
+			if {Chars.Adam.referred_to} >= 2.0:
+				if {Chars.Adam.is_romance} == true:
+					update Chelsea (Smug) [animation="Shake X"]
+					Chelsea: I think you like him.
+					You: Wanna bet on that?
+					set {Chars.Adam.affection} += 1.0
+					Adam: +1 ❤︎ Adam
+				else:
+					Chelsea: You've really been taking advantage of using his name around here.
+					You: W-What?
+					Chelsea: Calm down on that behavior a bit, huh manager?
+					set {Chars.Adam.affection} -= 1.0
+					Adam: -1 ❤︎ Adam
+			You: No,  Adam hasn't gone amok. not yet. But very close to.
+			update Chelsea (Unimpressed) [animation="Shake X"]
+			Chelsea: How [b] unsurprising [/b]
+			if {Chars.Jean.affection} >= 6.0:
+				update Chelsea (Smug) [animation="Shake X"]
+				Chelsea: You and Jean really seem close now!
+				set {Chars.Adam.affection} += 1.0
+				if {Chars.Jean.is_romance} == true:
+					Chelsea: She's blushing like crazy around you dood!
+					You: Wow.
+					You: Keen eye observation Chelsea.
+					Chelsea: Yeah. She's a nice person.
+					update Chelsea (Anger) [animation="Shake X"]
+					[wait time="1.0"]
+					update Chelsea (Smug) [animation="Shake X"]
+					Chelsea: Don't hurt her ok?
+					set {Chars.Jean.affection} += 1.0
+					[signal arg_type="dict" arg="{"conf_val":-10}"]
+					Jean: +1 ❤︎ Jean
+					set {Chars.Chelsea.affection} += 1.0
+					Chelsea: +1 ❤︎ Chelsea
+				else:
+					Chelsea: That's good she's really been in a lot of pressure y'know.
+					update Chelsea (Smug) [animation="Shake X"]
+					Chelsea: good job, [wave]manager.[/wave]
+					set {Chars.Jean.affection} += 1.0
+					Jean: +1 ❤︎ Jean
+					set {Chars.Chelsea.affection} += 1.0
+					Chelsea: +1 ❤︎ Chelsea
+			You: So....
+			- It's really nice to have you back. | [if {Chars.Chelsea.affection} >= 6.0] [else="disable" alt_text="You should've tried to get closer to Chelsea"]
+				update Chelsea (Unimpressed) [animation="Shake X"]
+				Chelsea: Tch.
+				Chelsea: You already missed me that much.
+				- Yes | [if {Chars.Chelsea.affection} >= 6.0] [else="disable" alt_text="You need to be closer to Chelsea...."]
+					set {Chars.Chelsea.affection} += 1.0
+					Chelsea: +1 ❤︎ Chelsea
+					update Chelsea (Blush) [animation="Shake X"]
+					You: You could say that.
+					update Chelsea (Unimpressed) [animation="Shake X"]
+					Chelsea: Y-You're annoying.
+					Chelsea: You can see her flush and grin lightly.
+					label chelsea invtes you out
+					You: [i] You feel your relationship with Chelsea changing...[/i]
+					update Chelsea (Blush) [animation="Shake X"]
+					set {Chars.Chelsea.is_romance} = true
+					Chelsea: So uh...I have a little gig going on this weekend...
+					Chelsea: Maybe you want to come?
+					[i] You feel like you're about to make a big decision.[/i]
+					if {Chars.Jean.is_weekend_date} == true or {Chars.Adam.is_weekend_date} == true:
+						[i] You unfotunately already have plans with someone else  for the weekend.[/i]
+						jump ican'tspendweekend
+					else:
+						[i] Note that choosing to spend Time with Chelsea in the weekend will lock you out from spending it with Adam or Jean  instead. [/i]
+						jump reldecision
+					label reldecision
+					- Yes | [if {Chars.Jean.is_weekend_date} == false and {Chars.Adam.is_weekend_date} == false] [else="disable" alt_text="Youre already busy this weekend"]
+						update Chelsea (Happy) [animation="Shake X"]
+						Chelsea: [i]You've never expected to see that expression on her face. [/i]
+						Chelsea: Alright manager! I'll see you!
+						leave Chelsea [animation="Slide Out Right"]
+						Chelsea: [i]You try to reply but she's already zooming away. [/i]
+						You: Is she...? Embarassed?
+						set {Chars.Chelsea.is_weekend_date} = true
+						set {Chars.Chelsea.affection} += 10.0
+						Chelsea: +10 ❤︎ Chelsea
+						[end_timeline]
+					- Can't
+						label ican'tspendweekend
+						You: I can't.
+						You: I'm sorry.
+						if {Chars.Jean.is_weekend_date} == true or {Chars.Adam.is_weekend_date} == true:
+							You: I'm going somewhere with soemone this weekend.
+							label no worries
+							update Chelsea (Smug) [animation="Shake X"]
+							Chelsea: [b]Oh.[/b]
+							Chelsea: No worries. Yeah. It's totally fine.
+							You: [i] You can feel her disappointment but turn a blind eye. [/i]
+							set {Chars.Chelsea.affection} -= 2.0
+							Chelsea: -2 ❤︎ Chelsea
+							[signal arg_type="dict" arg="{"ener_val":-5.0}"]
+							[end_timeline]
+						else:
+							jump no worries
+				- No
+					set {Chars.Chelsea.affection} -= 1.0
+					Chelsea: -1 ❤︎ Chelsea
+					update Chelsea (Unimpressed) [animation="Shake X"]
+					Chelsea: Geez so defensive.
+					You: it's because....
+					jump fillmeout you traumatized me
+			- Don't run away next time.
+				update Chelsea (Smug) [animation="Shake X"]
+				Chelsea: No promises.
+				Chelsea: Despite that she grins.
+				if {Chars.Chelsea.affection} >= 6.0:
+					jump chelsea invtes you out
+		- You want me to fill you on that?
+			Chelsea: Huh? Giving me hands on treatment now?
+			You: It's because of...
+			label fillmeout you traumatized me
+			- You traumatized me
+				update Chelsea (Smug) [animation="Shake X"]
+				Chelsea: What? Never had someone bail on you.
+				You: Not in this setting!
+				update Chelsea (Unimpressed) [animation="Shake X"]
+				Chelsea (Unimpressed): Relax, manager.
+				update Chelsea (Smug) [animation="Shake X"]
+				Chelsea: I'm here now so....
+				set {Chars.Chelsea.affection} += 1.0
+				Chelsea: +1 ❤︎ Chelsea
+				if {Chars.Chelsea.affection} >= 6.0:
+					jump chelsea invtes you out
+			- I want to get to know you better
+				update Chelsea (Blush) [animation="Shake X"]
+				Chelsea: ....What?
+				Chelsea: The corner of her lips are twitching.
+				set {Chars.Chelsea.affection} += 1.0
+				Chelsea: +1 ❤︎ Chelsea
+				Chelsea: Whatever. Don't annoy me too much then.
+				- I won't.
+					Chelsea: She grins
+					Chelsea: Hmph.
+					if {Chars.Chelsea.affection} >= 6.0:
+						jump chelsea invtes you out
+					else:
+						[end_timeline]
+				- On the second thought...
+					update Chelsea (Unimpressed) [animation="Shake X"]
+					set {Chars.Chelsea.affection} -= 1.0
+					[signal arg_type="dict" arg="{"conf_val":5}"]
+					Chelsea: -1  ❤︎ Chelsea
+					Chelsea: Yeah figures...
+					Chelsea: Tch.
+					Chelsea: Anyways, Let's get this show on the road.
+					[end_timeline]
+	else:
+		update Chelsea (Unimpressed) [animation="Shake X"]
+		You: [i] Your relationship with Chelsea isn't as good as you thought [/i]
+		You: [i] She probably won't open up to you [/i]
+		Chelsea: Yeah whatever.
+		if {Chars.Chelsea.stayed_at_cafe} == false:
+			set {Chars.Chelsea.affection} -= 1.0
+			[signal arg_type="dict" arg="{"conf_val":5}"]
+			Chelsea: -1  ❤︎ Chelsea
+			Chelsea: She seems to still be really pissed with you for not staying.
+		You: You ignore her.
+		[end_timeline]
+- Challenge her with direct accountability
+	update Chelsea (Unimpressed) [animation="Shake X"]
+	You: Finally come around to work again?
+	if {Chars.Chelsea.stayed_at_cafe} == true:
+		update Chelsea (Smug) [animation="Shake X"]
+		Chelsea: Whatever. I thought I'd just check in.
+		Chelsea: Who knows? Adam might've already ended y'all.
+		You: Really now? Such a heroic act.
+		jump whatdimiss
+	else:
+		update Chelsea (Anger) [animation="Shake X"]
+		set {Chars.Chelsea.affection} -= 5.0
+		[signal arg_type="dict" arg="{"conf_val":5}"]
+		Chelsea: -5  ❤︎ Chelsea
+		Chelsea: She stiffens.
+		Chelsea: Her gaze hardens and she ignores you.
+		You: [i]Maybe you shoul've been kinder to her.[/i]
+		You: You think about how it won't work.
+		You: Better keep it civil....
+		[end_timeline]
+- Give her a goofy grin | [if {Chars.Chelsea.stayed_at_cafe} == true] [else="disable" alt_text="You should've stayed at the cafe..."]
+	Chelsea: She blinks at you
+	[wait time="1.0"]
+	update Chelsea (Smug) [animation="Shake X"]
+	Chelsea: What's wrong with your face?
+	- Nothing.
+		if {Chars.Chelsea.affection} >= 4.0:
+			Chelsea: You're so weird.
+			Chelsea: She grins
+			update Chelsea (Smug) [animation="Shake X"]
+			jump whatdimiss
+		else:
+			update Chelsea (Anger) [animation="Shake X"]
+			Chelsea: Well, fix it. It's creeping me out.
+			You: Yeah ok.
+			You: There's tension between you two. Maybe you could've done things differently in order to get her to open up.
+			[signal arg_type="dict" arg="{"conf_val":5}"]
+			[end_timeline]
+	- It's just really happy to see you.
+		set {Chars.Chelsea.affection} += 2.0
+		Chelsea: +2  ❤︎ Chelsea
+		You: I'm just really happy to see you back here again.
+		update Chelsea (Smug) [animation="Shake X"]
+		Chelsea: She grins.
+		Chelsea: Her face looks a bit goofy too.
+		jump whatdimiss

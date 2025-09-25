@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://gh1ex3no1jry"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_s5mx0"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_emn2g"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_wljgq"]
+
+[sub_resource type="Resource" id="Resource_qvh1t"]
+script = ExtResource("1_s5mx0")
+energy_val = -20
+conf_val = 30
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_dyuy4"]
+script = ExtResource("2_emn2g")
+choice_text = "You propose structural improvements—automation rituals, clearer ownership, and tool governance."
+cho_cons = SubResource("Resource_qvh1t")
+active = true
+
+[sub_resource type="Resource" id="Resource_h63ci"]
+script = ExtResource("1_s5mx0")
+energy_val = -45
+conf_val = -20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_0paeq"]
+script = ExtResource("2_emn2g")
+choice_text = "You rewrite templates, clean boards, and push updates.You lead by doing."
+cho_cons = SubResource("Resource_h63ci")
+active = true
+
+[sub_resource type="Resource" id="Resource_4w6uo"]
+script = ExtResource("1_s5mx0")
+energy_val = -14
+conf_val = -5
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_eo7re"]
+script = ExtResource("2_emn2g")
+choice_text = "Step back and observe the dynamics before acting. (Tooling Feedback)"
+cho_cons = SubResource("Resource_4w6uo")
+active = true
+
+[resource]
+script = ExtResource("3_wljgq")
+id = 31
+title = "Tooling Feedback"
+spawn_day = 3
+spawn_time = 23
+deadline_day = 3
+deadline_time = 19
+description = "The sprint is underway, but the tools are showing strain. Jira tickets are mislinked, Git branches are drifting, Discord threads are buried, and Linear feels out of sync with QA. Some team members are thriving in their setups, others are quietly frustrated. You’ve scheduled a Tooling Feedback round—and how you lead it will determine whether the stack evolves or calcifies."
+collectible1 = 2
+collectible2 = 6
+givenup_collectible = 0
+choice1 = SubResource("Resource_dyuy4")
+choice2 = SubResource("Resource_0paeq")
+choice3 = SubResource("Resource_eo7re")

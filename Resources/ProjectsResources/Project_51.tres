@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://bh81dnwbe5kvf"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_0j8iu"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_68yug"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_ayik1"]
+
+[sub_resource type="Resource" id="Resource_ch12h"]
+script = ExtResource("1_0j8iu")
+energy_val = 8
+conf_val = 7
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_g2kkn"]
+script = ExtResource("2_68yug")
+choice_text = "Take initiative and propose a bold new approach. (Team Morale Check)"
+cho_cons = SubResource("Resource_ch12h")
+active = true
+
+[sub_resource type="Resource" id="Resource_u6gw3"]
+script = ExtResource("1_0j8iu")
+energy_val = -13
+conf_val = 11
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_gxp7e"]
+script = ExtResource("2_68yug")
+choice_text = "Support the team by refining existing ideas. (Team Morale Check)"
+cho_cons = SubResource("Resource_u6gw3")
+active = true
+
+[sub_resource type="Resource" id="Resource_rfx3o"]
+script = ExtResource("1_0j8iu")
+energy_val = -17
+conf_val = -13
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_h35nw"]
+script = ExtResource("2_68yug")
+choice_text = "Step back and observe the dynamics before acting. (Team Morale Check)"
+cho_cons = SubResource("Resource_rfx3o")
+active = true
+
+[resource]
+script = ExtResource("3_ayik1")
+id = 51
+title = "Team Morale Check"
+spawn_day = 1
+spawn_time = 15
+deadline_day = 1
+deadline_time = 3
+description = "You're assigned to: Team Morale Check. Deliver something meaningful before the deadline."
+collectible1 = 5
+collectible2 = 3
+givenup_collectible = 0
+choice1 = SubResource("Resource_g2kkn")
+choice2 = SubResource("Resource_gxp7e")
+choice3 = SubResource("Resource_h35nw")

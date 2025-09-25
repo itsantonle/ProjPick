@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dreox5ql0stha"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_g21tj"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_fitcm"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_weare"]
+
+[sub_resource type="Resource" id="Resource_y05s5"]
+script = ExtResource("1_g21tj")
+energy_val = -10
+conf_val = 20
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_syrso"]
+script = ExtResource("2_fitcm")
+choice_text = "You decide to communicate and make certain decisions. "
+cho_cons = SubResource("Resource_y05s5")
+active = true
+
+[sub_resource type="Resource" id="Resource_c8l24"]
+script = ExtResource("1_g21tj")
+energy_val = 10
+conf_val = -50
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_f35ef"]
+script = ExtResource("2_fitcm")
+choice_text = "You step back and analyze the outputs. You identify recurring motifs, shared assumptions, and hidden structural overlaps across teams. You encourage creativity."
+cho_cons = SubResource("Resource_c8l24")
+active = true
+
+[sub_resource type="Resource" id="Resource_26sv2"]
+script = ExtResource("1_g21tj")
+energy_val = 12
+conf_val = -7
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_fftu5"]
+script = ExtResource("2_fitcm")
+choice_text = "Step back and observe the dynamics before acting. (Design Jam)"
+cho_cons = SubResource("Resource_26sv2")
+active = true
+
+[resource]
+script = ExtResource("3_weare")
+id = 6
+title = "Design Jam Drift"
+spawn_day = 0
+spawn_time = 13
+deadline_day = 1
+deadline_time = 21
+description = "You’ve kicked off a cross-functional Design Jam to prototype new UI/UX flows for an upcoming feature. The team is enthusiastic—but the outputs are chaotic. Designers are chasing aesthetics, devs are pushing feasibility, and product is focused on conversion metrics. Everyone’s working hard, but the ideas aren’t converging. The jam is drifting off course."
+collectible1 = 1
+collectible2 = 5
+givenup_collectible = 4
+choice1 = SubResource("Resource_syrso")
+choice2 = SubResource("Resource_f35ef")
+choice3 = SubResource("Resource_fftu5")

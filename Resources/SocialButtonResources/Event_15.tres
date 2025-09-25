@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://4ib5vco3xakv"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_f6fg6"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_do0xu"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_04t2n"]
+
+[sub_resource type="Resource" id="Resource_cjojj"]
+script = ExtResource("1_f6fg6")
+energy_val = 6
+conf_val = 3
+time_val = 2
+
+[sub_resource type="Resource" id="Resource_g86bh"]
+script = ExtResource("2_do0xu")
+choice_text = "Do you want to engage with Event 15?"
+cho_cons = SubResource("Resource_cjojj")
+active = true
+
+[resource]
+script = ExtResource("3_04t2n")
+id = 15
+type = 0
+choice = SubResource("Resource_g86bh")
+collectible = 1
+event_name = "Chelsea Fights and Runs"
+event_description = "Chelsea couldn’t take it. Your efficiency, your clarity, your trait-aligned scaffolding—it was too much. She snapped, threw shade, and bailed. Again. No message. No update. Just silence.But this time, you don’t wait. You act. It's time to pay her a visit and maybe find out what's going on from the internals... but where to search? "
+spawn_day = 3
+spawn_time = 20

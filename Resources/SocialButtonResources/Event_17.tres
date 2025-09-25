@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://b7efjp04y23fm"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_mwrsp"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_lohiy"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_j68ea"]
+
+[sub_resource type="Resource" id="Resource_er7hm"]
+script = ExtResource("1_mwrsp")
+energy_val = -1
+conf_val = 8
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_0vx20"]
+script = ExtResource("2_lohiy")
+choice_text = "Do you want to engage with Event 17?"
+cho_cons = SubResource("Resource_er7hm")
+active = true
+
+[resource]
+script = ExtResource("3_j68ea")
+id = 17
+type = 0
+choice = SubResource("Resource_0vx20")
+collectible = 4
+event_name = "Jean's Revolution"
+event_description = "You catch her during a sync. She’s mid-update, voice clipped, eyes tired. You interrupt—not rudely, but intentionally. And after that impromptu team-building... “Jean, pause. You sound like a spreadsheet trying to feel feelings.”She blinks. Then laughs. “That’s… weirdly accurate.”You lean in. “You’re not broken. You’re just buffering. You’ve been carrying stress like it’s part of the job description.”She shrugs. “I thought I had to. Everyone else seems fine.”\"No, here... let me...\" You attempt to change her mindset"
+spawn_day = 3
+spawn_time = 16

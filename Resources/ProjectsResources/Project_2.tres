@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dkbvdfof2vtpq"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_jnjsn"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_wnhwo"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_kpxkr"]
+
+[sub_resource type="Resource" id="Resource_5hkn6"]
+script = ExtResource("1_jnjsn")
+energy_val = -20
+conf_val = 5
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_elq4b"]
+script = ExtResource("2_wnhwo")
+choice_text = "You dive into the UI yourself, identifying inconsistencies and edge cases others missed."
+cho_cons = SubResource("Resource_5hkn6")
+active = true
+
+[sub_resource type="Resource" id="Resource_lrr0g"]
+script = ExtResource("1_jnjsn")
+energy_val = -5
+conf_val = 0
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_h7swx"]
+script = ExtResource("2_wnhwo")
+choice_text = "You step back and reframe the audit as part of a broader design system overhaul."
+cho_cons = SubResource("Resource_lrr0g")
+active = true
+
+[sub_resource type="Resource" id="Resource_7moee"]
+script = ExtResource("1_jnjsn")
+energy_val = -10
+conf_val = 2
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_0jsy4"]
+script = ExtResource("2_wnhwo")
+choice_text = "Step back and observe the dynamics before acting. (UI Audit)"
+cho_cons = SubResource("Resource_7moee")
+active = true
+
+[resource]
+script = ExtResource("3_kpxkr")
+id = 2
+title = "The UI Audit That No One Wants"
+spawn_day = 0
+spawn_time = 20
+deadline_day = 0
+deadline_time = 2
+description = "You’ve scheduled a UI audit to ensure accessibility and clarity before launch. But the design team is resistant—they feel the audit undermines their creative decisions. QA is frustrated by inconsistent feedback loops. The tension is subtle but real. If you push too hard, you risk alienating key contributors. If you do nothing, the product ships with usability flaws."
+collectible1 = 3
+collectible2 = 2
+givenup_collectible = 8
+choice1 = SubResource("Resource_elq4b")
+choice2 = SubResource("Resource_h7swx")
+choice3 = SubResource("Resource_0jsy4")

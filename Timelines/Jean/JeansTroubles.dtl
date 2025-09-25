@@ -1,0 +1,66 @@
+join You center
+[signal arg_type="dict" arg="{"bg":"office"}"]
+set {Chars.Jean.talk_times} += 1.0
+You: You find Jean at her desk, headphones in, eyes glazed over the terminal. The last bug fix was clean — but sterile. No comments. No context. No joy. No soul.
+join Jean (Worried) center [animation="Slide In Right"]
+You: Hey. That fix was solid. But... you okay?
+update Jean (Hopeful) [animation="Tada"]
+Jean: Jean blinks, then shrugs.
+Jean: I guess. Just tired. Everything feels... mechanical. I don't know.
+- You’re not a machine.
+	Jean: [i] Jean will remember this... [/i]
+	set {Chars.Jean.told_silence_not_answer} = true
+	set {Chars.Jean.affection} += 2.0
+	Jean: +2 ❤︎Jean
+	You: Jean, youre not a machine. You're the reason this project hasn't even collapsed
+	Jean: H-Huh? Really. I just wish I can do more.
+	update Jean (Happy) [animation="Tada"]
+	Jean: What if I try new ways?
+	- Yes
+		update Jean (Hopeful) [animation="Tada"]
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		You: New ways might present better ways
+		Jean: I just don't know... what to do...
+		You: How about...
+		jump advice
+	- No
+		update Jean (Worried) [animation="Shake X"]
+		[signal arg_type="dict" arg="{"ener_val":-5}"]
+		set {Chars.Jean.affection} -= 2.0
+		Jean: -2 ❤︎ Jean
+		You: No, there are tested and proven methods for a reason
+		Jean: R-Right...
+- Try harder.
+	You: You need to try harder, lose yourself in the work.
+	update Jean (Worried) [animation="Shake X"]
+	Jean: .... I guess..
+	You: If you're  so down about it, then try...
+	label advice
+	- Quitting the job
+		set {Chars.Jean.told_to_quit} += 1.0
+		Jean: [i] Jean will remember this... [/i]
+		You: Quit the job... I mean yeah... maybe it's doing more damage than help
+		update Jean (Worried) [animation="Shake X"]
+		Jean: But I really like this job...
+	- Trying a different approach
+		You: Try a different approach... If you keep doing the same thing it'll wear you out
+		update Jean (Hopeful) [animation="Tada"]
+		Jean: Y-Yeah! I've been... thinking-- about...
+		You: Go for it!
+	- Partying more often | [if {Chars.Jean.affection} >= 2.0] [else="disable" alt_text="Partying more often (Needs more affection)"]
+		[signal arg_type="dict" arg="{"onf_val":-5}"]
+		Jean: [i] Jean will remember this...[/i]
+		You: You should party more often!
+		set {Chars.Jean.told_to_party} += 1.0
+		Jean: Excuse me??
+		update Jean (Blushing) [animation="Bounce"]
+		You: Come party with me sometimes!
+		Jean: I-I guess...
+- Let’s pause.
+	set {Chars.Jean.affection} += 1.0
+	Jean: +1 ❤︎ Jean
+	You: Take a break. Relax.
+	update Jean (Worried) [animation="Shake X"]
+	Jean: I guess... I just don't know what to do... sometimes
+	You: Maybe you should try....
+	jump advice

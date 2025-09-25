@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://7u601t2h7tpw"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_irgfw"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_s12cm"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_a2kot"]
+
+[sub_resource type="Resource" id="Resource_46bhj"]
+script = ExtResource("1_irgfw")
+energy_val = 10
+conf_val = -1
+time_val = 3
+
+[sub_resource type="Resource" id="Resource_ia444"]
+script = ExtResource("2_s12cm")
+choice_text = "Do you want to engage with Event 10?"
+cho_cons = SubResource("Resource_46bhj")
+active = true
+
+[resource]
+script = ExtResource("3_a2kot")
+id = 10
+type = 0
+choice = SubResource("Resource_ia444")
+collectible = 6
+event_name = "Chelsea 's Pride"
+event_description = "Chelsea strolls in late—again. No apology, just a smirk. She drops her bag, opens her laptop, and says, “Honestly, I could rebuild this whole system in Python. Solo. In a weekend.”The room freezes. You raise an eyebrow. “Then prove it.”She laughs. “You want a showdown?”You nod. “One coding session. One system module. No help. No excuses. May the best woman—or man—win.”The challenge is set."
+spawn_day = 2
+spawn_time = 18

@@ -1,0 +1,58 @@
+join You center
+[signal arg_type="dict" arg="{"bg":"office"}"]
+set {Chars.Jean.talk_times} += 1.0
+join Jean (Worried) center [animation="Slide In Right"]
+Jean: Jean’s voice trembles, but she doesn’t stop
+Jean: I’ve been showing up, hitting deadlines, proposing plans… but inside, I’ve felt lost.
+Jean: I thought if I admitted it, I’d break the team’s momentum
+You: Jean....
+- Silence isn't the answer
+	if {Chars.Jean.told_silence_not_answer} == true:
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		update Jean (Hopeful) [animation="Tada"]
+		Jean: [i]Jean remembers how you've supported her in the past...[/i]
+		Jean: Yeah you told me that before...
+		jump figure
+	else:
+		Jean (Worried): Then what's the answer...?
+		jump figure
+- I told you, you can always just party it out | [if {Chars.Jean.told_to_party} >= 1.0] [else="disable" alt_text="You should've told Jean to party with you."]
+	set {Chars.Jean.told_to_party} += 1.0
+	[signal arg_type="dict" arg="{"conf_val":-5}"]
+	update Jean (Default)
+	Jean: Is... that really the only thing you could suggest.
+	jump figure
+- Maybe you shouldn't overthink this
+	Jean: Maybe.....
+	label figure
+	You: You'll figure it out...
+	- I trust you
+		update Jean (Hopeful) [animation="Tada"]
+		set {Chars.Jean.affection} += 2.0
+		Jean: +2 ❤︎ Jean
+		Jean: Thanks
+		Jean: That means a lot to me
+	- Or you'll just have to quit...
+		update Jean (Annoyed) [animation="Shake X"]
+		set {Chars.Jean.affection} -= -2.0
+		set {Chars.Jean.told_to_quit} += 1.0
+		Jean: -2 ❤︎ Jean
+		Jean: [i] Jean will remember this...[/i]
+		Jean: .....
+	- You have me...
+		update Jean (Blushing) [animation="Tada"]
+		Jean: What?
+		- You have me? | [if {Chars.Jean.affection} >= 4.0] [else="disable" alt_text="You have me? (Needs more affection)"]
+			[signal arg_type="dict" arg="{"conf_val":-10,"ener_val":30}"]
+			set {Chars.Jean.affection} += 2.0
+			set {Chars.Jean.is_romance} = true
+			You: [i] You feel like your relationship with Jean is changing...[/i]
+			Jean: +2 ❤︎ Jean
+			You: You have me...?
+			Jean: Uh...
+			update Jean (Hopeful) [animation="Shake X"]
+			Jean: Thanks...?
+		- Nothing....
+			update Jean (Worried) [animation="Shake X"]
+			You: Nothing.
+			Jean: Oh.

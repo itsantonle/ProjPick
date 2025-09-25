@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://ccmutgslmdsvh"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_2b6tn"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_h3y7f"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_sxy6n"]
+
+[sub_resource type="Resource" id="Resource_v87un"]
+script = ExtResource("1_2b6tn")
+energy_val = -20
+conf_val = -10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_gvcq5"]
+script = ExtResource("2_h3y7f")
+choice_text = "You map the Live Ops pipeline: content creation, QA cycles, deployment rituals, and feedback loops."
+cho_cons = SubResource("Resource_v87un")
+active = true
+
+[sub_resource type="Resource" id="Resource_kjkhn"]
+script = ExtResource("1_2b6tn")
+energy_val = -20
+conf_val = -10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_c52o4"]
+script = ExtResource("2_h3y7f")
+choice_text = "You detect recurring Live Ops friction—missed deadlines, patch regressions, and player confusion."
+cho_cons = SubResource("Resource_kjkhn")
+active = true
+
+[sub_resource type="Resource" id="Resource_01s31"]
+script = ExtResource("1_2b6tn")
+energy_val = 10
+conf_val = -11
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_erllt"]
+script = ExtResource("2_h3y7f")
+choice_text = "Step back and observe the dynamics before acting. (Live Ops Planning)"
+cho_cons = SubResource("Resource_01s31")
+active = true
+
+[resource]
+script = ExtResource("3_sxy6n")
+id = 33
+title = "Live Ops Planning"
+spawn_day = 3
+spawn_time = 16
+deadline_day = 3
+deadline_time = 11
+description = "The core game is live. Players are engaging, but momentum is fragile. You’ve got seasonal content, timed events, bug fixes, and community feedback piling up. Marketing wants visibility, QA wants stability, and the team wants breathing room. You’ve proposed a Live Ops Planning sprint—and how you lead it will determine whether the experience feels alive or reactive."
+collectible1 = 2
+collectible2 = 5
+givenup_collectible = 1
+choice1 = SubResource("Resource_gvcq5")
+choice2 = SubResource("Resource_c52o4")
+choice3 = SubResource("Resource_erllt")

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TaskItemResource" load_steps=2 format=3 uid="uid://e172fjhp4qf0"]
+
+[ext_resource type="Script" uid="uid://cv06h25ghbu1b" path="res://Classes/TaskItemResource.gd" id="1_6yejl"]
+
+[resource]
+script = ExtResource("1_6yejl")
+spawn_day = 1
+type = 1
+description = "Finish projects to progress."
+amount = 12
+collectible = 4
+event = 1
+char = 3

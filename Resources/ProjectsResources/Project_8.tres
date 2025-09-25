@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://cyp1lasw6y5b0"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_vp23q"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_g347q"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_fna1b"]
+
+[sub_resource type="Resource" id="Resource_f6m3p"]
+script = ExtResource("1_vp23q")
+energy_val = -40
+conf_val = 20
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_mr0y8"]
+script = ExtResource("2_g347q")
+choice_text = "You assign yourself the top 10 bugs and knock them out solo. You don’t wait for consensus"
+cho_cons = SubResource("Resource_f6m3p")
+active = true
+
+[sub_resource type="Resource" id="Resource_auhqf"]
+script = ExtResource("1_vp23q")
+energy_val = -20
+conf_val = -20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_c24mk"]
+script = ExtResource("2_g347q")
+choice_text = "You reframe the QA round as a “final polish preview” and present the build with storytelling flair."
+cho_cons = SubResource("Resource_auhqf")
+active = true
+
+[sub_resource type="Resource" id="Resource_chv3f"]
+script = ExtResource("1_vp23q")
+energy_val = -4
+conf_val = 20
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_6xbe1"]
+script = ExtResource("2_g347q")
+choice_text = "Step back and observe the dynamics before acting. (QA Round)"
+cho_cons = SubResource("Resource_chv3f")
+active = true
+
+[resource]
+script = ExtResource("3_fna1b")
+id = 8
+title = "QA Round: The Flawless Pass"
+spawn_day = 0
+spawn_time = 9
+deadline_day = 1
+deadline_time = 18
+description = "It’s the final QA round before release. The build is stable, but not perfect. QA has flagged subtle animation glitches, inconsistent tooltip behavior, and rare edge-case bugs that only show up under specific conditions. The team is ready to ship—but you know the client expects polish. You have one last chance to ensure the build passes with zero regressions."
+collectible1 = 6
+collectible2 = 4
+givenup_collectible = 7
+choice1 = SubResource("Resource_mr0y8")
+choice2 = SubResource("Resource_c24mk")
+choice3 = SubResource("Resource_6xbe1")

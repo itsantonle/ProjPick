@@ -1,0 +1,67 @@
+join Chelsea (Default) center [animation="Slide In Left"]
+[signal arg_type="dict" arg="{"bg":"office"}"]
+set {Chars.Chelsea.talk_times} += 1.0
+Chelsea: Chelsea strolls in late again, no apology, just a smirk
+join You center
+Chelsea: Chelsea drops her bag like it’s a mic.
+update Chelsea (Smug) [animation="Shake X"]
+Chelsea: Honestly, I could rebuild this whole system in Python. Solo. In a weekend.
+You: You raise an eyebrow.
+You: Then prove it.
+update Chelsea (Anger) [animation="Shake X"]
+[wait time="1.0"]
+update Chelsea (Smug) [animation="Tada"]
+Chelsea: You want a show down?
+You: You....
+- Smirk and accept with a swagger | [if {You.traits.charisma} >= 3.0] [else="disable" alt_text="You... hesitate (Need to collect x3 CharismaticDisruption"]
+	[signal arg_type="dict" arg="{"conf_val":-10.0}"]
+	You: [i] You feel like Chelsea has become a good rival...[/i]
+	set {Chars.Chelsea.affection} += 2.0
+	Chelsea: +2 ❤︎ Chelsea
+	You: Yeah, sure. One on one.  No help. No excuses, no friendly LLM
+	Chelsea: Hah? You think I need AI to get things done, project manager?
+	update Chelsea (Unimpressed) [animation="Tada"]
+	- Yeah, you're lame.
+		set {Chars.Chelsea.affection} -= 2.0
+		set {Chars.Chelsea.told_lame} += 1.0
+		Chelsea: -2 ❤︎ Chelsea
+		update Chelsea (Anger) [animation="Shake X"]
+		Chelsea: Real mature talk for a project lead.
+		You: Just hitting  you where it hurts.
+	- What do you think?
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		update Chelsea (Smug) [animation="Shake X"]
+		Chelsea: Tch.
+		Chelsea: [i] She doesn't seem to be mad at you...[/i]
+- Raise the stake with a twist
+	set {Chars.Chelsea.called_slow} += 1.0
+	set {Chars.Chelsea.affection} -= 1.0
+	[signal arg_type="dict" arg="{"ener_val":-2}"]
+	You: Bring it on! I'm not the slow one with a fat ego.
+	Chelsea: -1 ❤︎ Chelsea
+	update Chelsea (Anger) [animation="Shake X"]
+	if {Chars.Chelsea.called_slow} >= 2.0:
+		Chelsea: Why you little....
+		update Chelsea (Anger) [animation="Shake X"]
+		if {Chars.Chelsea.ratted_to_adam_times} >= 1.0:
+			Chelsea: [i] She remembers how you ratted her out to Adam [/i]
+			Chelsea: -1 ❤︎ Chelsea
+			set {Chars.Chelsea.affection} -= 1.0
+			Chelsea: [wave][b]Corporate Guinea Pig.[/b] [/wave]
+			[end_timeline]
+		else:
+			Chelsea: Confident son of a gun...
+			update Chelsea (Smug) [animation="Shake X"]
+			Chelsea: I'll get you for this.
+			[end_timeline]
+	else:
+		Chelsea: So that's how you really are.
+		You: Not even the worst part of me.
+- Mock the challenge but prepare secretly
+	[signal arg_type="dict" arg="{"ener_val":10}"]
+	You: Pft. That's for babies.
+	Chelsea: + 1❤︎ Chelsea
+	set {Chars.Chelsea.affection} += 1.0
+	You: I won't waste my time with pointless challenges.
+	update Chelsea (Smug) [animation="Tada"]
+	Chelsea: Right, mousey on to your corner then 'manager'. I don't need you nagging.

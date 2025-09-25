@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://ch7nvehmaf6s6"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_h18or"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_hl0ho"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_xi5ms"]
+
+[sub_resource type="Resource" id="Resource_r3ybw"]
+script = ExtResource("1_h18or")
+energy_val = -20
+conf_val = 10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_8waxi"]
+script = ExtResource("2_hl0ho")
+choice_text = "You define the jam agenda: blockers, rituals, and tool friction. You assign facilitators, publish a summary"
+cho_cons = SubResource("Resource_r3ybw")
+active = true
+
+[sub_resource type="Resource" id="Resource_grya1"]
+script = ExtResource("1_h18or")
+energy_val = -10
+conf_val = -15
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_adqhj"]
+script = ExtResource("2_hl0ho")
+choice_text = "You audit every board, every tag, and every ritual. You document inconsistencies and polish the system until it gleams."
+cho_cons = SubResource("Resource_grya1")
+active = true
+
+[sub_resource type="Resource" id="Resource_jl5qn"]
+script = ExtResource("1_h18or")
+energy_val = 16
+conf_val = 1
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_p7gar"]
+script = ExtResource("2_hl0ho")
+choice_text = "Step back and observe the dynamics before acting. (Workflow Jam)"
+cho_cons = SubResource("Resource_jl5qn")
+active = true
+
+[resource]
+script = ExtResource("3_xi5ms")
+id = 38
+title = "Workflow Jam"
+spawn_day = 3
+spawn_time = 3
+deadline_day = 4
+deadline_time = 21
+description = "The team is delivering—but velocity feels uneven. Some tasks stall in review, others bounce between tools, and a few are quietly dropped. Meetings feel bloated, rituals feel stale, and emotional fatigue is creeping in. You’ve called a Workflow Jam to diagnose and redesign how the team works. How you lead this moment will determine whether collaboration evolves—or calcifies."
+collectible1 = 1
+collectible2 = 7
+givenup_collectible = 8
+choice1 = SubResource("Resource_8waxi")
+choice2 = SubResource("Resource_adqhj")
+choice3 = SubResource("Resource_p7gar")

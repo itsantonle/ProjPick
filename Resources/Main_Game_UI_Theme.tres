@@ -1,0 +1,21 @@
+[gd_resource type="Theme" load_steps=4 format=3 uid="uid://ddnufj5ud4mso"]
+
+[ext_resource type="FontFile" uid="uid://dqhwpttjjoqtp" path="res://Assets/Fonts/IBMPlexSans-VariableFont_wdth,wght.ttf" id="1_1o4qa"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jx4dx"]
+bg_color = Color(0.0625696, 0.388336, 0.401123, 1)
+shadow_color = Color(0, 0, 0, 0.686275)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1o4qa"]
+bg_color = Color(6.73831e-06, 0.720066, 0.885877, 1)
+
+[resource]
+HBoxContainer/constants/separation = 20
+MarginContainer/constants/margin_left = 24
+MarginContainer/constants/margin_right = 24
+MarginContainer/constants/margin_top = 24
+ProgressBar/colors/font_color = Color(1, 1, 1, 1)
+ProgressBar/fonts/font = ExtResource("1_1o4qa")
+ProgressBar/styles/background = SubResource("StyleBoxFlat_jx4dx")
+ProgressBar/styles/fill = SubResource("StyleBoxFlat_1o4qa")
+RichTextLabel/font_sizes/normal_font_size = 34

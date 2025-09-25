@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dhbpa41y6etd5"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_xrd8g"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_yfcbg"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_foo6h"]
+
+[sub_resource type="Resource" id="Resource_druwo"]
+script = ExtResource("1_xrd8g")
+energy_val = -30
+conf_val = -10
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_fj8b0"]
+script = ExtResource("2_yfcbg")
+choice_text = "You prioritize profiling targets by player impact, device coverage, and stakeholder visibility."
+cho_cons = SubResource("Resource_druwo")
+active = true
+
+[sub_resource type="Resource" id="Resource_hxor8"]
+script = ExtResource("1_xrd8g")
+energy_val = -20
+conf_val = 0
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_aoany"]
+script = ExtResource("2_yfcbg")
+choice_text = "You audit every frame, every allocation, and every thread. You document inconsistencies and polish the runtime until it gleams"
+cho_cons = SubResource("Resource_hxor8")
+active = true
+
+[sub_resource type="Resource" id="Resource_ef8nj"]
+script = ExtResource("1_xrd8g")
+energy_val = 20
+conf_val = 19
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_fso32"]
+script = ExtResource("2_yfcbg")
+choice_text = "Step back and observe the dynamics before acting. (Performance Profiling)"
+cho_cons = SubResource("Resource_ef8nj")
+active = true
+
+[resource]
+script = ExtResource("3_foo6h")
+id = 41
+title = "Bottleneck or Breakthrough"
+spawn_day = 4
+spawn_time = 24
+deadline_day = 4
+deadline_time = 22
+description = "The build is feature-complete, but performance is drifting. Frame rates dip during transitions, memory spikes on asset load, and input latency creeps in under stress. QA flagged inconsistencies across devices, and telemetry shows player drop-off in high-load zones. You’ve called for a Performance Profiling sprint to diagnose and optimize. How you lead this moment will determine whether the system evolves—or erodes."
+collectible1 = 0
+collectible2 = 7
+givenup_collectible = 2
+choice1 = SubResource("Resource_fj8b0")
+choice2 = SubResource("Resource_aoany")
+choice3 = SubResource("Resource_fso32")

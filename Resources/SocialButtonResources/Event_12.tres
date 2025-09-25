@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://ch7tv0c6hdyp"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_c47uu"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_3lbuu"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_01c0r"]
+
+[sub_resource type="Resource" id="Resource_nxmrg"]
+script = ExtResource("1_c47uu")
+energy_val = -9
+conf_val = -9
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_nkxar"]
+script = ExtResource("2_3lbuu")
+choice_text = "Do you want to engage with Event 12?"
+cho_cons = SubResource("Resource_nxmrg")
+active = true
+
+[resource]
+script = ExtResource("3_01c0r")
+id = 12
+type = 1
+choice = SubResource("Resource_nkxar")
+collectible = 7
+event_name = "Morale Energy Crash"
+event_description = "Adam’s pressure has been relentless. Every sync is a barrage of snark, every request a demand wrapped in urgency. The team’s energy is gone. Confidence has flatlined. Even the most resilient members are showing signs of burnout.You don’t rally the team with pep talks. You don’t ask for permission. You retreat into the system.You open the architecture. You trace every flaw, every inefficiency, every emotional leak in the workflow. You rebuild the scaffolding—modular, trait-aligned, emotionally buffered."
+spawn_day = 2
+spawn_time = 10

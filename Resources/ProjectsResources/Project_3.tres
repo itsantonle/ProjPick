@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://cdf8xuc673sbp"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_8roh1"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_tn415"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_1pnup"]
+
+[sub_resource type="Resource" id="Resource_can2y"]
+script = ExtResource("1_8roh1")
+energy_val = -30
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_ykshn"]
+script = ExtResource("2_tn415")
+choice_text = "You take the script and rewrite key scenes yourself. You refine every line, every trigger, every beat. It’s flawless—but it’s a solo grind."
+cho_cons = SubResource("Resource_can2y")
+active = true
+
+[sub_resource type="Resource" id="Resource_vglp1"]
+script = ExtResource("1_8roh1")
+energy_val = -10
+conf_val = 30
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_8em51"]
+script = ExtResource("2_tn415")
+choice_text = "You ignore the narrative misalignment and focus on shipping. You push the team to deliver the current build, trusting that post-launch patches will fix the story."
+cho_cons = SubResource("Resource_vglp1")
+active = true
+
+[sub_resource type="Resource" id="Resource_6x6nm"]
+script = ExtResource("1_8roh1")
+energy_val = 11
+conf_val = 6
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_5q0ht"]
+script = ExtResource("2_tn415")
+choice_text = "Step back and observe the dynamics before acting. (Narrative Sync)"
+cho_cons = SubResource("Resource_6x6nm")
+active = true
+
+[resource]
+script = ExtResource("3_1pnup")
+id = 3
+title = "Narrative Sync Breakdown"
+spawn_day = 0
+spawn_time = 19
+deadline_day = 1
+deadline_time = 21
+description = "Your team is preparing a milestone build for a story-driven game. The branching dialogue, trait triggers, and emotional arcs are all in place—but something feels off. Players are reporting tonal inconsistencies and unclear motivations. The writers blame the implementation. The devs blame the script. QA is stuck in the middle. You need to realign the narrative flow without derailing the sprint."
+collectible1 = 7
+collectible2 = 6
+givenup_collectible = 5
+choice1 = SubResource("Resource_ykshn")
+choice2 = SubResource("Resource_8em51")
+choice3 = SubResource("Resource_5q0ht")

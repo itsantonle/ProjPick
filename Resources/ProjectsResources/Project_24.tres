@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://bkort08v42s5a"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_aahy0"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_r7btb"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_aga06"]
+
+[sub_resource type="Resource" id="Resource_73gv7"]
+script = ExtResource("1_aahy0")
+energy_val = -30
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_6m7xo"]
+script = ExtResource("2_r7btb")
+choice_text = "You define the refinement scope: which flows to polish, which screens to audit, and who owns what."
+cho_cons = SubResource("Resource_73gv7")
+active = true
+
+[sub_resource type="Resource" id="Resource_6fidg"]
+script = ExtResource("1_aahy0")
+energy_val = -40
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_j7kp2"]
+script = ExtResource("2_r7btb")
+choice_text = "You audit every tooltip, transition, and microinteraction. You document inconsistencies and polish the experience until it gleams."
+cho_cons = SubResource("Resource_6fidg")
+active = true
+
+[sub_resource type="Resource" id="Resource_1g42o"]
+script = ExtResource("1_aahy0")
+energy_val = -19
+conf_val = 4
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_j5l48"]
+script = ExtResource("2_r7btb")
+choice_text = "Step back and observe the dynamics before acting. (UX Refinement)"
+cho_cons = SubResource("Resource_1g42o")
+active = true
+
+[resource]
+script = ExtResource("3_aga06")
+id = 24
+title = "UX Refinement"
+spawn_day = 2
+spawn_time = 15
+deadline_day = 3
+deadline_time = 22
+description = "The core features are implemented, but the experience still feels rough. Tooltips are inconsistent, transitions are abrupt, and players are missing key affordances. Feedback shows confusion in onboarding, drop-off in mid-flow, and frustration in edge cases. You’ve proposed a UX Refinement sprint—and how you lead it will determine whether the product feels intuitive or forgettable."
+collectible1 = 1
+collectible2 = 7
+givenup_collectible = 6
+choice1 = SubResource("Resource_6m7xo")
+choice2 = SubResource("Resource_j7kp2")
+choice3 = SubResource("Resource_j5l48")

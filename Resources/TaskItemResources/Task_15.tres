@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TaskItemResource" load_steps=2 format=3 uid="uid://c8wsbm6si6c0m"]
+
+[ext_resource type="Script" uid="uid://cv06h25ghbu1b" path="res://Classes/TaskItemResource.gd" id="1_c73e2"]
+
+[resource]
+script = ExtResource("1_c73e2")
+spawn_day = 4
+type = 1
+description = "Build relationships through tasks."
+amount = 30
+collectible = 5
+event = 1
+char = 1

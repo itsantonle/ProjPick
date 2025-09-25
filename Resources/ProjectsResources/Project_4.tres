@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c3hopem42w8hp"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_yd7lj"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_6b8xu"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_tedxs"]
+
+[sub_resource type="Resource" id="Resource_rkhwu"]
+script = ExtResource("1_yd7lj")
+energy_val = -15
+conf_val = 20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_523u7"]
+script = ExtResource("2_6b8xu")
+choice_text = "You organize a rapid-fire triage session, inviting the team to swarm the backlog. You assign tasks on the fly, prioritize by impact, and push for speed over polish. "
+cho_cons = SubResource("Resource_rkhwu")
+active = true
+
+[sub_resource type="Resource" id="Resource_a1erd"]
+script = ExtResource("1_yd7lj")
+energy_val = -40
+conf_val = 0
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_1ka41"]
+script = ExtResource("2_6b8xu")
+choice_text = "You pause the Bug Bash and propose a short delay to restructure the sprint. You identify root causes and build a roadmap that prioritizes systemic fixes over patchwork."
+cho_cons = SubResource("Resource_a1erd")
+active = true
+
+[sub_resource type="Resource" id="Resource_nt7bo"]
+script = ExtResource("1_yd7lj")
+energy_val = -13
+conf_val = 17
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_ebk33"]
+script = ExtResource("2_6b8xu")
+choice_text = "Step back and observe the dynamics before acting. (Bug Bash)"
+cho_cons = SubResource("Resource_nt7bo")
+active = true
+
+[resource]
+script = ExtResource("3_tedxs")
+id = 4
+title = "Bug Bash Burnout"
+spawn_day = 0
+spawn_time = 16
+deadline_day = 0
+deadline_time = 1
+description = "It’s the final Bug Bash before release. QA has flagged dozens of edge cases, and the team is stretched thin. Some bugs are minor visual glitches; others are deep logic flaws. The backlog is growing, and no one wants to own the mess. The sprint lead is overwhelmed, and the team’s motivation is fading. You need to restore momentum and get the build stable—fast."
+collectible1 = 3
+collectible2 = 2
+givenup_collectible = 6
+choice1 = SubResource("Resource_523u7")
+choice2 = SubResource("Resource_1ka41")
+choice3 = SubResource("Resource_ebk33")

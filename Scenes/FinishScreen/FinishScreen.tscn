@@ -1,0 +1,130 @@
+[gd_scene load_steps=9 format=3 uid="uid://b77vw26sa1b3i"]
+
+[ext_resource type="Script" uid="uid://claxradeu4pd0" path="res://Scenes/FinishScreen/FinishScreen.gd" id="1_1ogvh"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="1_hvc51"]
+[ext_resource type="PackedScene" uid="uid://60rwetncf5h7" path="res://Scenes/ActionButton/ActionButton.tscn" id="2_1ogvh"]
+[ext_resource type="Texture2D" uid="uid://rrxy2vc2ngpg" path="res://Assets/Scenes/SocialEvents/social_evt_chelsea.png" id="3_7jxvh"]
+[ext_resource type="Texture2D" uid="uid://c03emj7rcjnc" path="res://Assets/Buttons/menu_btn_play.png" id="3_bt1oe"]
+[ext_resource type="Texture2D" uid="uid://b7nse6xy4pfe1" path="res://Assets/Buttons/menu_btn_retry.png" id="4_7jxvh"]
+[ext_resource type="Texture2D" uid="uid://bkb8ex1vptmit" path="res://Assets/Buttons/menu_btn_home.png" id="5_ypl2f"]
+[ext_resource type="AudioStream" uid="uid://blctqevidohw4" path="res://Assets/Music/724811__lovescotch__cozy-place.wav" id="8_7jxvh"]
+
+[node name="FinishScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1ogvh")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.435294, 0.435294, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 25
+theme_override_constants/margin_right = 25
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="RichTextLabel2" type="RichTextLabel" parent="MarginContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme = ExtResource("1_hvc51")
+theme_override_font_sizes/normal_font_size = 55
+bbcode_enabled = true
+text = "End-of-the week Report"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StoryBox" type="MarginContainer" parent="MarginContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 500)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="ColorRect" type="ColorRect" parent="MarginContainer/VBoxContainer2/StoryBox"]
+layout_mode = 2
+color = Color(0, 0, 0, 0.45098)
+
+[node name="Scenebox" type="TextureRect" parent="MarginContainer/VBoxContainer2/StoryBox"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+texture = ExtResource("3_7jxvh")
+
+[node name="SceneDescription" type="RichTextLabel" parent="MarginContainer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 150)
+layout_mode = 2
+theme = ExtResource("1_hvc51")
+theme_override_constants/line_separation = 9
+theme_override_font_sizes/normal_font_size = 25
+text = "\"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, "
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer2"]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer2/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="Back" parent="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("2_1ogvh")]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+texture_normal = ExtResource("3_bt1oe")
+flip_h = true
+text = ExtResource("3_bt1oe")
+btn_name = ""
+
+[node name="Retry" parent="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("2_1ogvh")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = ExtResource("4_7jxvh")
+text = ExtResource("4_7jxvh")
+btn_name = ""
+
+[node name="Home" parent="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("2_1ogvh")]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+texture_normal = ExtResource("5_ypl2f")
+flip_h = true
+text = ExtResource("5_ypl2f")
+btn_name = ""
+
+[node name="Next" parent="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer" instance=ExtResource("2_1ogvh")]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 8
+texture_normal = ExtResource("3_bt1oe")
+text = ExtResource("3_bt1oe")
+btn_name = ""
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("8_7jxvh")
+volume_db = -5.0
+autoplay = true
+
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/Back" to="." method="_on_back_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/Retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/Home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer2/VBoxContainer/HBoxContainer/Next" to="." method="_on_next_pressed"]

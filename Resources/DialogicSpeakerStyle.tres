@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="DialogicStyle" load_steps=24 format=3 uid="uid://bcya6eggjefvg"]
+
+[ext_resource type="Script" uid="uid://dr46y1g2i2a84" path="res://addons/dialogic/Resources/dialogic_style_layer.gd" id="1_mvdye"]
+[ext_resource type="PackedScene" uid="uid://c1k5m0w3r40xf" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_FullBackground/full_background_layer.tscn" id="2_lts6p"]
+[ext_resource type="PackedScene" uid="uid://cn674foxwedqu" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Input/full_advance_input_layer.tscn" id="3_n0f3w"]
+[ext_resource type="Script" uid="uid://l3kssdlqhl2f" path="res://Resources/DialogicLayoutResource/TextBox/TextboxWithPortrait/speaker_portrait_textbox_layer.gd" id="4_tdbhm"]
+[ext_resource type="Script" uid="uid://nhxeho72deu8" path="res://addons/dialogic/Modules/Character/node_portrait_container.gd" id="5_px8dk"]
+[ext_resource type="PackedScene" uid="uid://dsbwnp5hegnu3" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_Glossary/glossary_popup_layer.tscn" id="5_tdbhm"]
+[ext_resource type="Script" uid="uid://cbdegd76pdgo7" path="res://addons/dialogic/Modules/Text/node_name_label.gd" id="6_rd0g1"]
+[ext_resource type="Script" uid="uid://xpisem4yquv6" path="res://addons/dialogic/Modules/Text/node_dialog_text.gd" id="7_n862x"]
+[ext_resource type="PackedScene" uid="uid://cvgf4c6gg0tsy" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_TextInput/text_input_layer.tscn" id="7_rd0g1"]
+[ext_resource type="Script" uid="uid://cqs8bi1kdw2q" path="res://addons/dialogic/Modules/Text/node_type_sound.gd" id="8_ft04k"]
+[ext_resource type="PackedScene" uid="uid://lx24i8fl6uo" path="res://addons/dialogic/Modules/DefaultLayoutParts/Layer_History/history_layer.tscn" id="8_n862x"]
+[ext_resource type="Script" uid="uid://c46206pg8eqo7" path="res://addons/dialogic/Resources/dialogic_style.gd" id="9_ft04k"]
+[ext_resource type="PackedScene" path="res://Resources/DialogicLayoutResource/TextBox/CenteredChoices/CenteredChoices/custom_centered_choices.tscn" id="10_3dmol"]
+
+[sub_resource type="Resource" id="Resource_3dmol"]
+script = ExtResource("1_mvdye")
+overrides = {
+"global_bg_color": "Color(0, 0.435294, 0.435294, 1)",
+"global_font": "\"res://Assets/Fonts/IBMPlexSans-VariableFont_wdth,wght.ttf\""
+}
+
+[sub_resource type="Resource" id="Resource_jssjc"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("2_lts6p")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_f0ub2"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("3_n0f3w")
+overrides = {}
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dmg1w"]
+bg_color = Color(0.254902, 0.254902, 0.254902, 1)
+skew = Vector2(0.073, 0)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="PackedScene" id="PackedScene_jssjc"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"names": PackedStringArray("TextboxWithSpeakerPortrait", "layout_mode", "anchors_preset", "anchor_right", "anchor_bottom", "grow_horizontal", "grow_vertical", "mouse_filter", "script", "box_panel", "Control", "Anchor", "anchor_left", "anchor_top", "offset_left", "offset_right", "Panel", "unique_name_in_owner", "self_modulate", "offset_top", "PanelContainer", "HBox", "theme_override_constants/separation", "HBoxContainer", "PortraitPanel", "clip_children", "size_flags_horizontal", "size_flags_stretch_ratio", "theme_override_styles/panel", "PortraitBackgroundColor", "offset_bottom", "color", "ColorRect", "DialogicNode_PortraitContainer", "mode", "container_ids", "debug_character_portrait", "VBoxContainer", "DialogicNode_NameLabel", "theme_override_font_sizes/font_size", "text", "Label", "DialogicNode_DialogText", "size_flags_vertical", "theme_override_font_sizes/normal_font_size", "bbcode_enabled", "scroll_following", "visible_characters_behavior", "textbox_root", "RichTextLabel", "DialogicNode_TypeSounds", "AudioStreamPlayer"),
+"node_count": 11,
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 10, 0, -1, 9, 1, 0, 2, 1, 3, 2, 4, 2, 5, 3, 6, 3, 7, 3, 8, 4, 9, 5, 0, 0, 0, 10, 11, -1, 11, 1, 6, 2, 7, 12, 8, 13, 2, 3, 8, 4, 2, 14, 9, 15, 10, 5, 3, 6, 11, 7, 3, 0, 1, 0, 20, 16, -1, 14, 17, 12, 18, 13, 1, 6, 2, 7, 12, 8, 13, 2, 3, 8, 4, 2, 14, 14, 19, 15, 15, 16, 5, 3, 6, 11, 7, 3, 0, 2, 0, 23, 21, -1, 3, 1, 3, 7, 3, 22, 1, 0, 3, 0, 16, 24, -1, 7, 17, 12, 25, 6, 1, 3, 26, 0, 27, 17, 7, 3, 28, 18, 0, 4, 0, 32, 29, -1, 13, 17, 12, 1, 6, 2, 1, 3, 2, 4, 2, 14, 19, 19, 20, 15, 21, 30, 22, 5, 3, 6, 3, 7, 3, 31, 23, 0, 5, 0, 10, 33, -1, 12, 1, 6, 2, 1, 3, 2, 4, 2, 19, 24, 5, 3, 6, 3, 7, 3, 8, 25, 34, 6, 35, 26, 36, 27, 0, 3, 0, 37, 37, -1, 3, 1, 3, 26, 0, 7, 3, 0, 7, 0, 41, 38, -1, 5, 17, 12, 1, 3, 39, 28, 40, 29, 8, 30, 0, 7, 0, 49, 42, -1, 10, 17, 12, 1, 3, 43, 0, 44, 31, 45, 12, 40, 32, 46, 12, 47, 6, 8, 33, 1073741872, 34, 0, 9, 0, 51, 50, -1, 1, 8, 35, 0),
+"variants": [3, 15, 1.0, 2, ExtResource("4_tdbhm"), "res://addons/dialogic/Modules/DefaultLayoutParts/Layer_SpeakerPortraitTextbox/default_stylebox.tres", 1, 7, 0.5, -1.5, 1.5, 0, true, Color(0.533333, 0.376471, 0.176471, 1), -250.0, -150.0, 250.0, 0.3, SubResource("StyleBoxFlat_dmg1w"), -7.0, -3.0, 7.0, 3.0, Color(0, 0, 0, 0.231373), 4.0, ExtResource("5_px8dk"), PackedStringArray("1"), "speaker", 8, "Name", ExtResource("6_rd0g1"), 6, "Some text", ExtResource("7_n862x"), NodePath("../../.."), ExtResource("8_ft04k")],
+"version": 3
+}
+
+[sub_resource type="Resource" id="Resource_6m7h3"]
+script = ExtResource("1_mvdye")
+scene = SubResource("PackedScene_jssjc")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_0oq0e"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("5_tdbhm")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_6ljr7"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("10_3dmol")
+overrides = {
+"font_size_custom": "20.0",
+"font_size_use_global": "false",
+"text_color_custom": "Color(0, 0.435294, 0.435294, 1)"
+}
+
+[sub_resource type="Resource" id="Resource_l7i22"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("7_rd0g1")
+overrides = {}
+
+[sub_resource type="Resource" id="Resource_iprib"]
+script = ExtResource("1_mvdye")
+scene = ExtResource("8_n862x")
+overrides = {}
+
+[resource]
+script = ExtResource("9_ft04k")
+name = "DialogicSpeakerStyle"
+layer_list = Array[String](["10", "11", "12", "13", "14", "15", "16"])
+layer_info = {
+"": SubResource("Resource_3dmol"),
+"10": SubResource("Resource_jssjc"),
+"11": SubResource("Resource_f0ub2"),
+"12": SubResource("Resource_6m7h3"),
+"13": SubResource("Resource_0oq0e"),
+"14": SubResource("Resource_6ljr7"),
+"15": SubResource("Resource_l7i22"),
+"16": SubResource("Resource_iprib")
+}
+base_overrides = {}
+layers = Array[ExtResource("1_mvdye")]([])
+metadata/_latest_layer = ""

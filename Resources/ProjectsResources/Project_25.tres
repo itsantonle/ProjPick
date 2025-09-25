@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c7dhy2x72nj1c"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_ywgt2"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_sn4tq"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_2a2wx"]
+
+[sub_resource type="Resource" id="Resource_d6bwd"]
+script = ExtResource("1_ywgt2")
+energy_val = -50
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_dw6e1"]
+script = ExtResource("2_sn4tq")
+choice_text = "You prioritize fixes by user impact and market visibility."
+cho_cons = SubResource("Resource_d6bwd")
+active = true
+
+[sub_resource type="Resource" id="Resource_gp4ov"]
+script = ExtResource("1_ywgt2")
+energy_val = 0
+conf_val = 30
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_53qnh"]
+script = ExtResource("2_sn4tq")
+choice_text = "You surface localization issues through brute force."
+cho_cons = SubResource("Resource_gp4ov")
+active = true
+
+[sub_resource type="Resource" id="Resource_if0mo"]
+script = ExtResource("1_ywgt2")
+energy_val = -1
+conf_val = -3
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_8vm5b"]
+script = ExtResource("2_sn4tq")
+choice_text = "Step back and observe the dynamics before acting. (Localization Review)"
+cho_cons = SubResource("Resource_if0mo")
+active = true
+
+[resource]
+script = ExtResource("3_2a2wx")
+id = 25
+title = "Localization Review"
+spawn_day = 2
+spawn_time = 12
+deadline_day = 2
+deadline_time = 2
+description = "The product is ready to ship globally. Translations are in, but inconsistencies are surfacing. Some UI strings overflow, cultural references fall flat, and tone varies wildly across regions. QA is flagging issues, but the localization team is stretched thin. You’re leading the review—and how you frame it will determine whether the product feels local or lost in translation."
+collectible1 = 0
+collectible2 = 3
+givenup_collectible = 1
+choice1 = SubResource("Resource_dw6e1")
+choice2 = SubResource("Resource_53qnh")
+choice3 = SubResource("Resource_8vm5b")

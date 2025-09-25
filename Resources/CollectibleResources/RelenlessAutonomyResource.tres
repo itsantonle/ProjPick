@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://d11fgs4su2wdl"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_6ymu8"]
+
+[resource]
+script = ExtResource("1_6ymu8")
+type = 6
+description = "You pursue goals with fierce independence and drive."
+time_val = -2
+ener_val = -25
+conf_val = 0

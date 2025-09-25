@@ -1,0 +1,21 @@
+[gd_scene load_steps=2 format=3 uid="uid://gxkym7k43f84"]
+
+[ext_resource type="Script" uid="uid://d0qtn865idni7" path="res://Scenes/Start/Start.gd" id="1_tdy0i"]
+
+[node name="Start" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tdy0i")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.468081, 0.545042, 0.483482, 1)

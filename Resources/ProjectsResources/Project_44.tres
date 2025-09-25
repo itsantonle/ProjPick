@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://3yfkehnpvsvd"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_dm0h8"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_dhnwc"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_0brn4"]
+
+[sub_resource type="Resource" id="Resource_o10oh"]
+script = ExtResource("1_dm0h8")
+energy_val = 10
+conf_val = -10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_4wslr"]
+script = ExtResource("2_dhnwc")
+choice_text = "You reframe the extension as a story of creative care."
+cho_cons = SubResource("Resource_o10oh")
+active = true
+
+[sub_resource type="Resource" id="Resource_ax2ks"]
+script = ExtResource("1_dm0h8")
+energy_val = -30
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_2se0w"]
+script = ExtResource("2_dhnwc")
+choice_text = "You announce the extension with clarity: new dates, updated scope, and rationale. You publish a revised roadmap and prep stakeholder comms."
+cho_cons = SubResource("Resource_ax2ks")
+active = true
+
+[sub_resource type="Resource" id="Resource_6su8h"]
+script = ExtResource("1_dm0h8")
+energy_val = -19
+conf_val = 7
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_cp4wa"]
+script = ExtResource("2_dhnwc")
+choice_text = "Step back and observe the dynamics before acting. (Deadline Extension)"
+cho_cons = SubResource("Resource_6su8h")
+active = true
+
+[resource]
+script = ExtResource("3_0brn4")
+id = 44
+title = "Deadline Extension"
+spawn_day = 4
+spawn_time = 17
+deadline_day = 4
+deadline_time = 1
+description = "The sprint is behind. QA flagged regressions, creative assets need polish, and emotional fatigue is rising. Stakeholders expect delivery, but the team needs breathing room. You’ve proposed a Deadline Extension—and how you lead this moment will determine whether it feels like failure or foresight."
+collectible1 = 4
+collectible2 = 1
+givenup_collectible = 8
+choice1 = SubResource("Resource_4wslr")
+choice2 = SubResource("Resource_2se0w")
+choice3 = SubResource("Resource_cp4wa")

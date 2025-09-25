@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://d2bpl828mhrsm"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_ekyn5"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_vcha5"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_uyuaa"]
+
+[sub_resource type="Resource" id="Resource_pa5pm"]
+script = ExtResource("1_ekyn5")
+energy_val = -20
+conf_val = 50
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_pr2sg"]
+script = ExtResource("2_vcha5")
+choice_text = "You run the sprint like a hackathon. You assign wild prompts, push for rapid iteration, and embrace disruption."
+cho_cons = SubResource("Resource_pa5pm")
+active = true
+
+[sub_resource type="Resource" id="Resource_tmrpf"]
+script = ExtResource("1_ekyn5")
+energy_val = -40
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_slbfl"]
+script = ExtResource("2_vcha5")
+choice_text = "You reframe the sprint around high-leverage experiments. You prioritize prototypes that could improve onboarding, retention, or stakeholder visibility."
+cho_cons = SubResource("Resource_tmrpf")
+active = true
+
+[sub_resource type="Resource" id="Resource_tj8y0"]
+script = ExtResource("1_ekyn5")
+energy_val = 9
+conf_val = -16
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_ikwmp"]
+script = ExtResource("2_vcha5")
+choice_text = "Step back and observe the dynamics before acting. (Innovation Sprint)"
+cho_cons = SubResource("Resource_tj8y0")
+active = true
+
+[resource]
+script = ExtResource("3_uyuaa")
+id = 22
+title = "Risk or Resonance"
+spawn_day = 2
+spawn_time = 21
+deadline_day = 2
+deadline_time = 6
+description = "You’ve carved out a week for pure innovation—no roadmap, no client deliverables, just space to explore. The team is excited but scattered. Some want to prototype wild mechanics, others want to refine existing systems. A few are burned out and unsure what innovation even means right now. You’re leading the sprint—and how you frame it will shape whether it becomes a breakthrough or a burnout."
+collectible1 = 3
+collectible2 = 1
+givenup_collectible = 0
+choice1 = SubResource("Resource_pr2sg")
+choice2 = SubResource("Resource_slbfl")
+choice3 = SubResource("Resource_ikwmp")

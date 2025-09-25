@@ -1,0 +1,8 @@
+join You center
+You: I need to get through this week?
+You: How am I going to do this?
+- Don't fret!
+	You: Pft! Easy. I can do this!
+- Freak Out
+	[signal arg_type="dict" arg="{"":"","conf_val":5}"]
+	You: I'm going to lose my mind. 

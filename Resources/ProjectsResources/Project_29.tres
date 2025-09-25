@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://cbmvw6fa5mvpr"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_xd607"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_tjcyx"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_sean7"]
+
+[sub_resource type="Resource" id="Resource_ixj2q"]
+script = ExtResource("1_xd607")
+energy_val = 40
+conf_val = 0
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_a6y10"]
+script = ExtResource("2_tjcyx")
+choice_text = "You ask how the team feels about the story—what moments they’re proud of, what feels off. You guide the rewrite toward healing and trust."
+cho_cons = SubResource("Resource_ixj2q")
+active = true
+
+[sub_resource type="Resource" id="Resource_vulhr"]
+script = ExtResource("1_xd607")
+energy_val = -20
+conf_val = -10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_fcyc2"]
+script = ExtResource("2_tjcyx")
+choice_text = "You prioritize narrative fixes by player impact and brand tone. You align revisions with onboarding clarity, emotional payoff, and thematic cohesion."
+cho_cons = SubResource("Resource_vulhr")
+active = true
+
+[sub_resource type="Resource" id="Resource_8djot"]
+script = ExtResource("1_xd607")
+energy_val = -6
+conf_val = -15
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_u0bvc"]
+script = ExtResource("2_tjcyx")
+choice_text = "Step back and observe the dynamics before acting. (Narrative Rewrite)"
+cho_cons = SubResource("Resource_8djot")
+active = true
+
+[resource]
+script = ExtResource("3_sean7")
+id = 29
+title = "Narrative Rewrite"
+spawn_day = 2
+spawn_time = 4
+deadline_day = 2
+deadline_time = 1
+description = "The feature shipped—but the story didn’t land. Players skipped dialogue, misunderstood character arcs, or disengaged from emotional beats. Internal feedback flagged tonal mismatches, pacing issues, and unclear stakes. You’ve proposed a Narrative Rewrite—and how you lead it will determine whether the story becomes unforgettable or forgettable."
+collectible1 = 8
+collectible2 = 0
+givenup_collectible = 4
+choice1 = SubResource("Resource_a6y10")
+choice2 = SubResource("Resource_fcyc2")
+choice3 = SubResource("Resource_u0bvc")

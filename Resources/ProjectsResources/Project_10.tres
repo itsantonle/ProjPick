@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c8r1xr0qjsoki"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_j005r"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_tbsvp"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_6b1bm"]
+
+[sub_resource type="Resource" id="Resource_jxgx7"]
+script = ExtResource("1_j005r")
+energy_val = -20
+conf_val = -20
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_6jxym"]
+script = ExtResource("2_tbsvp")
+choice_text = "Take initiative and propose a bold new approach. (Final Polish)"
+cho_cons = SubResource("Resource_jxgx7")
+active = true
+
+[sub_resource type="Resource" id="Resource_g5ufq"]
+script = ExtResource("1_j005r")
+energy_val = -50
+conf_val = -10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_uonf6"]
+script = ExtResource("2_tbsvp")
+choice_text = "You build a polish checklist tied to measurable outcomes: reduced cognitive load, faster onboarding, smoother transitions"
+cho_cons = SubResource("Resource_g5ufq")
+active = true
+
+[sub_resource type="Resource" id="Resource_8sd8v"]
+script = ExtResource("1_j005r")
+energy_val = -9
+conf_val = -5
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_2o76q"]
+script = ExtResource("2_tbsvp")
+choice_text = "Step back and observe the dynamics before acting. (Final Polish)"
+cho_cons = SubResource("Resource_8sd8v")
+active = true
+
+[resource]
+script = ExtResource("3_6b1bm")
+id = 10
+title = "The Last Mile Matters"
+spawn_day = 0
+spawn_time = 3
+deadline_day = 2
+deadline_time = 23
+description = "The build is feature-complete. QA has passed it. Stakeholders are ready to sign off. But you know it’s not ready—not emotionally, not experientially. The transitions feel abrupt. The pacing is uneven. The UI lacks rhythm. It’s not broken—it’s just not beautiful. You have one last sprint to elevate the experience before release."
+collectible1 = 5
+collectible2 = 0
+givenup_collectible = 7
+choice1 = SubResource("Resource_6jxym")
+choice2 = SubResource("Resource_uonf6")
+choice3 = SubResource("Resource_2o76q")

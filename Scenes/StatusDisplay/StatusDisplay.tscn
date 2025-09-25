@@ -1,0 +1,112 @@
+[gd_scene load_steps=9 format=3 uid="uid://86aoa6s1vm8m"]
+
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_jgvwy"]
+[ext_resource type="PackedScene" uid="uid://bma45e2jb2a5i" path="res://Scenes/StatusBar/StatusBar.tscn" id="2_tcimm"]
+[ext_resource type="Script" uid="uid://dmeha1kov4vs3" path="res://Scenes/StatusDisplay/StatusDisplay.gd" id="2_wultb"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="3_qta8r"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tcimm"]
+bg_color = Color(0.96529, 0.345033, 0.540598, 1)
+
+[sub_resource type="Animation" id="Animation_qta8r"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Time:self_modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_wultb"]
+resource_name = "time_blink"
+length = 2.0
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("VBoxContainer/Time:self_modulate")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(4.42803e-06, 0.942157, 0.945695, 0.388235), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_4p3sm"]
+_data = {
+&"RESET": SubResource("Animation_qta8r"),
+&"time_blink": SubResource("Animation_wultb")
+}
+
+[node name="StatusDisplay" type="MarginContainer"]
+custom_minimum_size = Vector2(300, 0)
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+mouse_default_cursor_shape = 8
+theme = ExtResource("1_jgvwy")
+script = ExtResource("2_wultb")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+
+[node name="Time" type="RichTextLabel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+theme = ExtResource("3_qta8r")
+theme_type_variation = &"Title"
+text = "24:00, Wednesday"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ProjLabel" type="RichTextLabel" parent="VBoxContainer"]
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+theme = ExtResource("3_qta8r")
+theme_override_font_sizes/normal_font_size = 17
+text = "Completed: 0 "
+fit_content = true
+scroll_active = false
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnergyBar" parent="VBoxContainer" instance=ExtResource("2_tcimm")]
+layout_mode = 2
+label_name = "Energy"
+bg_color = Color(2.88785e-07, 0.375762, 0.375762, 1)
+
+[node name="ConfusionBar" parent="VBoxContainer" instance=ExtResource("2_tcimm")]
+layout_mode = 2
+label_name = "Confusion"
+fill_color = Color(0.920655, 0.456191, 0.652201, 1)
+bg_color = Color(0, 0.376471, 0.376471, 1)
+
+[node name="Dilation bar" type="ProgressBar" parent="VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+theme = ExtResource("1_jgvwy")
+theme_override_styles/fill = SubResource("StyleBoxFlat_tcimm")
+value = 20.0
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_4p3sm")
+}
+autoplay = "time_blink"
+
+[node name="DisplaySound" type="AudioStreamPlayer2D" parent="."]
+volume_db = 10.0

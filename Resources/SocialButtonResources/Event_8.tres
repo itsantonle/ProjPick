@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://d2124b08sun5h"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_31r35"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_p0gp7"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_8bcmu"]
+
+[sub_resource type="Resource" id="Resource_wagr1"]
+script = ExtResource("1_31r35")
+energy_val = 0
+conf_val = 3
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_6tfmh"]
+script = ExtResource("2_p0gp7")
+choice_text = "Do you want to engage with Event 8?"
+cho_cons = SubResource("Resource_wagr1")
+active = true
+
+[resource]
+script = ExtResource("3_8bcmu")
+id = 8
+type = 1
+choice = SubResource("Resource_6tfmh")
+collectible = 4
+event_name = "Confusion strikes again!"
+event_description = "Someone just asked if “conf_val” stands for “confidence or confusion,” and no one knows anymore. The UI mockup is labeled “final_final_v3_but_not_really.” You can feel the morale slipping through the cracks.But you don’t panic. You perform.You walk into the room like it’s opening night. You don’t fix the confusion—it's not confusion. (Not for you)“This isn’t chaos,” you say. “This is creative friction. This is the sound of a team evolving.” Huzzah!"
+spawn_day = 1
+spawn_time = 17

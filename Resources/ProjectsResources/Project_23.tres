@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dl8otyewkl5ex"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_1ducr"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_h78ex"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_4ukgd"]
+
+[sub_resource type="Resource" id="Resource_httyq"]
+script = ExtResource("1_1ducr")
+energy_val = -20
+conf_val = 0
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_yr38h"]
+script = ExtResource("2_h78ex")
+choice_text = "You detect recurring anti-patterns—deep nesting, inconsistent naming, and redundant logic."
+cho_cons = SubResource("Resource_httyq")
+active = true
+
+[sub_resource type="Resource" id="Resource_0uvpm"]
+script = ExtResource("1_1ducr")
+energy_val = -30
+conf_val = 0
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_s3s3r"]
+script = ExtResource("2_h78ex")
+choice_text = "You map architectural dependencies and identify systemic decay—tight coupling, brittle inheritance, and logic duplication."
+cho_cons = SubResource("Resource_0uvpm")
+active = true
+
+[sub_resource type="Resource" id="Resource_deg5t"]
+script = ExtResource("1_1ducr")
+energy_val = 20
+conf_val = 3
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_jhvqi"]
+script = ExtResource("2_h78ex")
+choice_text = "Step back and observe the dynamics before acting. (Code Smell Hunt)"
+cho_cons = SubResource("Resource_deg5t")
+active = true
+
+[resource]
+script = ExtResource("3_4ukgd")
+id = 23
+title = "Code Smell Hunt"
+spawn_day = 2
+spawn_time = 18
+deadline_day = 2
+deadline_time = 4
+description = "The build is stable, but the codebase isn’t clean. There are magic numbers, nested conditionals, duplicated logic, and modules no one wants to touch. Bugs are harder to trace, onboarding takes longer, and velocity is slowing. You’ve called for a Code Smell Hunt—a focused sprint to identify and document technical decay. How you lead this moment will determine whether the team finds clarity—or just more confusion."
+collectible1 = 5
+collectible2 = 2
+givenup_collectible = 7
+choice1 = SubResource("Resource_yr38h")
+choice2 = SubResource("Resource_s3s3r")
+choice3 = SubResource("Resource_jhvqi")

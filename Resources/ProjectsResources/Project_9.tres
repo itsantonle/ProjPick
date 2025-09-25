@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://u4pdhpe01suu"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_aqdoy"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_7nuiu"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_egtw5"]
+
+[sub_resource type="Resource" id="Resource_ip3ma"]
+script = ExtResource("1_aqdoy")
+energy_val = 10
+conf_val = -40
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_4gir3"]
+script = ExtResource("2_7nuiu")
+choice_text = "You check in with the team—not just about the bugs, but about their bandwidth. You listen to frustrations, validate fatigue, and create space for honest feedback."
+cho_cons = SubResource("Resource_ip3ma")
+active = true
+
+[sub_resource type="Resource" id="Resource_e25bs"]
+script = ExtResource("1_aqdoy")
+energy_val = -20
+conf_val = 10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_2be67"]
+script = ExtResource("2_7nuiu")
+choice_text = "You issue a clear directive: isolate the top three bottlenecks, assign owners, and set a 24-hour fix window."
+cho_cons = SubResource("Resource_e25bs")
+active = true
+
+[sub_resource type="Resource" id="Resource_alup7"]
+script = ExtResource("1_aqdoy")
+energy_val = -15
+conf_val = 12
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_bxh70"]
+script = ExtResource("2_7nuiu")
+choice_text = "Step back and observe the dynamics before acting. (Performance Test)"
+cho_cons = SubResource("Resource_alup7")
+active = true
+
+[resource]
+script = ExtResource("3_egtw5")
+id = 9
+title = "The Bottleneck Hunt"
+spawn_day = 0
+spawn_time = 5
+deadline_day = 1
+deadline_time = 9
+description = "You’re running final performance tests before release. The build passes functional QA, but stress tests reveal frame drops, memory spikes, and inconsistent load times on lower-end devices. The profiler shows vague bottlenecks, and no one’s sure where the real problem lies. The team is tired, and leadership wants to ship. You know the build isn’t ready—but proving it will take precision."
+collectible1 = 8
+collectible2 = 1
+givenup_collectible = 4
+choice1 = SubResource("Resource_4gir3")
+choice2 = SubResource("Resource_2be67")
+choice3 = SubResource("Resource_bxh70")

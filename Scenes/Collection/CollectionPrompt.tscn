@@ -1,0 +1,120 @@
+[gd_scene load_steps=12 format=3 uid="uid://cgkfivtiqg1q0"]
+
+[ext_resource type="Script" uid="uid://4mtrvpsl3flv" path="res://Scenes/Collection/CollectionPrompt.gd" id="1_08s1r"]
+[ext_resource type="PackedScene" uid="uid://womiu8m13ole" path="res://Scenes/CollectibleItem/CollectibleItem.tscn" id="2_08s1r"]
+[ext_resource type="Resource" uid="uid://opvsmjx7glxg" path="res://Resources/CollectibleResources/StrategicQualityResource.tres" id="3_6d1el"]
+[ext_resource type="Resource" uid="uid://d2mof3usmume5" path="res://Resources/CollectibleResources/DecisiveCommunicationResource.tres" id="4_2jwp1"]
+[ext_resource type="Resource" uid="uid://bqu6xpfqxdafc" path="res://Resources/CollectibleResources/SystemsThinkingResource.tres" id="5_plw3k"]
+[ext_resource type="Resource" uid="uid://hvgwnfjivvyr" path="res://Resources/CollectibleResources/ChaoticPrecisionResource.tres" id="6_da2i1"]
+[ext_resource type="Resource" uid="uid://bkdd1bu7wofbx" path="res://Resources/CollectibleResources/CharismaticDisruptionResource.tres" id="7_pabhp"]
+[ext_resource type="Resource" uid="uid://rgmttost8aps" path="res://Resources/CollectibleResources/PatternGeniusResource.tres" id="8_g7qnn"]
+[ext_resource type="Resource" uid="uid://d11fgs4su2wdl" path="res://Resources/CollectibleResources/RelenlessAutonomyResource.tres" id="9_khxpf"]
+[ext_resource type="Resource" uid="uid://w8sj2m8tx1gp" path="res://Resources/CollectibleResources/ObsessiveMasteryResource.tres" id="10_50cy1"]
+[ext_resource type="Resource" uid="uid://crrjgr8ri003s" path="res://Resources/CollectibleResources/QuietEmpathyResource.tres" id="11_41x24"]
+
+[node name="CollectionPrompt" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 400)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -208.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+theme_override_constants/margin_top = 0
+script = ExtResource("1_08s1r")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+color = Color(0, 0, 0, 0.45098)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 24
+
+[node name="GridContainer" type="GridContainer" parent="HBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 16
+columns = 3
+
+[node name="StrategicQuality" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("3_6d1el")
+
+[node name="DecisiveCommunication" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("4_2jwp1")
+
+[node name="SystemsThinking" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("5_plw3k")
+
+[node name="ChaoticPrecision" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("6_da2i1")
+
+[node name="CharismaticDisruption" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("7_pabhp")
+
+[node name="PatternGenius" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("8_g7qnn")
+
+[node name="RelenlessAutonomy" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("9_khxpf")
+
+[node name="ObsessiveMastery" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("10_50cy1")
+
+[node name="QuietEmpathy" parent="HBoxContainer/GridContainer" instance=ExtResource("2_08s1r")]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+collectible_info = ExtResource("11_41x24")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 4
+theme_override_constants/separation = 15
+
+[node name="Soacer" type="Control" parent="HBoxContainer/VBoxContainer"]
+visible = false
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="HeaderLabel" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "None Selected"
+
+[node name="AmountLabel" type="Label" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="DescriptionLabel" type="RichTextLabel" parent="HBoxContainer/VBoxContainer"]
+custom_minimum_size = Vector2(250, 205)
+layout_mode = 2
+text = "Please select a Collectible on the left"
+
+[node name="Button" type="Button" parent="HBoxContainer/VBoxContainer"]
+layout_mode = 2
+text = "Go Back"
+
+[connection signal="pressed" from="HBoxContainer/VBoxContainer/Button" to="." method="_on_button_pressed"]

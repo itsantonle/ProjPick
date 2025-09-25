@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://weqitgelol8o"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_wfuhy"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_dy7wk"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_eihyr"]
+
+[sub_resource type="Resource" id="Resource_ru3so"]
+script = ExtResource("1_wfuhy")
+energy_val = -20
+conf_val = 20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_yesgh"]
+script = ExtResource("2_dy7wk")
+choice_text = "You detect recurring inconsistencies—padding mismatches, typography drift, and color token duplication."
+cho_cons = SubResource("Resource_ru3so")
+active = true
+
+[sub_resource type="Resource" id="Resource_qask7"]
+script = ExtResource("1_wfuhy")
+energy_val = -20
+conf_val = -10
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_c38ac"]
+script = ExtResource("2_dy7wk")
+choice_text = "You audit every token, every variant, and every documentation page. You document inconsistencies and polish the system until it gleams."
+cho_cons = SubResource("Resource_qask7")
+active = true
+
+[sub_resource type="Resource" id="Resource_34af1"]
+script = ExtResource("1_wfuhy")
+energy_val = -7
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_wdh3x"]
+script = ExtResource("2_dy7wk")
+choice_text = "Step back and observe the dynamics before acting. (Design Systems Audit)"
+cho_cons = SubResource("Resource_34af1")
+active = true
+
+[resource]
+script = ExtResource("3_eihyr")
+id = 28
+title = "Design Systems Audit"
+spawn_day = 2
+spawn_time = 6
+deadline_day = 3
+deadline_time = 21
+description = "Your product has grown fast. New components were added mid-sprint, tokens duplicated across themes, and documentation drifted out of sync. Designers are improvising, devs are hardcoding, and QA is flagging visual regressions. You’ve called for a Design Systems Audit—and how you lead it will determine whether the system becomes a foundation or a liability."
+collectible1 = 5
+collectible2 = 7
+givenup_collectible = 1
+choice1 = SubResource("Resource_yesgh")
+choice2 = SubResource("Resource_c38ac")
+choice3 = SubResource("Resource_wdh3x")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c40juh7od4n5f"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_lobs0"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_vf1tw"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_c18ev"]
+
+[sub_resource type="Resource" id="Resource_camqy"]
+script = ExtResource("1_lobs0")
+energy_val = -10
+conf_val = 20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_epab0"]
+script = ExtResource("2_vf1tw")
+choice_text = "You lean into storytelling. You present the build as a bold prototype, emphasizing vision over polish. "
+cho_cons = SubResource("Resource_camqy")
+active = true
+
+[sub_resource type="Resource" id="Resource_ev06y"]
+script = ExtResource("1_lobs0")
+energy_val = -30
+conf_val = -15
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_n1des"]
+script = ExtResource("2_vf1tw")
+choice_text = "You propose a phased review: today’s session focuses on core functionality, with a follow-up for polish. You present a roadmap that justifies the delay as a strategic move."
+cho_cons = SubResource("Resource_ev06y")
+active = true
+
+[sub_resource type="Resource" id="Resource_r8acp"]
+script = ExtResource("1_lobs0")
+energy_val = 5
+conf_val = 7
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_bqn2c"]
+script = ExtResource("2_vf1tw")
+choice_text = "Step back and observe the dynamics before acting. (Client Review)"
+cho_cons = SubResource("Resource_r8acp")
+active = true
+
+[resource]
+script = ExtResource("3_c18ev")
+id = 7
+title = " The Client Review Gauntlet"
+spawn_day = 0
+spawn_time = 10
+deadline_day = 2
+deadline_time = 19
+description = "You’re preparing for a high-stakes client review. The build is functional, but not flawless. There are minor UI inconsistencies, animation stutters, and edge-case bugs that most users wouldn’t notice—but this client will. They’re detail-oriented, and their feedback will shape future funding. The team is ready to present, but you know it’s not airtight."
+collectible1 = 4
+collectible2 = 0
+givenup_collectible = 7
+choice1 = SubResource("Resource_epab0")
+choice2 = SubResource("Resource_n1des")
+choice3 = SubResource("Resource_bqn2c")

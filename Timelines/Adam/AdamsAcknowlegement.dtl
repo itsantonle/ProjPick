@@ -1,0 +1,305 @@
+[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+join Adam (Default) center [animation="Slide In Left"]
+Adam: Adam stands at the edge of the room, arms crossed
+Adam: It's the end of the week.
+if {You.completed_proj} >= 34.0:
+	update Adam (Default) center [animation="Tada"]
+	[signal arg_type="dict" arg="{"ener_val":20}"]
+	Adam: Looks like you're really efficient.
+	Adam: I haven't seen this kind of efficiency well...
+	Adam: Since myself.
+	set {Chars.Adam.affection} += 1.0
+	Adam: +1 ❤︎ Adam
+	if {Chars.Adam.referred_to} >= 2.0:
+		update Adam (Unimpressed) center [animation="Tada"]
+		[signal arg_type="dict" arg="{"conf_val":5.0}"]
+		Adam: Guess referring to my name all the time helped you a [b] huh[/b]
+	if {Chars.Adam.rude_to} >= 2.0:
+		update Adam (Default) center [animation="Tada"]
+		Adam: Well you were rude, but you stood your ground
+		Adam: That's impressive.
+		set {Chars.Adam.affection} += 1.0
+		Adam: +1 ❤︎ Adam
+	- It was really tough
+		update Adam (HoldingBack) center [animation="Tada"]
+		You: It was really touch I have to admit.
+		if {Chars.Adam.is_romance} == true:
+			You: But you and I have been talking....
+			You: I couldn't let you down.
+			update Adam (Default) center [animation="Tada"]
+			Adam: I see.
+			Adam: I happen to be a good form of [b] motivation [/b] then.
+			set {Chars.Adam.affection} += 1.0
+			Adam: +1 ❤︎ Adam
+		else:
+			You: But I couldn't let the team down
+		update Adam (Default) center [animation="Tada"]
+		Adam: You delivered well.
+		[signal arg_type="dict" arg="{"conf_val":-5}"]
+		Adam: Much better than I thought at least.
+		label adamconculsion
+		- You were setting me up for failure???! | [if {Chars.Adam.askedsettingupforfailure} == false] [else="hide"]
+			set {Chars.Adam.askedsettingupforfailure} = true
+			update Adam (Unimpressed) center [animation="Tada"]
+			Adam: I was just providing obstacles to encourage character development.
+			You: You menace!
+			Adam: All in the day's work, manager.
+			jump adamconculsion
+		- Do I get a reward?
+			if {Chars.Adam.affection} >= 4.0:
+				update Adam (Stressed) center [animation="Tada"]
+				Adam: Reward?
+				Adam: Ok. I'll humor you.
+				Adam: [i]It seems Adam is really fond of you [/i]
+				label reward
+				update Adam (Default) center [animation="Tada"]
+				Adam: What do you want?
+				- Food
+					You: Given me lots of food.
+					update Adam (Stressed) center [animation="Tada"]
+					Adam: Uhm. What kind  of food?
+					if {Chars.Jean.is_weekend_date}  ==  true or {Chars.Chelsea.is_weekend_date}} == true:
+						You: [i] Maybe you could've asked Adam to take you out for dinner...[/i]
+						You: [i] But you already have plans for the weekend so..[/i]
+						- Let's have a team lunch!
+							update Adam (Default) center [animation="Tada"]
+							Adam: Team... Lunch?
+							- Yep!
+								jump teamlunch
+							- on second thought...
+								Adam: Yes?
+								jump reward
+							label teamlunch
+							You: Yeah! Team lunch! I'm going out this weekend so...
+							set {Chars.Adam.askedforteamlunch} = true
+							update Adam (Unimpressed) center [animation="Tada"]
+							Adam: Yes....
+							if {Chars.Chelsea.is_weekend_date} == true:
+								Adam: I've caught wind that your and Chelsea are hitting it off.
+								You: What.
+								update Adam (Default) center [animation="Tada"]
+								Adam: I've got eyes everywhere, manager.
+								if {Chars.Chelsea.ratted_to_adam_times} == 1.0:
+									Adam: For someone who also love to [b]tell  on her[/b] to me..
+									Adam: This progression is so...unexpected.
+									Adam: It's amusing.
+									You: ugh.
+									[signal arg_type="dict" arg="{"conf_val":5}"]
+								Adam: You should enjoy your weekend.
+								set {Chars.Adam.affection} += 1.0
+								set {Chars.Chelsea.affection} += 2.0
+								Adam: +1 ❤︎ Adam
+								Chelsea: +2 ❤︎ Chelsea
+								[end_timeline]
+							elif {Chars.Jean.is_weekend_date} == true:
+								Adam: So Jean and you....
+								You: What.
+								update Adam (Default) center [animation="Tada"]
+								Adam: I've got eyes everywhere, manager.
+								if {Chars.Jean.quit_job} == true:
+									label jeanquit
+									Adam: So now I can rule out that you've convinced her to quit?
+									You: Er....
+									update Adam (Stressed) center [animation="Tada"]
+									Adam: So I was right.
+									Adam: I hope you've made a really good decision, manager.
+									[wait time="1.0"]
+									update Adam (Default) center [animation="Tada"]
+									Adam: You're responsible.
+								else:
+									Adam: I'm glad that this does help keep the team efficient.
+								Adam: You should enjoy your weekend.
+								set {Chars.Adam.affection} += 1.0
+								Adam: +1 ❤︎ Adam
+								if {Chars.Jean.affection} >= 6.0:
+									set {Chars.Jean.affection} += 2.0
+									Jean: +2 ❤︎ Jean
+								[end_timeline]
+						- Snacks!
+							jump snacks
+						- On second thought...
+							jump onsecondthought
+					else:
+						- Take me out to dinner. | [if {Chars.Adam.is_romance} == true] [else="disable" alt_text="Your relationship with Adam remains platonic..."]
+							label takemeout
+							[i] You feel like you're about to make a big decisoin[/i]
+							You: Take me out to dinner... or lunch?
+							Adam: Adam stiffens up lightly.
+							Adam: Well.
+							Adam: If that's what you want, theres this new place I know of.
+							update Adam (Stressed) center [animation="Tada"]
+							- Please Adam! | [if {Chars.Adam.is_romance} == true]
+								jump agreetodinner
+							- On second... thought.
+								update Adam (Unimpressed) center [animation="Tada"]
+								label onsecondthought
+								Adam: Yes?
+								Adam: [i] You can feel that Adam is slightly annoyed. [/i]
+								set {Chars.Adam.affection} -= 1.0
+								Adam: -1 ❤︎ Adam
+								jump reward
+							label agreetodinner
+							set {Chars.Adam.affection} += 10.0
+							set {Chars.Adam.is_weekend_date} = true
+							[signal arg_type="dict" arg="{"conf_val":-10}"]
+							Adam: +10 ❤︎ Adam
+							You: Done and dusted. When are we heading?
+							update Adam (Smirk) center [animation="Tada"]
+							Adam: He grins.
+							Adam: He actually grins.
+							Adam: Someone's excited for the weekend.
+							You: Naturally.
+							[end_timeline]
+						- Snacks
+							jump snacks
+						- on second thought...
+							jump onsecondthought
+					- Snacks
+						label snacks
+						You: Give me a ton of snacks.
+						set {Chars.Adam.askedforsnacks} = true
+						update Adam (Unimpressed) center [animation="Tada"]
+						Adam: Wow,  you're really a kid aren't you?
+						You: You said I could have anything I want.
+						Adam: Fine.
+						set {Chars.Adam.affection} += 1.0
+						[signal arg_type="dict" arg="{"ener_val":20.0}"]
+						Adam: +1 ❤︎ Adam
+						[end_timeline]
+					- On the second thought....
+						jump onsecondthought
+				- A raise. A big raise.
+					update Adam (HoldingBack) center [animation="Tada"]
+					Adam: Adam snorts.
+					Adam: Of course you'd want a raise.
+					- Naturally...
+						You: Naturally I want a raise.
+						You: This job isn't helpng my mental state.
+						Adam: Haha.
+						if {Chars.Jean.quit_job} == true:
+							jump jeanquit
+						update Adam (Default) center [animation="Tada"]
+						Adam: Let's see what I can do about that raise.
+						Adam: [i]Adam will probably do something about that [/i]
+						set {Chars.Adam.asked_for_a_raise} = true
+						[signal arg_type="dict" arg="{"ener_val":20.0}"]
+						set {Chars.Adam.affection} += 1.0
+						Adam: +1 ❤︎ Adam
+						[end_timeline]
+					- On a second thought...
+						jump onsecondthought
+				- For you to open up to me. | [if {You.traits.empathy} >= 4.0] [else="disable" alt_text="You need 4x QuietEmpathy"]
+					update Adam (Unimpressed) center [animation="Tada"]
+					Adam: What?
+					- ... On a second thought...
+						jump onsecondthought
+					- You heard me.
+						set {Chars.Adam.affection} += 2.0
+						Adam: +2 ❤︎ Adam
+						You: You heard me.
+						You: I want to get to know you better.
+						update Adam (Stressed) center [animation="Tada"]
+						Adam: About my job or about me?
+						- What do you do?
+							update Adam (Default) center [animation="Tada"]
+							set {Chars.Adam.affection} += 1.0
+							Adam: +1 ❤︎ Adam
+							set {Chars.Adam.askedaboutlife} = true
+							Adam: I invest in projects.
+							Adam: I buy stocks.
+							Adam: I'm one of this company's biggest shareholders.
+							You: Wow.
+							Adam: Satisfied?
+							- Not really....
+								update Adam (Stressed) center [animation="Tada"]
+								Adam: My job isn't that interesting unless you want a deep dive on it.
+								You: You could've just told me you're a businessman.
+								Adam: That's your job isn't it?
+								[end_timeline]
+							- You're amazing.
+								set {Chars.Adam.affection} += 1.0
+								Adam: +1 ❤︎ Adam
+								update Adam (HoldingBack) center [animation="Tada"]
+								Adam: He raises a brow.
+								Adam: And you're easily impressed by abstract descriptions.
+								if {Chars.Adam.is_romance} == true:
+									if {Chars.Jean.is_weekend_date} == true or {Chars.Chelsea.is_weekend_date} == true:
+										jump maybecould'veaskedout
+									else:
+										You: But I want to get to know you more...
+										jump takemeout
+								else:
+									[end_timeline]
+						- I want to know about you as a person. | [if {Chars.Adam.is_romance} == true] [else="disable" alt_text="Your relationship with Adam remains platonic."]
+							update Adam (HoldingBack) center [animation="Tada"]
+							set {Chars.Adam.affection} += 1.0
+							Adam: +1 ❤︎ Adam
+							set {Chars.Adam.askedaboutlife} = false
+							Adam: So you want an autobiography read out to you?
+							You: No....
+							if {Chars.Jean.is_weekend_date} == true or {Chars.Chelsea.is_weekend_date} == true:
+								label maybecould'veaskedout
+								You: [i] Maybe i could've asked Adam what he was doing in the weekends [/i]
+								You: [i] But I'm already busy this weekend [/i]
+								[end_timeline]
+							else:
+								jump takemeout
+			else:
+				update Adam (Stressed) center [animation="Tada"]
+				Adam: [i]Adam isn't sure if youre being serious or not. [/i]
+				Adam: Having a job is a reward enough isn't it, manager?
+				Adam: [i] Maybe you shoul've improved your relationship with him? [/i]
+				set {Chars.Adam.affection} -= 2.0
+				Adam: -2 ❤︎ Adam
+				[end_timeline]
+		- Boo Yeah! I'm the best
+			update Adam (HoldingBack) center [animation="Tada"]
+			if {Chars.Adam.affection} >= 4.0:
+				Adam: How smug...
+				if {Chars.Adam.team_brain_nickname} == true:
+					Adam: But I guess that's what the [wave]team brain[/wave] does
+					[signal arg_type="dict" arg="{"conf_val":-15}"]
+				Adam: I think this calls for something so...
+				jump reward
+			else:
+				label foundouturgoodaturjob
+				update Adam (Stressed) center [animation="Tada"]
+				Adam: Yes, you apparently found out you're good at your job.
+				update Adam (Unimpressed) center [animation="Tada"]
+				Adam: Congrats.
+				Adam: [i] You feel like Adam would be nicer if he liked you a little bit more [/i]
+				[end_timeline]
+		- Can't let you catch me lacking
+			update Adam (Stressed) center [animation="Tada"]
+			Adam: Huh... What are you talking about?
+			set {Chars.Adam.affection} -= -1.0
+			Adam: -1 ❤︎ Adam
+			if {Chars.Adam.affection} >= 4.0:
+				Adam: Anways...
+				Adam: You did good so this calls for something...
+				update Adam (Default) center [animation="Tada"]
+				jump reward
+			else:
+				jump foundouturgoodaturjob
+	Adam: Keep up next time.
+update Adam (Stressed) [animation="Shake X"]
+You: You feel like you coud've completed more projects to get Adam's respect.
+Adam: You did your job.
+Adam: Not the best way of handling things but... you've meet expectations the very least.
+if {Chars.Adam.affection} >= 6.0:
+	Adam: Hm. But your insights have been really...
+	Adam: Helpful.
+	You: Wait really?
+	You: I'm so happy.
+	You: Do I get a reward...?
+	Adam: Adam sighs but he entertains you.
+	Adam: [i] Looks like he's fond of you [/i]
+	jump reward
+else:
+	Adam: Keep on improving. You could probably hone that.. potential
+	- You think I have potential?
+		Adam: Everyone has potential.
+		Adam: Keep up.
+	- I wished I did more.
+		Adam: Wishing only comes after failing to take action.
+		Adam: Keep up next time.

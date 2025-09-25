@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://db4788ligy5vm"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_2mxuj"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_fhabp"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_olis4"]
+
+[sub_resource type="Resource" id="Resource_lyo7r"]
+script = ExtResource("1_2mxuj")
+energy_val = 30
+conf_val = -20
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_07qr4"]
+script = ExtResource("2_fhabp")
+choice_text = "You begin the sync with a check-in. You ask how people are feeling—not just what they’re building."
+cho_cons = SubResource("Resource_lyo7r")
+active = true
+
+[sub_resource type="Resource" id="Resource_n3o7d"]
+script = ExtResource("1_2mxuj")
+energy_val = -20
+conf_val = -30
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_fqkp5"]
+script = ExtResource("2_fhabp")
+choice_text = "You use the sync to map out dependencies, identify systemic misalignments, and propose structural fixes."
+cho_cons = SubResource("Resource_n3o7d")
+active = true
+
+[sub_resource type="Resource" id="Resource_l04bj"]
+script = ExtResource("1_2mxuj")
+energy_val = -16
+conf_val = 1
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_kvhpd"]
+script = ExtResource("2_fhabp")
+choice_text = "Step back and observe the dynamics before acting. (Team Sync)"
+cho_cons = SubResource("Resource_l04bj")
+active = true
+
+[resource]
+script = ExtResource("3_olis4")
+id = 11
+title = "Mid-Sprint Misalignment"
+spawn_day = 1
+spawn_time = 23
+deadline_day = 1
+deadline_time = 13
+description = "The sprint is halfway through, and things are drifting. Designers are iterating on features that devs haven’t scoped. QA is testing outdated builds. Product is pushing new priorities without context. Everyone’s working—but not together. The roadmap is intact, but the rhythm is off. You need to realign the team before the sprint derails."
+collectible1 = 8
+collectible2 = 2
+givenup_collectible = 1
+choice1 = SubResource("Resource_07qr4")
+choice2 = SubResource("Resource_fqkp5")
+choice3 = SubResource("Resource_kvhpd")

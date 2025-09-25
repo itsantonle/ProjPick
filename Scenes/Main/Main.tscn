@@ -1,0 +1,215 @@
+[gd_scene load_steps=23 format=3 uid="uid://dfwmnrci3ppcc"]
+
+[ext_resource type="Script" uid="uid://u05aa84h3cr3" path="res://Scenes/Main/Main.gd" id="1_o8wgc"]
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_qtv3y"]
+[ext_resource type="Texture2D" uid="uid://dvnclu5spn24c" path="res://Assets/Backgrounds/main-bg.jpg" id="2_4vhfm"]
+[ext_resource type="PackedScene" uid="uid://86aoa6s1vm8m" path="res://Scenes/StatusDisplay/StatusDisplay.tscn" id="3_cmk6n"]
+[ext_resource type="PackedScene" uid="uid://ddcca77dp8oe6" path="res://Scenes/Sidebar/SideBar.tscn" id="3_w20t6"]
+[ext_resource type="PackedScene" uid="uid://cgkfivtiqg1q0" path="res://Scenes/Collection/CollectionPrompt.tscn" id="4_7npjy"]
+[ext_resource type="Texture2D" uid="uid://tbi5ox5ua02p" path="res://Assets/Buttons/button_sleep_normal.png" id="6_dvlhv"]
+[ext_resource type="PackedScene" uid="uid://60rwetncf5h7" path="res://Scenes/ActionButton/ActionButton.tscn" id="6_wgovn"]
+[ext_resource type="PackedScene" uid="uid://xkeqhsf00fsw" path="res://Scenes/ProjectPrompt/ProjectPrompt.tscn" id="7_aw1lf"]
+[ext_resource type="Texture2D" uid="uid://c03emj7rcjnc" path="res://Assets/Buttons/menu_btn_play.png" id="7_qdkat"]
+[ext_resource type="PackedScene" uid="uid://cja3cknpoj5wj" path="res://Scenes/SceneGUI/SceneGui.tscn" id="8_5s61s"]
+[ext_resource type="Texture2D" uid="uid://cmjwurc2lxoqd" path="res://Assets/Buttons/button_col_normal.png" id="8_cv8e0"]
+[ext_resource type="PackedScene" uid="uid://dkgmdp4q2j26y" path="res://Scenes/PopUp/PopUp.tscn" id="9_7npjy"]
+[ext_resource type="Texture2D" uid="uid://dmkhi15dgwpr8" path="res://Assets/Buttons/button_socialize_normal.png" id="9_hkvnm"]
+[ext_resource type="Texture2D" uid="uid://2bv8qtrqhrdh" path="res://Assets/Buttons/button_task_list_normal.png" id="10_5ci8a"]
+[ext_resource type="PackedScene" uid="uid://dhy6esl553r3" path="res://Scenes/TaskListPrompt/TaskListPrompt.tscn" id="14_18xdc"]
+[ext_resource type="PackedScene" uid="uid://csdjumw5nakc7" path="res://Scenes/SocialPrompt/SocialPrompt.tscn" id="15_epx8f"]
+[ext_resource type="Script" uid="uid://b6j3bx7ayhxx8" path="res://Scenes/StatsNotifContainer/StatsNotifContainer.gd" id="18_hcu3t"]
+[ext_resource type="AudioStream" uid="uid://cng11t34smil5" path="res://Assets/Music/757411__simmys_recycle_bin__ab-chill-synths-loop-130-bpm.wav" id="19_xggvw"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="20_udh0u"]
+[ext_resource type="PackedScene" uid="uid://db7t7bma33ypy" path="res://Scenes/ProgressDay/ProgressDay.tscn" id="21_xggvw"]
+[ext_resource type="PackedScene" uid="uid://dxcxuplkrlgc4" path="res://Scenes/LeftHandInstructions/LeftHandInstructions.tscn" id="22_xd21n"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o8wgc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.435422, 0.43348, 1)
+
+[node name="Background" type="TextureRect" parent="."]
+modulate = Color(1, 1, 1, 0.764706)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_4vhfm")
+
+[node name="StatusDisplay" parent="." instance=ExtResource("3_cmk6n")]
+layout_mode = 1
+offset_right = 348.0
+offset_bottom = 187.0
+
+[node name="ConfFilter" type="ColorRect" parent="."]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.247059, 0.247059, 0.384314)
+
+[node name="SideBar" parent="." instance=ExtResource("3_w20t6")]
+layout_mode = 1
+offset_left = -176.0
+
+[node name="ActionButtons" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="ActionButtons"]
+layout_mode = 2
+theme = ExtResource("1_qtv3y")
+color = Color(0.0874383, 0.745697, 0.88492, 0.509804)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ActionButtons"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_qtv3y")
+
+[node name="Skip" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+layout_mode = 2
+texture_normal = ExtResource("7_qdkat")
+text = ExtResource("7_qdkat")
+btn_name = "Skip Time"
+
+[node name="Rest" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+layout_mode = 2
+text = ExtResource("6_dvlhv")
+btn_name = "Rest"
+
+[node name="Collection" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+layout_mode = 2
+text = ExtResource("8_cv8e0")
+btn_name = "Collection"
+
+[node name="Socialize" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+layout_mode = 2
+text = ExtResource("9_hkvnm")
+btn_name = "Socialize"
+
+[node name="TaskList" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+layout_mode = 2
+text = ExtResource("10_5ci8a")
+btn_name = "Task List"
+
+[node name="Socialize3" parent="ActionButtons/HBoxContainer" instance=ExtResource("6_wgovn")]
+visible = false
+layout_mode = 2
+text = ExtResource("9_hkvnm")
+btn_name = "People"
+
+[node name="ConfusedFilterLabel" type="Label" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -276.0
+offset_top = -17.5
+offset_right = 276.0
+offset_bottom = 17.5
+grow_horizontal = 2
+grow_vertical = 2
+mouse_force_pass_scroll_events = false
+theme = ExtResource("20_udh0u")
+text = "You're confused, time might not be as it seems."
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CollectionPrompt" parent="." instance=ExtResource("4_7npjy")]
+visible = false
+layout_mode = 1
+
+[node name="ProjectPrompt" parent="." instance=ExtResource("7_aw1lf")]
+visible = false
+layout_mode = 1
+
+[node name="SceneGUI" parent="." instance=ExtResource("8_5s61s")]
+visible = false
+layout_mode = 1
+
+[node name="TaskListPrompt" parent="." instance=ExtResource("14_18xdc")]
+visible = false
+layout_mode = 1
+offset_top = -215.5
+offset_bottom = 215.5
+
+[node name="SocialPrompt" parent="." instance=ExtResource("15_epx8f")]
+visible = false
+layout_mode = 1
+
+[node name="PopUp" parent="." instance=ExtResource("9_7npjy")]
+visible = false
+layout_mode = 1
+
+[node name="MainSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("19_xggvw")
+volume_db = -10.0
+autoplay = true
+
+[node name="PopUpTimer" type="Timer" parent="."]
+wait_time = 1.5
+one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="StatsNotifContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("18_hcu3t")
+metadata/_custom_type_script = "uid://b6j3bx7ayhxx8"
+
+[node name="ProgressDay" parent="." instance=ExtResource("21_xggvw")]
+visible = false
+layout_mode = 1
+mouse_filter = 1
+
+[node name="LeftHandInstructions" parent="." instance=ExtResource("22_xd21n")]
+layout_mode = 1
+
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Skip" to="." method="_on_skip_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Rest" to="." method="_on_rest_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Collection" to="." method="_on_collection_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Socialize" to="." method="_on_socialize_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/TaskList" to="." method="_on_task_list_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Socialize3" to="." method="_on_socialize_pressed"]
+[connection signal="timeout" from="PopUpTimer" to="." method="_on_pop_up_timer_timeout"]

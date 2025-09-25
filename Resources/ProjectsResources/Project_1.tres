@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dlf5n2c17sqey"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_o81h0"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_ajg2l"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_cbju1"]
+
+[sub_resource type="Resource" id="Resource_qgmm5"]
+script = ExtResource("1_o81h0")
+energy_val = -20
+conf_val = 20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_m3fcf"]
+script = ExtResource("2_ajg2l")
+choice_text = "Call an emergency all-hands meeting to realign the team. You walk through the spec line-by-line, clarify blockers, and assign immediate action items."
+cho_cons = SubResource("Resource_qgmm5")
+active = true
+
+[sub_resource type="Resource" id="Resource_r5y4x"]
+script = ExtResource("1_o81h0")
+energy_val = -40
+conf_val = 0
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_4ehqc"]
+script = ExtResource("2_ajg2l")
+choice_text = "Stay late and rebuild the UI prototype yourself, bypassing the bottleneck."
+cho_cons = SubResource("Resource_r5y4x")
+active = true
+
+[sub_resource type="Resource" id="Resource_2vhq4"]
+script = ExtResource("1_o81h0")
+energy_val = -14
+conf_val = -18
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_5gdtf"]
+script = ExtResource("2_ajg2l")
+choice_text = "Step back and observe the dynamics before acting. (Prototype Pitch)"
+cho_cons = SubResource("Resource_2vhq4")
+active = true
+
+[resource]
+script = ExtResource("3_cbju1")
+id = 1
+title = "The Stalled Sprint"
+spawn_day = 0
+spawn_time = 22
+deadline_day = 0
+deadline_time = 5
+description = "Midway through a critical sprint, your team hits a wall. The UI spec—approved weeks ago—is now causing bottlenecks between design and animation. The lead developer insists on sticking to it, citing client expectations. Tensions rise. The team’s energy dips. You sense that if this isn’t addressed now, the demo will be compromised."
+collectible1 = 3
+collectible2 = 1
+givenup_collectible = 4
+choice1 = SubResource("Resource_m3fcf")
+choice2 = SubResource("Resource_4ehqc")
+choice3 = SubResource("Resource_5gdtf")

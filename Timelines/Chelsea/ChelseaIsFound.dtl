@@ -1,0 +1,143 @@
+join You center
+set {Chars.Chelsea.talk_times} += 1.0
+[signal arg_type="dict" arg="{"bg":"cafe"}"]
+You: You finally find her. Chelsea’s tucked away in a corner café, hoodie up, laptop closed.
+join Chelsea (Unimpressed) center [animation="Bounce In"]
+Chelsea: She sees you and stiffens. Her eyes flash—not with defiance, but something rawer\: embarrassment.
+update Chelsea (Anger) [animation="Shake X"]
+Chelsea: It's clear she underestimated your abilities.
+if {Chars.Chelsea.affection} <= 2.0:
+	update Chelsea (Anger) [animation="Shake X"]
+	[signal arg_type="dict" arg="{"ener_val":-10}"]
+	You: [i]You haven't really been treating Chelsea kindly [/i]
+	Chelsea: What you do want?
+	Chelsea: She's annoyed and sound angry again.
+	Chelsea: She wants you to stay away.
+	jump comfort
+else:
+	[signal arg_type="dict" arg="{"ener_val":-10}"]
+	update Chelsea (Default) [animation="Tada"]
+	Chelsea: Just leave me alone...
+	Chelsea: She sounds defeated, like a deflated balloon
+	jump comfort
+	label comfort
+	if {Chars.Chelsea.looked_for_attempts} >= 2.0:
+		You: I've looked for you [b] everywhere! [/b]
+		Chelsea: And now you've found me... How shocking.
+		update Chelsea (Unimpressed) [animation="Tada"]
+		I ...
+		- waited outside your house
+			update Chelsea (Anger) [animation="Tada"]
+			Chelsea: What?!
+			Chelsea: What is [b]wrong[/b] with you?
+			[signal arg_type="dict" arg="{"ener_val":-10.0}"]
+			set {Chars.Chelsea.affection} -= 4.0
+			Chelsea: -4 ❤︎ Chelsea
+			jump main confrontation
+		- asked Jean | [if {Chars.Jean.asked_abt_chelsea} == true] [else="disable" alt_text="Must've asked Jean about Chelsea"]
+			update Chelsea (Smug) [animation="Tada"]
+			set {Chars.Chelsea.affection} += 1.0
+			Chelsea: +1 ❤︎ Chelsea
+			Chelsea: Hah! So typical!
+			Chelsea: I'm glad you're using your brain for once.
+			update Chelsea (Unimpressed) [animation="Tada"]
+			jump main confrontation
+		- talked to Adam | [if {Chars.Adam.asked_abt_chelsea} == true] [else="disable" alt_text="Must've asked Adam about Chelsea"]
+			update Chelsea (Anger) [animation="Tada"]
+			Chelsea: What the.... ??
+			if {Chars.Chelsea.ratted_to_adam_times} >= 2.0:
+				set {Chars.Chelsea.affection} -= 10.0
+				Chelsea: -10❤︎ Chelsea
+				[wait time="1.0"]
+				You: I KNEW YOU WERE A SNITCH!!!
+				update Chelsea (Anger) [animation="Tada"]
+			else:
+				set {Chars.Chelsea.affection} -= 4.0
+				Chelsea: -4 ❤︎ Chelsea
+				Chelsea: Why would you do that?
+			jump main confrontation
+			[signal arg_type="dict" arg="{"ener_val":-10.0}"]
+	label main confrontation
+	You: You...
+	- Tell her you were worried
+		set {Chars.Chelsea.affection} += 2.0
+		Chelsea: +2 ❤︎ Chelsea
+		You: I was worried.
+		update Chelsea (Unimpressed) [animation="Tada"]
+		Chelsea: Well, whatever.
+		update Chelsea (Smug) [animation="Shake X"]
+		Chelsea: You already won so what do you want me to do?
+		Chelsea: Now you're here still tryna fix me...
+		- I didn't come here to fix you... | [if {Chars.Chelsea.affection} >= 4.0] [else="disable" alt_text="You need to be closer to Chelsea..."]
+			You: I didn’t come to fix you. I came to find you.
+			You: Please Chels.
+			set {Chars.Chelsea.affection} += 2.0
+			Chelsea: +2 ❤︎ Chelsea
+			Chelsea: She doesn't respond, ignores you completely.
+			update Chelsea (Unimpressed) [animation="Shake X"]
+			if {Chars.Chelsea.consider_as_rival} == true:
+				set {Chars.Chelsea.affection} += 2.0
+				Chelsea: +2 ❤︎ Chelsea
+				You: [i]You feel like Chelsea has finally acknowledged you as a rival. [/i]
+			label dontleave
+			set {Chars.Chelsea.stayed_at_cafe} = true
+			You: You don't leave. You sit a table away.
+			You: But you stay.
+			set {Chars.Chelsea.affection} += 2.0
+			Chelsea: +2 ❤︎ Chelsea
+			[signal arg_type="dict" arg="{"ener_val":10.0}"]
+			[end_timeline]
+		- Yeah you have issues...
+			label issues
+			update Chelsea (Anger) [animation="Tada"]
+			set {Chars.Chelsea.affection} -= 2.0
+			Chelsea: -2 ❤︎ Chelsea
+			You: [i] You might've hit a sore spot with Chelsea. Now she's thinking about everything you've done against her [/i]
+			if {Chars.Chelsea.ratted_to_adam_times} >= 1.0:
+				update Chelsea (Anger) [animation="Tada"]
+				Chelsea: You  [b] ratted me out[/b] to Mr.Adam
+				set {Chars.Chelsea.affection} -= 1.0
+				Chelsea: -1 ❤︎ Chelsea
+				[signal arg_type="dict" arg="{"conf_val":5.0,"ener_val":-5}"]
+			if {Chars.Chelsea.called_slow} >= 1.0:
+				update Chelsea (Anger) [animation="Tada"]
+				Chelsea: You called me [b] slow[/b]
+				set {Chars.Chelsea.affection} -= 1.0
+				Chelsea: -1 ❤︎ Chelsea
+				[signal arg_type="dict" arg="{"conf_val":10}"]
+			if {Chars.Chelsea.told_lame} >= 1.0:
+				update Chelsea (Anger) [animation="Tada"]
+				Chelsea: You called me [b] lame[/b]
+				set {Chars.Chelsea.affection} -= 1.0
+				Chelsea: -1 ❤︎ Chelsea
+				[signal arg_type="dict" arg="{"ener_val":-10.0}"]
+			Chelsea: She flares out in anger.
+			Chelsea: Then just leave! Leave me alone! I hate you!
+			You: You retaliate by...
+			- You're such a coward...
+				label callheracoward
+				update Chelsea (Anger) [animation="Shake X" length="1.0" wait="true"]
+				set {Chars.Chelsea.affection} -= 1.0
+				Chelsea: -1 ❤︎ Chelsea
+				[i]Letting out your frustration replenishes your energy a bunch apparently [/i]
+				[signal arg_type="dict" arg="{"ener_val":20.0}"]
+				You: All you do is boast and  whine.
+				You: You left Jean and the others working on this big project.
+				update Chelsea (Anger) [animation="Shake X"]
+				Chelsea: Her eye twitches but she choose to ignore you. Her anger is seething.
+				jump leaveorstay
+			- I'm sorry...
+				update Chelsea (Anger) [animation="Shake X"]
+				Chelsea: Her anger doesn't dissipate.
+				Chelsea: She remains silent.
+				label leaveorstay
+				You: [i]Chelsea might appreciate you staying... [/i]
+				You: You choose to...
+				- Stay at the cafe
+					jump dontleave
+				- Leave
+					You: You leave the cafe. Things are tense.
+					set {Chars.Chelsea.affection} -= 3.0
+					Chelsea: -3  ❤︎ Chelsea
+	- Express how much of a coward she is
+		jump callheracoward

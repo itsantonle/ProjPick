@@ -1,0 +1,18 @@
+[gd_scene load_steps=5 format=3 uid="uid://dto2b5qp183b4"]
+
+[ext_resource type="Texture2D" uid="uid://tbi5ox5ua02p" path="res://Assets/Buttons/button_sleep_normal.png" id="1_gt1am"]
+[ext_resource type="Script" uid="uid://dwr2ubt2bqss6" path="res://Scenes/TaskItem/TaskItem.gd" id="2_u0rfo"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_cvgbt"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_u0rfo"]
+
+[node name="TaskItem" type="Button"]
+offset_right = 8.0
+offset_bottom = 8.0
+theme_override_constants/icon_max_width = 50
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_cvgbt")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_u0rfo")
+text = "Task Item, Collect {FEROUCIOUS DECISION PLAN AND SKI}"
+icon = ExtResource("1_gt1am")
+script = ExtResource("2_u0rfo")

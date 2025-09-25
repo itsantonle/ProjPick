@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c6rkuxkeiyrcp"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_7go0t"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_u58tf"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_yvsuq"]
+
+[sub_resource type="Resource" id="Resource_maxye"]
+script = ExtResource("1_7go0t")
+energy_val = -30
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_rwhdh"]
+script = ExtResource("2_u58tf")
+choice_text = "You define the pulse scope: which channels to monitor, which metrics to track, and who owns what."
+cho_cons = SubResource("Resource_maxye")
+active = true
+
+[sub_resource type="Resource" id="Resource_rsbc1"]
+script = ExtResource("1_7go0t")
+energy_val = 20
+conf_val = 5
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_j4iik"]
+script = ExtResource("2_u58tf")
+choice_text = "You highlight fan art, emotional reviews, and emergent play. You inspire the team to care."
+cho_cons = SubResource("Resource_rsbc1")
+active = true
+
+[sub_resource type="Resource" id="Resource_uqlcw"]
+script = ExtResource("1_7go0t")
+energy_val = 1
+conf_val = -16
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_x76me"]
+script = ExtResource("2_u58tf")
+choice_text = "Step back and observe the dynamics before acting. (Community Pulse)"
+cho_cons = SubResource("Resource_uqlcw")
+active = true
+
+[resource]
+script = ExtResource("3_yvsuq")
+id = 34
+title = "Community Pulse"
+spawn_day = 3
+spawn_time = 12
+deadline_day = 3
+deadline_time = 1
+description = "he game is live. Players are talking—on Discord, in reviews, through analytics—but the signals are mixed. Some praise the narrative depth, others complain about grind. A few are creating fan art, while others are rage-quitting over balance. You’ve proposed a Community Pulse round to synthesize feedback, surface emotional truths, and guide future updates. How you lead this moment will determine whether the community feels heard—or drifts away."
+collectible1 = 1
+collectible2 = 4
+givenup_collectible = 8
+choice1 = SubResource("Resource_rwhdh")
+choice2 = SubResource("Resource_j4iik")
+choice3 = SubResource("Resource_x76me")

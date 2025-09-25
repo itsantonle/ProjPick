@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://bqu6xpfqxdafc"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_cofj1"]
+
+[resource]
+script = ExtResource("1_cofj1")
+type = 2
+description = "You see the big picture and understand how parts interconnect."
+time_val = -1
+ener_val = -15
+conf_val = -50

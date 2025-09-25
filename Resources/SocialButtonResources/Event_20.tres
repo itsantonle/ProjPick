@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://mpxswptlodpn"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_lpb23"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_43oj2"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_eokeh"]
+
+[sub_resource type="Resource" id="Resource_myoxd"]
+script = ExtResource("1_lpb23")
+energy_val = -4
+conf_val = -8
+time_val = 1
+
+[sub_resource type="Resource" id="Resource_k2i4i"]
+script = ExtResource("2_43oj2")
+choice_text = "Do you want to engage with Event 19?"
+cho_cons = SubResource("Resource_myoxd")
+active = true
+
+[resource]
+script = ExtResource("3_eokeh")
+id = 20
+type = 0
+choice = SubResource("Resource_k2i4i")
+collectible = 6
+event_name = "Complicated Adam and Much More Complicated You"
+event_description = "Adam’s anger isn’t random. It’s rhythmic. He snaps when the sprint drifts. He tightens control when ambiguity creeps in. He demands results—not because he’s cruel, but because he’s terrified of failure dressed as collaboration.You start to see it. His fury is a feedback loop. His coldness? A shield against chaos. And you? You’re not here to soothe him. You’re here to match him."
+spawn_day = 3
+spawn_time = 6

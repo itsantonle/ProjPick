@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://dedjc6wubyjrb"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_dole1"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_5p1e8"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_mta0x"]
+
+[sub_resource type="Resource" id="Resource_7reo2"]
+script = ExtResource("1_dole1")
+energy_val = -3
+conf_val = -5
+time_val = 2
+
+[sub_resource type="Resource" id="Resource_st2a3"]
+script = ExtResource("2_5p1e8")
+choice_text = "Do you want to engage with Event 5?"
+cho_cons = SubResource("Resource_7reo2")
+active = true
+
+[resource]
+script = ExtResource("3_mta0x")
+id = 5
+type = 0
+choice = SubResource("Resource_st2a3")
+collectible = 3
+event_name = "Meeting Chelsea  - the absentee"
+event_description = "Chelsea finally shows up. Three sprints late, two deadlines missed, and one Slack message that just said “lol.” She bursts into the meeting like a storm in a coffee shop—half-apologetic, half-inspired, and fully chaotic. Her laptop’s covered in stickers. Her ideas are brilliant. Her commits are untraceable.The team braces for impact. You don’t.You lean into the chaos."
+spawn_day = 1
+spawn_time = 17

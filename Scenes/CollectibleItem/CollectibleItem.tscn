@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://womiu8m13ole"]
+
+[ext_resource type="Texture2D" uid="uid://dck6dvmva8h0p" path="res://icon.svg" id="1_kmmiu"]
+[ext_resource type="Script" uid="uid://44dwcc7l16ga" path="res://Scenes/CollectibleItem/CollectibleItem.gd" id="2_gnqi8"]
+
+[node name="CollectibleItem" type="TextureButton"]
+custom_minimum_size = Vector2(64, 64)
+texture_normal = ExtResource("1_kmmiu")
+ignore_texture_size = true
+stretch_mode = 4
+script = ExtResource("2_gnqi8")
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

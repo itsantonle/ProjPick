@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c4k0tl2mcp4ut"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_3u1hj"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_us8qu"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_bueyy"]
+
+[sub_resource type="Resource" id="Resource_q8wj0"]
+script = ExtResource("1_3u1hj")
+energy_val = 40
+conf_val = -20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_guyb0"]
+script = ExtResource("2_us8qu")
+choice_text = "You meet each dev privately, ask what hurt, what felt unsafe, and what they need to move forward."
+cho_cons = SubResource("Resource_q8wj0")
+active = true
+
+[sub_resource type="Resource" id="Resource_yg1ve"]
+script = ExtResource("1_3u1hj")
+energy_val = -30
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_0gcjj"]
+script = ExtResource("2_us8qu")
+choice_text = "You map the root causes: unclear ownership, missing documentation, and fragile integration points."
+cho_cons = SubResource("Resource_yg1ve")
+active = true
+
+[sub_resource type="Resource" id="Resource_mrys2"]
+script = ExtResource("1_3u1hj")
+energy_val = 0
+conf_val = 13
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_tjs6b"]
+script = ExtResource("2_us8qu")
+choice_text = "Step back and observe the dynamics before acting. (Release QA)"
+cho_cons = SubResource("Resource_mrys2")
+active = true
+
+[resource]
+script = ExtResource("3_bueyy")
+id = 49
+title = "Developer Fight: Friction or Framework"
+spawn_day = 4
+spawn_time = 8
+deadline_day = 4
+deadline_time = 1
+description = "Two developers are in conflict. One refactored a shared module without consulting the other, breaking trait triggers and branching logic. The other feels blindsided and emotionally drained. The tension is bleeding into standups, code reviews, and sprint velocity."
+collectible1 = 8
+collectible2 = 1
+givenup_collectible = 4
+choice1 = SubResource("Resource_guyb0")
+choice2 = SubResource("Resource_0gcjj")
+choice3 = SubResource("Resource_tjs6b")

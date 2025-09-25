@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://bblkb38tb3pdb"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_e5ncc"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_f2iow"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_dd2e7"]
+
+[sub_resource type="Resource" id="Resource_serbk"]
+script = ExtResource("1_e5ncc")
+energy_val = -30
+conf_val = 10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_7daci"]
+script = ExtResource("2_f2iow")
+choice_text = "You analyze past releases and detect hidden rhythms—where bugs spike, where polish slips, where comms lag."
+cho_cons = SubResource("Resource_serbk")
+active = true
+
+[sub_resource type="Resource" id="Resource_wfeqw"]
+script = ExtResource("1_e5ncc")
+energy_val = -40
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_albwb"]
+script = ExtResource("2_f2iow")
+choice_text = "You define the release window, lock scope, and assign final owners. You publish a roadmap with clear deadlines and follow up with direct check-ins."
+cho_cons = SubResource("Resource_wfeqw")
+active = true
+
+[sub_resource type="Resource" id="Resource_2b7j1"]
+script = ExtResource("1_e5ncc")
+energy_val = -7
+conf_val = -6
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_7vbg3"]
+script = ExtResource("2_f2iow")
+choice_text = "Step back and observe the dynamics before acting. (Release Planning)"
+cho_cons = SubResource("Resource_2b7j1")
+active = true
+
+[resource]
+script = ExtResource("3_dd2e7")
+id = 20
+title = "Release Planning"
+spawn_day = 1
+spawn_time = 2
+deadline_day = 2
+deadline_time = 15
+description = "The build is nearing completion. QA is underway, marketing is prepping assets, and stakeholders are asking for timelines. But the team is still refining features, fixing edge cases, and debating polish. You’re leading the release planning session—and how you frame scope, risk, and readiness will shape the launch experience."
+collectible1 = 5
+collectible2 = 1
+givenup_collectible = 7
+choice1 = SubResource("Resource_7daci")
+choice2 = SubResource("Resource_albwb")
+choice3 = SubResource("Resource_7vbg3")

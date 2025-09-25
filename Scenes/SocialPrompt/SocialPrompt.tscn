@@ -1,0 +1,90 @@
+[gd_scene load_steps=5 format=3 uid="uid://csdjumw5nakc7"]
+
+[ext_resource type="Script" uid="uid://dtg7ega4185cy" path="res://Scenes/SocialPrompt/SocialPrompt.gd" id="1_c2kjf"]
+[ext_resource type="PackedScene" uid="uid://cq0spisu6hf65" path="res://Scenes/ChoiceButton/ChoiceButton.tscn" id="1_ttkow"]
+[ext_resource type="Texture2D" uid="uid://u5gwf3ttd0no" path="res://Assets/Scenes/SocialEvents/social_evt_adam.png" id="2_oq2nq"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="3_m7umj"]
+
+[node name="SocialPrompt" type="Control"]
+custom_minimum_size = Vector2(400, 500)
+layout_mode = 3
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c2kjf")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45098)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="VB" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="ImageBox" type="TextureRect" parent="MarginContainer/VB"]
+custom_minimum_size = Vector2(0, 250)
+layout_mode = 2
+texture = ExtResource("2_oq2nq")
+expand_mode = 2
+
+[node name="HB" type="HBoxContainer" parent="MarginContainer/VB"]
+layout_mode = 2
+theme_override_constants/separation = 60
+
+[node name="NameLabel" type="RichTextLabel" parent="MarginContainer/VB/HB"]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 20
+text = "Adam Wiesly"
+fit_content = true
+scroll_active = false
+vertical_alignment = 1
+
+[node name="EncounterType" type="RichTextLabel" parent="MarginContainer/VB/HB"]
+custom_minimum_size = Vector2(250, 30)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+theme_override_font_sizes/normal_font_size = 20
+text = "Social Encounter"
+fit_content = true
+scroll_active = false
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="Details" type="RichTextLabel" parent="MarginContainer/VB"]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+bbcode_enabled = true
+text = "\"Sed ut perspiciatis unde omnis iste natus error sit voluptatem accusantium doloremque laudantium, totam rem aperiam, eaque ipsa quae ab illo inventore veritatis et quasi architecto beatae vitae dicta sunt explicabo. Nemo enim ipsam voluptatem quia voluptas sit aspernatur aut odit aut fugit, sed quia consequuntur magni dolores eos qui ratione voluptatem sequi nesciunt. Neque porro quisquam est, qui dolorem ipsum quia dolor sit amet, consectetur, adipisci velit, sed quia non numquam eius modi tempora incidunt ut labore et dolore magnam aliquam quaerat voluptatem. Ut enim ad minima veniam, quis nostrum exercitationem ullam corporis suscipit laboriosam, nisi ut aliquid ex ea commodi consequatur? Quis autem vel eum iure reprehenderit qui in ea voluptate velit esse quam nihil molestiae consequatur, vel illum qui dolorem eum fugiat quo voluptas nulla pariatur?\"
+
+1914 translation by H. Rackham"
+
+[node name="ChoiceButton" parent="MarginContainer/VB" instance=ExtResource("1_ttkow")]
+layout_mode = 2
+
+[node name="GoBack" type="Button" parent="MarginContainer/VB"]
+layout_mode = 2
+theme = ExtResource("3_m7umj")
+text = "Go Back"
+
+[connection signal="pressed" from="MarginContainer/VB/GoBack" to="." method="_on_go_back_pressed"]

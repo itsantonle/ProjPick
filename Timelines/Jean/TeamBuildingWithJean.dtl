@@ -1,0 +1,159 @@
+join You center
+[signal arg_type="dict" arg="{"bg":"grocery"}"]
+set {Chars.Jean.talk_times} += 1.0
+You: You weren’t planning to see Jean today. Just snacks. Maybe a new notebook. But as you round the corner—there she is.
+join Jean (Worried) center [animation="Fade In Up"]
+Jean: Basket in hand. Eyes wide. And then—crash.
+update Jean [animation="Shake X" length="1.0"]
+Jean: Her basket slips. Items scatter. A can rolls under a shelf. A box of tea cartwheels into traffic.
+You: You move like a glitch in the matrix—chaotic, but laser-focused and catch all the items you can.
+update Jean (Hopeful) [animation="Tada"]
+Jean: Jean looks relieved.
+- Hold up an item... | [if {Chars.Jean.is_romance} == true] [else="disable" alt_text="Your relationship with Jean remains platonic"]
+	update Jean (Happy) [animation="Bounce"]
+	set {Chars.Jean.affection} += 2.0
+	[signal arg_type="dict" arg="{"ener_val":10}"]
+	Jean: +2 ❤︎ Jean
+	Jean: Oh! Hi!
+	Jean: [i]She seems really excited to see you [/i]
+	if {Chars.Jean.told_to_party} >= 1.0:
+		Jean: It's really a coicidence seeing you here!
+		Jean: I had  a ton of fun at that party
+		[signal arg_type="dict" arg="{"conf_val":-5}"]
+		- I had a fun time with you
+			set {Chars.Jean.affection} += 2.0
+			Jean: +2 ❤︎ Jean
+			[signal arg_type="dict" arg="{"ener_val":10}"]
+			update Jean (Blushing) [animation="Bounce"]
+			Jean: Yeah! I had a lot of fun with you too!
+			Jean: So... Are you getting groceries?
+			jump groceries
+		- I had a fun time with Chelsea | [if {Chars.Chelsea.affection} >= 4.0] [else="disable" alt_text="You need to get closer to Chelsea..."]
+			update Jean (Worried) [animation="Shake X"]
+			Jean: [i]Jean seems jealous... [/i]
+			Jean: -2 ❤︎ Jean
+			set {Chars.Jean.affection} -= 2.0
+			Jean: Oh... Do you get along with Chelsea?
+			update Jean (Worried) [animation="Tada"]
+			- She's a menace | [if {Chars.Chelsea.consider_as_rival} == true]
+				You: She's a menace. We compete a bunch.
+				update Jean
+			- I rat her out to Adam | [if {Chars.Chelsea.ratted_to_adam_times} >= 1.0] [else="disable" alt_text="Must've used Adam to threaten Chelsea"]
+				update Jean (Annoyed) [animation="Shake X"]
+				set {Chars.Jean.affection} -= 3.0
+				Jean: -3 ❤︎ Jean
+				Jean: What???
+				Jean: You can't just use Adam's name to threaten people.
+				update Jean (Worried) [animation="Shake X"]
+				Jean: I'm disappointed in you.
+				[end_timeline]
+			- I guess...
+				You: I guess...
+				update Jean
+				Jean: I see... So... Groceries?
+				jump groceries
+		- I had a fun time with Adam | [if {Chars.Chelsea.affection} >= 4.0] [else="disable" alt_text="You need to get close to Adam..."]
+			update Jean (Hopeful) [animation="Shake X"]
+			Jean: [i]Jean seems surprised. [/i]
+			if {Chars.Adam.referred_to} >= 2.0:
+				update Jean (Worried) [animation="Shake X"]
+				Jean: You've been talking about Adam a lot these past days....
+				set {Chars.Adam.referred_to} += 1.0
+				label reallylikeadam
+				Jean: You must really like him.
+				- Hell yeah!
+					Jean: [i]Jean seems jealous... [/i]
+					Jean: -2 ❤︎ Jean
+					set {Chars.Jean.affection} -= 2.0
+					update Jean (Default) [animation="Shake X"]
+					Jean: So.... Groceries..?
+					jump groceries
+				- I need him to like me
+					update Jean (Default)
+					[wait time="1.0"]
+					update Jean (Hopeful) [animation="Tada"]
+					Jean: Ah. Yeah. I need him to like me too.
+					Jean: So, you getting something here?
+					jump groceries
+			else:
+				jump reallylikeadam
+	else:
+		You: [i] You missed the opportunity to invite her to party... [/i]
+		Jean: So, what're you here for?
+		jump groceries
+- You crack a joke to break the tension
+	You: You grab the rogue tea box and hold it up like a trophy.
+	You: This tea just rage-quit the sprint.
+	update Jean (Happy) [animation="Tada"]
+	Jean: Jean laughs.
+	set {Chars.Jean.affection} += 1.0
+	Jean: +1 ❤︎ Jean
+	Jean: It resonates through the isle.
+	Jean: Yeah. I guess it did.
+	Jean: So... it's nice seeing you out of work?
+	if {You.completed_proj} >= 25.0:
+		update Jean (Worried) [animation="Tada"]
+		Jean: You've been doing so much in the office these past days.
+		update Jean (Hopeful) [animation="Tada"]
+		Jean: Make sure not to tire yourself out too much ok?
+		[signal arg_type="dict" arg="{"conf_val":-20,"ener_val":20.0}"]
+		Jean: So... groceries?
+		jump groceries
+	else:
+		Jean: So... groceries?
+		jump groceries
+	label groceries
+	- Yep, something to energize me
+		[signal arg_type="dict" arg="{"ener_val":20.0}"]
+		You: Yep, got an energy drink!
+		[end_timeline]
+	- Needed something to calm me down
+		[signal arg_type="dict" arg="{"conf_val":-20.0}"]
+		You: Yep, got some tea.
+		[end_timeline]
+- Quietly help her gather the other items
+	You: You help her gather the rest of the items that flew too far away from your chaotic hands
+	Jean: That was really impressive.... Was that a gut kinda feel?
+	update Jean (Hopeful) [animation="Tada"]
+	- Yup, all in the guts
+		Jean: +1 ❤︎ Jean
+		set {Chars.Jean.affection} += 1.0
+		You: My arm just shot out, it's like catching deadlines before they're missed
+		Jean: You're buzzing with energy right now.
+		[signal arg_type="dict" arg="{"ener_val":10}"]
+	- No I just panicked and...
+		[signal arg_type="dict" arg="{"conf_val":5.0}"]
+		You: When I panic I tend to do things right.
+		Jean: ?
+		You: I'm suceptible to peer pressure.
+		Jean: You're peer pressured by me...?
+		- Yup
+			update Jean (Worried) [animation="Tada"]
+			Jean: I'm so sorry.
+			Jean: So... Are you getting groceries?
+			jump groceries
+		- Hell nah
+			update Jean (Happy) [animation="Tada"]
+			Jean: Phew.
+			Jean: So you're getting groceries?
+			jump groceries
+- Toss a fruit at her
+	You: You toss a fruit a her before you can help it.
+	Jean: She gets hit by a fruit and it rolls on the ground
+	update Jean (Annoyed) [animation="Shake X"]
+	[wait time="1.0"]
+	update Jean (Worried) [animation="Shake X"]
+	Jean: Ouch. What was that for?
+	Jean: -1 ❤︎ Jean
+	set {Chars.Jean.affection} -= 1.0
+	- Instinct. Sorry.
+		update Jean (Happy)
+		Jean: She breaks out into laughter.
+		Jean: Nice that you have instincts like that.
+	- Testing if you'd fight back
+		Jean: Why..?
+		Jean: -2 ❤︎ Jean
+		set {Chars.Jean.affection} -= 2.0
+		update Jean (Annoyed)
+		You: Stop being a pushover.
+		Jean: !! I- Iam not??

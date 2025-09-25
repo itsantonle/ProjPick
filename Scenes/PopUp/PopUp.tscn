@@ -1,0 +1,63 @@
+[gd_scene load_steps=5 format=3 uid="uid://dkgmdp4q2j26y"]
+
+[ext_resource type="PackedScene" uid="uid://womiu8m13ole" path="res://Scenes/CollectibleItem/CollectibleItem.tscn" id="1_1f80n"]
+[ext_resource type="Script" uid="uid://66osq7lksvx" path="res://Scenes/PopUp/PopUp.gd" id="1_lfl1f"]
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="3_2wbuu"]
+
+[sub_resource type="Resource" id="Resource_14646"]
+script = ExtResource("3_2wbuu")
+type = 9
+description = ""
+time_val = 0
+ener_val = 0
+conf_val = 0
+metadata/_custom_type_script = "uid://bh7pgg0dgold2"
+
+[node name="PopUp" type="Control"]
+custom_minimum_size = Vector2(400, 300)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_lfl1f")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45098)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="GainedLabel" type="Label" parent="MarginContainer/VBoxContainer"]
+custom_minimum_size = Vector2(350, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "You gained 1x Collectible Name"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="CollectibleItem" parent="MarginContainer/VBoxContainer" instance=ExtResource("1_1f80n")]
+custom_minimum_size = Vector2(150, 150)
+layout_mode = 2
+size_flags_horizontal = 4
+collectible_info = SubResource("Resource_14646")

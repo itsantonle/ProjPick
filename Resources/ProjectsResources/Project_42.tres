@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c3qtsi8vuepc8"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_a8aq3"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_e8sks"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_fl87r"]
+
+[sub_resource type="Resource" id="Resource_pql1t"]
+script = ExtResource("1_a8aq3")
+energy_val = -20
+conf_val = 10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_4ra1s"]
+script = ExtResource("2_e8sks")
+choice_text = "You audit every line, animation, and emotional beat."
+cho_cons = SubResource("Resource_pql1t")
+active = true
+
+[sub_resource type="Resource" id="Resource_0knkj"]
+script = ExtResource("1_a8aq3")
+energy_val = -20
+conf_val = 0
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_rdw5b"]
+script = ExtResource("2_e8sks")
+choice_text = "You detect recurring creative friction—tonal mismatches, unclear stakes, and pacing gaps."
+cho_cons = SubResource("Resource_0knkj")
+active = true
+
+[sub_resource type="Resource" id="Resource_bs5iw"]
+script = ExtResource("1_a8aq3")
+energy_val = -10
+conf_val = -18
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_2aaxt"]
+script = ExtResource("2_e8sks")
+choice_text = "Step back and observe the dynamics before acting. (Creative Sync)"
+cho_cons = SubResource("Resource_bs5iw")
+active = true
+
+[resource]
+script = ExtResource("3_fl87r")
+id = 42
+title = "Creative Sync: Alignment or Drift"
+spawn_day = 4
+spawn_time = 21
+deadline_day = 4
+deadline_time = 12
+description = "You're assigned to: Creative Sync. Deliver something meaningful before the deadline."
+collectible1 = 7
+collectible2 = 5
+givenup_collectible = 3
+choice1 = SubResource("Resource_4ra1s")
+choice2 = SubResource("Resource_rdw5b")
+choice3 = SubResource("Resource_2aaxt")

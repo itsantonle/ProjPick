@@ -1,0 +1,25 @@
+[gd_resource type="Theme" load_steps=3 format=3 uid="uid://co7n2sg27d3ud"]
+
+[ext_resource type="FontFile" uid="uid://dqhwpttjjoqtp" path="res://Assets/Fonts/IBMPlexSans-VariableFont_wdth,wght.ttf" id="1_v0v5a"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_v0v5a"]
+bg_color = Color(0.53798, 0.28848, 0.206896, 1)
+
+[resource]
+Button/styles/normal = SubResource("StyleBoxFlat_v0v5a")
+Label/colors/font_outline_color = Color(0, 0.317647, 0.321569, 1)
+Label/constants/outline_size = 11
+Label/constants/shadow_offset_x = 2
+Label/constants/shadow_offset_y = 2
+Label/constants/shadow_outline_size = 15
+Label/font_sizes/font_size = 26
+Label/fonts/font = ExtResource("1_v0v5a")
+Label/styles/normal = null
+RichTextLabel/colors/font_outline_color = Color(0.177494, 0.398697, 0.415268, 1)
+RichTextLabel/colors/font_shadow_color = Color(0.866667, 0.243137, 0.521569, 0.560784)
+RichTextLabel/constants/outline_size = 11
+RichTextLabel/constants/shadow_offset_x = 2
+RichTextLabel/constants/shadow_offset_y = 2
+RichTextLabel/constants/shadow_outline_size = 15
+RichTextLabel/font_sizes/bold_font_size = 16
+RichTextLabel/fonts/normal_font = ExtResource("1_v0v5a")

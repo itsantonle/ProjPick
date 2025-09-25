@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://b6bt78thp1p80"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_wrcvs"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_hnc7p"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_cit0o"]
+
+[sub_resource type="Resource" id="Resource_g1te8"]
+script = ExtResource("1_wrcvs")
+energy_val = 30
+conf_val = 10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_fm7j5"]
+script = ExtResource("2_hnc7p")
+choice_text = "You ask how the team felt during the sprint—what moments drained them, what moments lit them up."
+cho_cons = SubResource("Resource_g1te8")
+active = true
+
+[sub_resource type="Resource" id="Resource_olp0e"]
+script = ExtResource("1_wrcvs")
+energy_val = 0
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_wwqmy"]
+script = ExtResource("2_hnc7p")
+choice_text = "You detect recurring feedback themes—confusion in onboarding, delight in pacing, and emotional drop-offs in late-game states."
+cho_cons = SubResource("Resource_olp0e")
+active = true
+
+[sub_resource type="Resource" id="Resource_vsojj"]
+script = ExtResource("1_wrcvs")
+energy_val = 18
+conf_val = 19
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_q7fkd"]
+script = ExtResource("2_hnc7p")
+choice_text = "Step back and observe the dynamics before acting. (Prototype Debrief)"
+cho_cons = SubResource("Resource_vsojj")
+active = true
+
+[resource]
+script = ExtResource("3_cit0o")
+id = 46
+title = "Prototype Debrief"
+spawn_day = 4
+spawn_time = 13
+deadline_day = 4
+deadline_time = 2
+description = "The team just wrapped a prototype sprint. The core mechanic is playable, the narrative arc is sketched, and the emotional tone is emerging. But feedback is mixed—some testers felt confused, others delighted, and a few disengaged. You’ve scheduled a Prototype Debrief to unpack what landed, what missed, and what’s worth evolving. How you lead this moment will shape future iteration, team trust, and creative momentum."
+collectible1 = 8
+collectible2 = 5
+givenup_collectible = 4
+choice1 = SubResource("Resource_fm7j5")
+choice2 = SubResource("Resource_wwqmy")
+choice3 = SubResource("Resource_q7fkd")

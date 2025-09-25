@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c3js38hu7ws4o"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_8ra4m"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_2siag"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_1c0gc"]
+
+[sub_resource type="Resource" id="Resource_p88sr"]
+script = ExtResource("1_8ra4m")
+energy_val = -30
+conf_val = -30
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_eonxm"]
+script = ExtResource("2_2siag")
+choice_text = "You take the worst module and refactor it solo. You don’t wait for consensus—you clean, commit, and push."
+cho_cons = SubResource("Resource_p88sr")
+active = true
+
+[sub_resource type="Resource" id="Resource_udu5p"]
+script = ExtResource("1_8ra4m")
+energy_val = 15
+conf_val = -10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_2o1ex"]
+script = ExtResource("2_2siag")
+choice_text = "You reframe the dive as a heroic act of craftsmanship. You highlight the artistry of clean code, the pride of maintainability, and the emotional payoff of elegance. You inspire the team to care."
+cho_cons = SubResource("Resource_udu5p")
+active = true
+
+[sub_resource type="Resource" id="Resource_2d2ok"]
+script = ExtResource("1_8ra4m")
+energy_val = 10
+conf_val = -15
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_rxf0c"]
+script = ExtResource("2_2siag")
+choice_text = "Step back and observe the dynamics before acting. (Tech Debt Dive)"
+cho_cons = SubResource("Resource_2d2ok")
+active = true
+
+[resource]
+script = ExtResource("3_1c0gc")
+id = 18
+title = "Tech Debt Dive"
+spawn_day = 1
+spawn_time = 8
+deadline_day = 2
+deadline_time = 13
+description = "The sprint shipped. The feature works. But the codebase is groaning. There are hardcoded hacks, duplicated logic, brittle modules, and legacy systems no one wants to touch. You’ve proposed a Tech Debt Dive—a focused cleanup sprint. But the team is split: some want to refactor, others want to move forward. How you lead this moment will determine whether the debt gets paid—or buried deeper."
+collectible1 = 6
+collectible2 = 4
+givenup_collectible = 8
+choice1 = SubResource("Resource_eonxm")
+choice2 = SubResource("Resource_2o1ex")
+choice3 = SubResource("Resource_rxf0c")

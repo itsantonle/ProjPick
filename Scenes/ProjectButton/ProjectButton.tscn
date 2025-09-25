@@ -1,0 +1,28 @@
+[gd_scene load_steps=4 format=3 uid="uid://bamvqaaejvugs"]
+
+[ext_resource type="Texture2D" uid="uid://bmd1bfbbme4yl" path="res://Assets/Buttons/proj_btn_text_white.png" id="1_vtd6c"]
+[ext_resource type="Script" uid="uid://bexncm5c1hv4p" path="res://Scenes/ProjectButton/ProjectButton.gd" id="2_vtd6c"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="3_xu3nv"]
+
+[node name="ProjectButton" type="TextureButton"]
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("1_vtd6c")
+script = ExtResource("2_vtd6c")
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="."]
+
+[node name="Warning" type="Label" parent="."]
+layout_mode = 0
+offset_left = 8.0
+offset_top = -34.0
+offset_right = 48.0
+offset_bottom = 51.0
+theme = ExtResource("3_xu3nv")
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 65
+text = "!"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="pressed" from="." to="." method="_on_pressed"]

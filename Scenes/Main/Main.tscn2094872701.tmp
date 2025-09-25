@@ -1,0 +1,102 @@
+[gd_scene load_steps=10 format=3 uid="uid://dfwmnrci3ppcc"]
+
+[ext_resource type="Script" uid="uid://u05aa84h3cr3" path="res://Scenes/Main/Main.gd" id="1_o8wgc"]
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_qtv3y"]
+[ext_resource type="Texture2D" uid="uid://dck6dvmva8h0p" path="res://icon.svg" id="2_cmk6n"]
+[ext_resource type="PackedScene" uid="uid://86aoa6s1vm8m" path="res://Scenes/StatusDisplay/StatusDisplay.tscn" id="3_cmk6n"]
+[ext_resource type="PackedScene" uid="uid://ddcca77dp8oe6" path="res://Scenes/Sidebar/SideBar.tscn" id="3_w20t6"]
+[ext_resource type="PackedScene" uid="uid://cgkfivtiqg1q0" path="res://Scenes/Collection/CollectionPrompt.tscn" id="4_7npjy"]
+[ext_resource type="PackedScene" uid="uid://xkeqhsf00fsw" path="res://Scenes/ProjectPrompt/ProjectPrompt.tscn" id="7_aw1lf"]
+[ext_resource type="PackedScene" uid="uid://cja3cknpoj5wj" path="res://Scenes/SceneGUI/SceneGui.tscn" id="8_5s61s"]
+[ext_resource type="PackedScene" uid="uid://dkgmdp4q2j26y" path="res://Scenes/PopUp/PopUp.tscn" id="9_7npjy"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_o8wgc")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.435422, 0.43348, 1)
+
+[node name="StatusDisplay" parent="." instance=ExtResource("3_cmk6n")]
+layout_mode = 1
+offset_right = 348.0
+offset_bottom = 187.0
+
+[node name="ConfFilter" type="ColorRect" parent="."]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 0.247059, 0.247059, 0.384314)
+
+[node name="SideBar" parent="." instance=ExtResource("3_w20t6")]
+layout_mode = 1
+offset_left = -176.0
+
+[node name="ActionButtons" type="MarginContainer" parent="."]
+custom_minimum_size = Vector2(0, 200)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -200.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="ColorRect" type="ColorRect" parent="ActionButtons"]
+layout_mode = 2
+theme = ExtResource("1_qtv3y")
+color = Color(0.0874383, 0.745697, 0.88492, 0.509804)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ActionButtons"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_qtv3y")
+
+[node name="Rest" type="TextureButton" parent="ActionButtons/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_cmk6n")
+
+[node name="Collection" type="TextureButton" parent="ActionButtons/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_cmk6n")
+
+[node name="Socialize" type="TextureButton" parent="ActionButtons/HBoxContainer"]
+layout_mode = 2
+texture_normal = ExtResource("2_cmk6n")
+
+[node name="CollectionPrompt" parent="." instance=ExtResource("4_7npjy")]
+visible = false
+layout_mode = 1
+
+[node name="ProjectPrompt" parent="." instance=ExtResource("7_aw1lf")]
+visible = false
+layout_mode = 1
+
+[node name="SceneGUI" parent="." instance=ExtResource("8_5s61s")]
+visible = false
+layout_mode = 1
+
+[node name="PopUp" parent="." instance=ExtResource("9_7npjy")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Rest" to="." method="_on_rest_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Collection" to="." method="_on_collection_pressed"]
+[connection signal="pressed" from="ActionButtons/HBoxContainer/Socialize" to="." method="_on_socialize_pressed"]

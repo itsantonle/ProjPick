@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://b58aorsyodkmv"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_1ijfc"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_exquj"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_2p3xl"]
+
+[sub_resource type="Resource" id="Resource_7fyr1"]
+script = ExtResource("1_1ijfc")
+energy_val = -7
+conf_val = 5
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_g3bys"]
+script = ExtResource("2_exquj")
+choice_text = "Do you want to engage with Event 14?"
+cho_cons = SubResource("Resource_7fyr1")
+active = true
+
+[resource]
+script = ExtResource("3_2p3xl")
+id = 14
+type = 0
+choice = SubResource("Resource_g3bys")
+collectible = 3
+event_name = "Team building... with Jean ? "
+event_description = "You weren’t planning to see Jean today. It was just a quick shopping trip—snacks, maybe a new notebook. But as you round the corner, there she is. Basket in hand. Eyes wide. And then—crash.Her basket slips. Items scatter. A can rolls under a shelf. A box of tea cartwheels into traffic.Jean freezes. You don’t.You move like a glitch in the matrix—chaotic, but laser-focused."
+spawn_day = 3
+spawn_time = 23

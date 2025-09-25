@@ -1,0 +1,118 @@
+join Adam (HoldingBack) center [animation="Slide In Right"]
+[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+set {Chars.Adam.talk_times} += 1.0
+Adam: Adam enters like a deadline in human form.
+update Adam (Stressed) [animation="Shake X"]
+Adam: This needs to ship by Friday. No delays. No excuses.
+You: The team flinches. You don’t.
+if {You.completed_proj} >= 20.0:
+	set {Chars.Adam.is_impressed} += 1.0
+	Adam: Then Adam stares at [b] you. [/b]
+	update Adam (Default) [animation="Tada"]
+	Adam: Good job to others out there who's done what's expected of them.
+	Adam: +1 ❤︎ Adam
+	[signal arg_type="dict" arg="{"conf_val":-20,"ener_val":20}"]
+	set {Chars.Adam.affection} += 1.0
+	jump meethisgaze
+else:
+	update Adam (HoldingBack) [animation="Shake X"]
+	Adam: [i]Adam refuses to look at you. Maybe you should've completed more projects [b]today[/b][/i]
+	jump meethisgaze
+label meethisgaze
+You: You meet his gaze.... And...
+- Expose the cost of pressure on the team | [if {You.traits.empathy} >= 3.0] [else="disable" alt_text="Lacking empathy ( needs x3 QuietEmpathy)"]
+	[signal arg_type="dict" arg="{"ener_val":5}"]
+	You: Adam... Why are you really here?
+	You: Added team pressure isn't going to help any of us.
+	You: You're not even the technical lead.
+	update Adam (Unimpressed) [animation="Shake X"]
+	Adam: Excuse me? My decisions shape the end product.
+	- This is not the way to do it.
+		You: I don't think micromanaging everyone and dropping by like a bomb counts
+		update Adam (Stressed) [animation="Shake X"]
+		Adam: That's right. That's your job isn't it?
+		- Exactly.
+			Adam: +1 ❤︎ Adam
+			set {Chars.Adam.affection} += 1.0
+			You: Exactly, so let me do my job.
+			update Adam (Default) [animation="Tada"]
+			Adam: Just know the blame's going to be on you.
+		- I guess...
+			update Adam (HoldingBack) [animation="Shake X"]
+			set {Chars.Adam.affection} -= 1.0
+			Adam: -1 ❤︎ Adam
+			Adam: You guess?
+			[signal arg_type="dict" arg="{"conf_val":5}"]
+			Adam: If you like second guessing then maybe second guess how long you're going to last here.
+	- We decide what happens before the 'end product'
+		You: [i]Oops. You're rude.[/i]
+		Adam: [i]Adam is going to remember that...[/i]
+		Adam: -2 ❤︎ Adam
+		set {Chars.Adam.affection} -= 2.0
+		set {Chars.Adam.rude_to} += 1.0
+		Adam: Who's we?
+		Adam: Last time I checked I'm the one handing out acceptance criterias.
+		- Let me do my job
+			set {Chars.Adam.affection} -= 2.0
+			set {Chars.Adam.rude_to} += 1.0
+			You: [i] Being rude twice to your supposed boss is going to leave a mark.[/i]
+			Adam: -2 ❤︎ Adam
+			You: Just let me do my job...
+			Adam: I am telling you how to do your job..
+		- You're right.
+			label alwaysright
+			update Adam (HoldingBack) [animation="Shake X"]
+			Adam: I always am.
+			Adam: So get to work.
+			[end_timeline]
+	- Yeah. You're right. I'm sorry.
+		jump alwaysright
+- Offer a compromise
+	You: Maybe we should sit down and find out the real blockers?
+	You: If we can ease bottlenecks and find out our pain points. It might improve our workflow.
+	Adam: And how do you propose we do that?
+	- Not "we", "me"
+		if {Chars.Adam.is_impressed} >= 2.0:
+			Adam: [i] You haven't been failing Adam. He looks like he really trusts you[/i]
+			Adam: +1 ❤︎ Adam
+			set {Chars.Adam.affection} += 1.0
+			update Adam (Default) [animation="Tada"]
+			Adam: ....
+			Adam: I'll be looking forward to what you come up with.
+			[end_timeline]
+		else:
+			Adam: -1 ❤︎ Adam
+			set {Chars.Adam.affection} -= 1.0
+			update Adam (Unimpressed) [animation="Shake X"]
+			Adam: [i] Adam doesn't seem impressed. Yoo haven't been.. working that hard [/i]
+			Adam: Oh. I highly doubt that you'll leave a dent in the workload.
+	- We talk it out.
+		update Adam (Unimpressed) [animation="Shake X"]
+		Adam: And then sit me in a call for 2 hours again?
+		Adam: Fix this.
+		Adam: Fast.
+		if {Chars.Adam.is_impressed} >= 1.0:
+			set {Chars.Adam.affection} += 1.0
+			Adam: +1 ❤︎ Adam
+			Adam: [i] Despite the words, he seems to trust you to a degree.
+		else:
+			[signal arg_type="dict" arg="{"ener_val":-10}"]
+			You: [i] Uh. You're about to crash out with the pressure he's putting on you[/i]
+- Try to live up to his expectations
+	update Adam (Default) [animation="Tada"]
+	You: I'm on it. Don't worry.
+	Adam: Good. At least someone has brains still working around here.
+	- I'm the 'team brain' for a reason. | [if {You.traits.decisivecommunication} >= 3.0] [else="disable" alt_text="You lack decisioin making skills ( x3 DecisiveCommunication)"]
+		set {Chars.Adam.team_brain_nickname} = true
+		set {Chars.Adam.affection} += 1.0
+		update Adam (Default) [animation="Bounce"]
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		Adam: +1 ❤︎ Adam
+		Adam: [i]Adam will remember that weird nickname.... [/i]
+		Adam: Pft.
+		Adam: Yeah, Ok. "Team Brain".
+		Adam: Get back to work.
+	- We all have brains.
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		Adam: As Ive been told. Now time to put it to work.
+		You: On it.

@@ -1,0 +1,67 @@
+join You center
+[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+join Jean (Default) center
+set {Chars.Jean.talk_times} += 1.0
+You: The meeting room is quiet. Adam’s feedback is... pointed. Jean’s eyes flicker toward the screen, then down. Her shoulders tense.
+You: You notice her commit messages have been terse. Her voice in standups? Barely there. And now, she’s shrinking into her chair. (Adam is treacherous)
+update Jean rightmost [animation="Shake X"]
+join Adam (HoldingBack) leftmost [animation="Bounce In"]
+Adam: The project has been  moving a rate slower than I can count 1...2....5!
+Adam: If the engineering team isn't keeping up, we might as well consider rehiring half of the team
+You: I don't want this to break out... what should I say?
+- Yeah, I agree with Adam. He has  fair point.
+	[signal arg_type="dict" arg="{"conf_val":5}"]
+	set {Chars.Jean.affection} -= 1.0
+	set {Chars.Adam.affection} -= 1.0
+	Adam: -1 ❤︎ Adam
+	Jean: -1 ❤︎ Jean
+	update Jean (Annoyed) [animation="Tada"]
+	update Adam (Unimpressed) [animation="Tada"]
+	Jean: .....
+	Adam: .....
+	You: ....?
+- The  team has done quite a lot. I'm responsible for the shortcomings.
+	update Adam (Unimpressed) [animation="Tada"]
+	Adam: So you're taking responsibility?
+	You: Can't let them see me lacking sir, but yes.
+	Adam: Why is that?
+	- I'm doing it for Jean
+		update Jean (Hopeful) [animation="Tada"]
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		set {Chars.Jean.affection} += 2.0
+		Jean: +2 ❤︎ Jean
+		You: I think Jean is well-suited to the role, we can't lose her.
+		Jean: !
+		update Adam (Stressed)
+		Adam: If you say that then....
+		jump aftermeeting
+	- I'm doing it for the development team
+		Jean: +1 ❤︎ Jean
+		set {Chars.Jean.affection} += 1.0
+		update Jean (Hopeful) [animation="Tada"]
+		update Adam (Default) [animation="Tada"]
+		Adam: I see... Then you need to drive them to become the best
+		You: Count on it sir
+		jump aftermeeting
+	- I'm doing it for you | [if {Chars.Adam.affection} >= 2.0] [else="disable" alt_text="I'm doing it for you (requires more affection)"]
+		update Adam (Stressed) [animation="Shake X"]
+		Adam: What?
+		Adam: For the sake of everyone, do it for the team.
+		jump aftermeeting
+- (Stay silent and check in with Jean after)
+	label aftermeeting
+	leave Adam [animation="Slide Out Left"]
+	update Jean (Default) center
+	You: After the meeting...
+	You: Jean, do you have a moment?
+	Jean: Uh.. Hi... Those things you said in the meeting....
+	- I really am here to help you, Jean
+		update Jean (Happy) [animation="Tada"]
+		set {Chars.Jean.affection} += 1.0
+		Jean: +1 ❤︎ Jean
+		[signal arg_type="dict" arg="{"ener_val":5}"]
+		Jean: T-Thanks.
+	- Adam is just stuck up, don't worry about it.
+		set {Chars.Adam.referred_to} += 1.0
+		update Jean (Worried)
+		Jean: I guess...

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://bwihmctefn6l2"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_3obx8"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_t865d"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_0km8m"]
+
+[sub_resource type="Resource" id="Resource_jcupv"]
+script = ExtResource("1_3obx8")
+energy_val = 8
+conf_val = 6
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_h3css"]
+script = ExtResource("2_t865d")
+choice_text = "Do you want to engage with Event 2?"
+cho_cons = SubResource("Resource_jcupv")
+active = true
+
+[resource]
+script = ExtResource("3_0km8m")
+id = 2
+type = 0
+choice = SubResource("Resource_h3css")
+collectible = 4
+event_name = "Meeting Adam -The Client"
+event_description = "You walk into the meeting room. Adam,  the client is seated across the table, eyebrows raised, sipping coffee like it’s popcorn. The UI mockup is on screen, but half the features aren’t implemented. Tension is rising. Misalignment is palpable. You can feel the sprint velocity evaporating."
+spawn_day = 0
+spawn_time = 15

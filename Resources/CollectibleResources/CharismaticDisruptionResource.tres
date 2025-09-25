@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://bkdd1bu7wofbx"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_q211d"]
+
+[resource]
+script = ExtResource("1_q211d")
+type = 4
+description = "You challenge norms with charm and boldness."
+time_val = -1
+ener_val = -10
+conf_val = 0

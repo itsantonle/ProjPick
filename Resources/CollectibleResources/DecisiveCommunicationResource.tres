@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://d2mof3usmume5"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_i1i1n"]
+
+[resource]
+script = ExtResource("1_i1i1n")
+type = 1
+description = "You cut through ambiguity with clarity and confidence."
+time_val = -5
+ener_val = 50
+conf_val = -20

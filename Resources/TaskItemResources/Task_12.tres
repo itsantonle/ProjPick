@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TaskItemResource" load_steps=2 format=3 uid="uid://bapw88j1npnbj"]
+
+[ext_resource type="Script" uid="uid://cv06h25ghbu1b" path="res://Classes/TaskItemResource.gd" id="1_bnwmu"]
+
+[resource]
+script = ExtResource("1_bnwmu")
+spawn_day = 2
+type = 0
+description = "Collect items to complete your goal."
+amount = 1
+collectible = 0
+event = 3
+char = 3

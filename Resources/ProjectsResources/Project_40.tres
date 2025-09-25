@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dn775hm0eevjn"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_nnnox"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_snd8o"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_elsho"]
+
+[sub_resource type="Resource" id="Resource_e8p4b"]
+script = ExtResource("1_nnnox")
+energy_val = -30
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_troi0"]
+script = ExtResource("2_snd8o")
+choice_text = "You cut through ambiguity and restore momentum."
+cho_cons = SubResource("Resource_e8p4b")
+active = true
+
+[sub_resource type="Resource" id="Resource_xwoiw"]
+script = ExtResource("1_nnnox")
+energy_val = 20
+conf_val = 0
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_nvkj7"]
+script = ExtResource("2_snd8o")
+choice_text = ". You ask how the team feels about the design—what moments they’re proud of, what feels off."
+cho_cons = SubResource("Resource_xwoiw")
+active = true
+
+[sub_resource type="Resource" id="Resource_oonps"]
+script = ExtResource("1_nnnox")
+energy_val = 8
+conf_val = 14
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_44dd1"]
+script = ExtResource("2_snd8o")
+choice_text = "Step back and observe the dynamics before acting. (Design QA)"
+cho_cons = SubResource("Resource_oonps")
+active = true
+
+[resource]
+script = ExtResource("3_elsho")
+id = 40
+title = "Design QA: Fidelity or Drift"
+spawn_day = 3
+spawn_time = 1
+deadline_day = 4
+deadline_time = 22
+description = "The feature is implemented. The devs say it’s done. But something feels off—padding is inconsistent, hover states are missing, and animations don’t match the prototype. You’ve called a Design QA pass to verify alignment with the design system, emotional tone, and accessibility standards. How you lead this moment will determine whether the product feels intentional—or improvisational."
+collectible1 = 1
+collectible2 = 8
+givenup_collectible = 5
+choice1 = SubResource("Resource_troi0")
+choice2 = SubResource("Resource_nvkj7")
+choice3 = SubResource("Resource_44dd1")

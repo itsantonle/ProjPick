@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c23y8omerfcw7"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_ybmv5"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_2vtle"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_tymdj"]
+
+[sub_resource type="Resource" id="Resource_giali"]
+script = ExtResource("1_ybmv5")
+energy_val = -20
+conf_val = -5
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_nu07d"]
+script = ExtResource("2_2vtle")
+choice_text = "You analyze past test failures and detect recurring breakdowns—merge conflicts, asset mismatches, and deployment lag."
+cho_cons = SubResource("Resource_giali")
+active = true
+
+[sub_resource type="Resource" id="Resource_5mj6u"]
+script = ExtResource("1_ybmv5")
+energy_val = -40
+conf_val = -10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_dr5tp"]
+script = ExtResource("2_2vtle")
+choice_text = "You define the test parameters: commit volume, asset types, rollback protocols, and recovery windows."
+cho_cons = SubResource("Resource_5mj6u")
+active = true
+
+[sub_resource type="Resource" id="Resource_mxofw"]
+script = ExtResource("1_ybmv5")
+energy_val = -2
+conf_val = 5
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_48cni"]
+script = ExtResource("2_2vtle")
+choice_text = "Step back and observe the dynamics before acting. (Pipeline Stress Test)"
+cho_cons = SubResource("Resource_mxofw")
+active = true
+
+[resource]
+script = ExtResource("3_tymdj")
+id = 26
+title = "Pipeline Stress Test"
+spawn_day = 2
+spawn_time = 10
+deadline_day = 2
+deadline_time = 1
+description = "You’re prepping for a major milestone. The build pipeline needs to handle rapid commits, asset imports, localization merges, and QA automation—all at once. You’ve scheduled a stress test to simulate peak load. But the team is nervous: past tests have crashed servers, corrupted branches, and triggered rollback chaos. How you lead this moment will determine whether the pipeline evolves—or implodes."
+collectible1 = 5
+collectible2 = 1
+givenup_collectible = 2
+choice1 = SubResource("Resource_nu07d")
+choice2 = SubResource("Resource_dr5tp")
+choice3 = SubResource("Resource_48cni")

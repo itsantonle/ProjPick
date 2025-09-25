@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://84shqyx8u4du"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_c5u83"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_bspfe"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_qyuwo"]
+
+[sub_resource type="Resource" id="Resource_myoxd"]
+script = ExtResource("1_c5u83")
+energy_val = -4
+conf_val = -8
+time_val = 1
+
+[sub_resource type="Resource" id="Resource_k2i4i"]
+script = ExtResource("2_bspfe")
+choice_text = "Do you want to engage with Event 19?"
+cho_cons = SubResource("Resource_myoxd")
+active = true
+
+[resource]
+script = ExtResource("3_qyuwo")
+id = 19
+type = 0
+choice = SubResource("Resource_k2i4i")
+collectible = 8
+event_name = "Chelsea is Found"
+event_description = "You finally find her.Chelsea’s tucked away in a corner café, hoodie up, laptop closed. She sees you and stiffens. Her eyes flash—not with defiance, but with something rawer: embarrassment. Her pride is bruised. She expected to win. She didn’t. And now she’s hiding.You approach slowly. She doesn’t greet you. Instead, she mutters, “I don’t want to talk. Just go.”You could push. You could demand accountability. But you don’t.You sit nearby. Not too close. Just present."
+spawn_day = 3
+spawn_time = 10

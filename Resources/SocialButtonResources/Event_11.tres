@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://br4j8r4fd416q"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_wqnbd"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_ve73p"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_e6j6o"]
+
+[sub_resource type="Resource" id="Resource_0rsyi"]
+script = ExtResource("1_wqnbd")
+energy_val = 5
+conf_val = -1
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_6j5as"]
+script = ExtResource("2_ve73p")
+choice_text = "Do you want to engage with Event 11?"
+cho_cons = SubResource("Resource_0rsyi")
+active = true
+
+[resource]
+script = ExtResource("3_e6j6o")
+id = 11
+type = 0
+choice = SubResource("Resource_6j5as")
+collectible = 4
+event_name = "Adam's Intimidation"
+event_description = "Adam enters the room like a deadline in human form. His voice is clipped, his expectations brutal. He doesn’t ask—he declares. “This needs to ship by Friday. No delays. No excuses.”The team flinches. You don’t.You meet his gaze and say, “Adam, I hear you. But let’s talk about what you really want.”He pauses. That wasn’t the script.You continue: “You want results. You want clarity. You want to trust that this sprint isn’t just motion—it’s momentum.”"
+spawn_day = 2
+spawn_time = 11

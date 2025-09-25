@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=2 format=3 uid="uid://ckjqxoyd1jvco"]
+
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="1_131rg"]
+
+[resource]
+script = ExtResource("1_131rg")
+id = 1
+type = 1
+collectible = 0
+event_name = "Confusion Strikes"
+event_description = "No one knows who owns what. Jira tickets are bouncing between columns like pinballs. The bug fix broke the feature, the feature broke the UI, and the UI broke morale. Standups feel like cryptic riddles. Someone just asked if the sprint goal was “vibes.” You can smell the confusion in the air—like burnt toast and existential dread."
+spawn_day = 0
+spawn_time = 21
+metadata/_custom_type_script = "uid://bih4q3cetue6p"

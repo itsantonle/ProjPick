@@ -1,0 +1,22 @@
+[gd_scene load_steps=4 format=3 uid="uid://bma45e2jb2a5i"]
+
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_e0xa1"]
+[ext_resource type="Script" uid="uid://bs6k55r3wcqyi" path="res://Scenes/StatusBar/StatusBar.gd" id="1_eqyj3"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="1_hwjp4"]
+
+[node name="VBoxContainer" type="VBoxContainer"]
+custom_minimum_size = Vector2(300, 0)
+offset_right = 300.0
+offset_bottom = 50.0
+theme = ExtResource("1_hwjp4")
+script = ExtResource("1_eqyj3")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "Health"
+vertical_alignment = 1
+
+[node name="ProgressBar" type="ProgressBar" parent="."]
+layout_mode = 2
+theme = ExtResource("1_e0xa1")

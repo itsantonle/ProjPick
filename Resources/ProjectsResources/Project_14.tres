@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c66oxh0y6mexj"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_jb58v"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_t5n5d"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_v5mab"]
+
+[sub_resource type="Resource" id="Resource_iai8d"]
+script = ExtResource("1_jb58v")
+energy_val = -1
+conf_val = 60
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_jxw0i"]
+script = ExtResource("2_t5n5d")
+choice_text = "You organize a rapid-fire triage session, assigning tasks on the fly and pushing for speed over polish."
+cho_cons = SubResource("Resource_iai8d")
+active = true
+
+[sub_resource type="Resource" id="Resource_xwdqx"]
+script = ExtResource("1_jb58v")
+energy_val = 30
+conf_val = 0
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_vfp2t"]
+script = ExtResource("2_t5n5d")
+choice_text = "You reframe the crunch as a heroic final act. You rally the team with storytelling, turning stress into pride."
+cho_cons = SubResource("Resource_xwdqx")
+active = true
+
+[sub_resource type="Resource" id="Resource_6brgs"]
+script = ExtResource("1_jb58v")
+energy_val = 6
+conf_val = -14
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_tnuid"]
+script = ExtResource("2_t5n5d")
+choice_text = "Step back and observe the dynamics before acting. (Deadline Crunch)"
+cho_cons = SubResource("Resource_6brgs")
+active = true
+
+[resource]
+script = ExtResource("3_v5mab")
+id = 14
+title = "Deadline Crunch"
+spawn_day = 1
+spawn_time = 18
+deadline_day = 3
+deadline_time = 18
+description = "You’re 48 hours from a major delivery. The build is unstable, QA is flagging regressions, and the client expects a polished demo. The team is exhausted, and morale is fraying. You need to lead the final push—but how you do it will shape both the outcome and the team’s trust."
+collectible1 = 3
+collectible2 = 4
+givenup_collectible = 8
+choice1 = SubResource("Resource_jxw0i")
+choice2 = SubResource("Resource_vfp2t")
+choice3 = SubResource("Resource_tnuid")

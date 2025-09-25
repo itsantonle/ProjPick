@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://crrjgr8ri003s"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_ein5b"]
+
+[resource]
+script = ExtResource("1_ein5b")
+type = 8
+description = "You listen deeply and respond with thoughtful care."
+time_val = -2
+ener_val = 50
+conf_val = -10

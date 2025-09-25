@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c53axcx6ey4lg"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_gak4s"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_it2v4"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_klbrn"]
+
+[sub_resource type="Resource" id="Resource_kw4g1"]
+script = ExtResource("1_gak4s")
+energy_val = -20
+conf_val = 0
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_3c3sd"]
+script = ExtResource("2_it2v4")
+choice_text = "You map the patch pipeline: QA cycles, build stability, localization merges, and rollback protocols."
+cho_cons = SubResource("Resource_kw4g1")
+active = true
+
+[sub_resource type="Resource" id="Resource_xo2oi"]
+script = ExtResource("1_gak4s")
+energy_val = -40
+conf_val = 20
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_32dsl"]
+script = ExtResource("2_it2v4")
+choice_text = "You run the forecast like a live fire drill. You simulate peak load, assign tasks on the fly, and push for speed."
+cho_cons = SubResource("Resource_xo2oi")
+active = true
+
+[sub_resource type="Resource" id="Resource_21ucr"]
+script = ExtResource("1_gak4s")
+energy_val = 10
+conf_val = -2
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_ys4yj"]
+script = ExtResource("2_it2v4")
+choice_text = "Step back and observe the dynamics before acting. (Patch Forecast)"
+cho_cons = SubResource("Resource_21ucr")
+active = true
+
+[resource]
+script = ExtResource("3_klbrn")
+id = 35
+title = "Patch Forecast"
+spawn_day = 3
+spawn_time = 11
+deadline_day = 3
+deadline_time = 7
+description = "You’re preparing the next patch. It includes bug fixes, balance tweaks, UX polish, and a few surprise features. QA is still testing edge cases, marketing wants a teaser, and community sentiment is mixed. You’ve proposed a Patch Forecast to align the team and set expectations. How you lead this moment will determine whether the patch builds trust—or breaks rhythm."
+collectible1 = 2
+collectible2 = 3
+givenup_collectible = 5
+choice1 = SubResource("Resource_3c3sd")
+choice2 = SubResource("Resource_32dsl")
+choice3 = SubResource("Resource_ys4yj")

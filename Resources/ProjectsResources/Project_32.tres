@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://2c76irm0vv35"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_8wp0p"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_7yxgk"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_xxb3y"]
+
+[sub_resource type="Resource" id="Resource_8anxc"]
+script = ExtResource("1_8wp0p")
+energy_val = 30
+conf_val = -20
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_um5am"]
+script = ExtResource("2_7yxgk")
+choice_text = "You ask how new hires felt during onboarding—what moments drained them, what moments lit them up. You guide the review toward healing and trust."
+cho_cons = SubResource("Resource_8anxc")
+active = true
+
+[sub_resource type="Resource" id="Resource_66yix"]
+script = ExtResource("1_8wp0p")
+energy_val = 10
+conf_val = 0
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_0xjl2"]
+script = ExtResource("2_7yxgk")
+choice_text = "You define onboarding goals, surface blockers, and assign next steps. You clarify expectations and publish a feedback summary."
+cho_cons = SubResource("Resource_66yix")
+active = true
+
+[sub_resource type="Resource" id="Resource_xrbfq"]
+script = ExtResource("1_8wp0p")
+energy_val = -18
+conf_val = 7
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_ldcd7"]
+script = ExtResource("2_7yxgk")
+choice_text = "Step back and observe the dynamics before acting. (Onboarding Review)"
+cho_cons = SubResource("Resource_xrbfq")
+active = true
+
+[resource]
+script = ExtResource("3_xxb3y")
+id = 32
+title = "Onboarding Review"
+spawn_day = 3
+spawn_time = 18
+deadline_day = 3
+deadline_time = 16
+description = "Two new hires just completed their first sprint. One delivered solid work but felt lost in meetings. Another nailed a prototype but missed key rituals. A third is still unsure how to commit code. You’ve scheduled an Onboarding Review to assess what worked, what didn’t, and how to improve the experience. The way you lead this moment will shape retention, morale, and future velocity."
+collectible1 = 8
+collectible2 = 1
+givenup_collectible = 4
+choice1 = SubResource("Resource_um5am")
+choice2 = SubResource("Resource_0xjl2")
+choice3 = SubResource("Resource_ldcd7")

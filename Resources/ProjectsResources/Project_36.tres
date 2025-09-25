@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c01hpb21jxxtt"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_3ovre"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_c6uf3"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_wof8g"]
+
+[sub_resource type="Resource" id="Resource_uhsod"]
+script = ExtResource("1_3ovre")
+energy_val = -10
+conf_val = -10
+time_val = 0
+
+[sub_resource type="Resource" id="Resource_ewu5i"]
+script = ExtResource("2_c6uf3")
+choice_text = "You define the sweep scope: which modules to test, which fixes to verify, and who owns what."
+cho_cons = SubResource("Resource_uhsod")
+active = true
+
+[sub_resource type="Resource" id="Resource_glee4"]
+script = ExtResource("1_3ovre")
+energy_val = -15
+conf_val = 0
+time_val = -10
+
+[sub_resource type="Resource" id="Resource_heeis"]
+script = ExtResource("2_c6uf3")
+choice_text = "You prioritize regression targets by player impact, visibility, and risk."
+cho_cons = SubResource("Resource_glee4")
+active = true
+
+[sub_resource type="Resource" id="Resource_ml0af"]
+script = ExtResource("1_3ovre")
+energy_val = -5
+conf_val = -20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_fbojw"]
+script = ExtResource("2_c6uf3")
+choice_text = "Step back and observe the dynamics before acting. (Regression Sweep)"
+cho_cons = SubResource("Resource_ml0af")
+active = true
+
+[resource]
+script = ExtResource("3_wof8g")
+id = 36
+title = "Regression Sweep"
+spawn_day = 3
+spawn_time = 9
+deadline_day = 3
+deadline_time = 8
+description = "The latest build passed initial QA, but whispers of old bugs are surfacing. A tooltip glitch reappeared. A fixed animation now jitters. A UI flow crashes under edge-case input. You’ve called for a Regression Sweep to catch what slipped through. How you lead this moment will determine whether the team regains confidence—or loses trust in the pipeline."
+collectible1 = 1
+collectible2 = 0
+givenup_collectible = 2
+choice1 = SubResource("Resource_ewu5i")
+choice2 = SubResource("Resource_heeis")
+choice3 = SubResource("Resource_fbojw")

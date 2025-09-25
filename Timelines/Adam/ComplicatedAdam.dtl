@@ -1,0 +1,160 @@
+set {Chars.Adam.talk_times} += 1.0
+[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+join Adam (Stressed) center [animation="Slide In Left"]
+Adam: Adam’s voice slices through the room.
+update Adam (HoldingBack) center [animation="Shake X"]
+Adam: Why is the UI still messed up? I asked for results.
+if {You.completed_proj} >= 26.0:
+	You: You don’t flinch. You’ve seen the rhythm now. His fury isn’t chaos—it’s a feedback loop. A shield against ambiguity.
+	You: I ensured the team pushed the fixes hours ago.
+	if {Chars.Adam.is_impressed} >= 1.0:
+		update Adam (Default) center [animation="Shake X"]
+		Adam: [i] Adam seems to recall you being very efficient. [/i]
+		Adam: +2 ❤︎ Adam
+		set {Chars.Adam.affection} += 2.0
+		[signal arg_type="dict" arg="{"ener_val":10}"]
+	else:
+		update Adam (Unimpressed) center [animation="Shake X"]
+		Adam: Oh. Well that's nice of you to finally step up.
+		update Adam (Default) center [animation="Shake X"]
+		Adam: You should've done it earlier though.
+		[signal arg_type="dict" arg="{"conf_val":-5.0}"]
+		Adam: +1❤︎ Adam
+		set {Chars.Adam.affection} += 1.0
+else:
+	You: [i] Oops, maybe you haven't been working on the tasks assigned to your on you [b] tasks list [/b] [/i]
+	if {Chars.Adam.affection} >= 5.0:
+		update Adam (HoldingBack) center [animation="Shake X"]
+		Adam: [i] Adam seems really fond of you, so he just stares at you expectantly. [/ii]
+		You: [i]  You should take this chance to redirect [/i]
+	else:
+		update Adam (Unimpressed) center [animation="Shake X"]
+		Adam: [i] He looks at your sternly [/i]
+		Adam: I hope the person responsible for this steps up.
+		Adam: Soon.
+		Adam: -2 ❤︎ Adam
+		set {Chars.Adam.affection} -= 2.0
+You: Adam, I get it. You’re not angry at us. You’re angry at....
+- The uncertainty...
+	update Adam (Unimpressed) center [animation="Tada"]
+	You: You're angry at the uncertainty.
+	Adam: What?
+	Adam: What does that even mean?
+	You: You want to control things because...
+	- You don't want to lose control
+		[signal arg_type="dict" arg="{"conf_val":-10}"]
+		You: You don't want to lose control.
+		You: You want the best for this project and everyone.
+		update Adam (HoldingBack) center [animation="Tada"]
+		Adam: ....
+		Adam: You're being a bit philosophical aren't you?
+		if {Chars.Adam.team_brain_nickname} == true:
+			You: Hey, I'm called [b] Team brain[/b] for a reason
+			[signal arg_type="dict" arg="{"conf_val":-5.0}"]
+		You: I think you just need to let go a bit.
+		You: Tighten the reins way too much and...
+		- You choke people.
+			update Adam (Stressed) center [animation="Tada"]
+			You: You choke people....
+			You: We're on the same side here.
+			update Adam (Stressed) center [animation="Tada"]
+			if {Chars.Adam.affection} >= 5.0:
+				Adam: That may be a  possibility....
+			else:
+				update Adam (HoldingBack) center [animation="Tada"]
+				Adam: You really think that huh?
+			You: Yes.
+			update Adam (Unimpressed) center [animation="Tada"]
+			Adam: Then comply. Let's see what you're made of.
+			if {Chars.Adam.is_romance} == true:
+				You: You know I'll aways comply when it comes to you right?
+				Adam: +1 ❤︎ Adam
+				set {Chars.Adam.affection} += 1.0
+				update Adam (Default) center [animation="Tada"]
+				Adam: Hah.
+				Adam: Keep your eyes on the prize, manager.
+				[end_timeline]
+			else:
+				You: [i] You feel like you could've said something snarky if your relationship with Adam can be seen in a different light.[/i]
+				[end_timeline]
+		- You lose track of the big picture. | [if {You.traits.patterngenius} >= 3.0] [else="disable" alt_text="Needs x3 PatternGenius"]
+			[signal arg_type="dict" arg="{"conf_val":-30}"]
+			You: You hyperfixate on small parts and disrupt the harmony of the larger picture
+			You: Every part is equally important.
+			if {Chars.Adam.referred_to} >= 2.0:
+				Adam: -1 ❤︎ Adam
+				set {Chars.Adam.affection} -= 1.0
+				update Adam (Unimpressed) center [animation="Tada"]
+				Adam: Like how I heard you've been using my name so leisurely around the office?
+				You: [i] Oh man... so he does know... [/i]
+				if {Chars.Adam.is_romance} == true:
+					update Adam (Unimpressed) center [animation="Tada"]
+					label posible end of romance
+					Adam: You and I have been seeing eye to eye but we're still colleagues.
+					Adam: Don't get distracted
+					Adam: -2 ❤︎ Adam
+					set {Chars.Adam.affection} -= 2.0
+					- But....
+						update Adam (Stressed) center [animation="Tada"]
+						Adam: Let's be professional from now on, manager.
+						Adam: Distractions are a loss after all.
+						You: [i]You no longer feel the spark between you and Adam... [/i]
+						set {Chars.Adam.affection} -= 3.0
+						Adam: -3❤︎ Adam
+						set {Chars.Adam.is_romance} = false
+						[end_timeline]
+					- I won't sir.
+						update Adam (Default) center [animation="Tada"]
+						Adam: +3 ❤︎ Adam
+						set {Chars.Adam.affection} += 3.0
+						Adam: Good.
+						[end_timeline]
+			else:
+				if {You.completed_proj} >= 26.0:
+					update Adam (Default) center [animation="Tada"]
+					Adam: Then continue to improve...
+				else:
+					update Adam (Unimpressed) center [animation="Tada"]
+					Adam: Well if you're so good, then maybe you should do your job better.
+	- You can't trust people
+		update Adam (HoldingBack) center [animation="Tada"]
+		You: You don't trust people.
+		update Adam (Unimpressed) center [animation="Tada"]
+		Adam: Quite the assumption.
+		You: Actions speak louder than words.
+		if {Chars.Adam.affection} >= 5.0:
+			Adam: +1 ❤︎ Adam
+			set {Chars.Adam.affection} += 1.0
+			Adam: I trust you. If you're willing to prove it.
+			You: Count on it Adam.
+			[end_timeline]
+		else:
+			update Adam (Unimpressed) center [animation="Tada"]
+			Adam: [i]Adam doesn't seem to trust you.[/i]
+			You: Perhaps you haven't been really setting the best example.
+			You: Maybe you could've done things better.
+			Adam: Get back to work. I want results. Deliver them soon.
+			[end_timeline]
+- The possibility of failure...
+	You: The possibility of failure.
+	update Adam (Unimpressed) center [animation="Shake X"]
+	Adam: Ah. And you're not?
+	Adam: -1 ❤︎ Adam
+	[signal arg_type="dict" arg="{"conf_val":10}"]
+	set {Chars.Adam.affection} -= 1.0
+	update Adam (Stressed) center [animation="Shake X"]
+	Adam: You need to stop being so emotional and focus on work.
+	- Not everything is about work
+		You: Not everything is about work.
+		if {Chars.Adam.is_romance} == true:
+			jump posible end of romance
+		Adam: Maybe in another setting.
+		[signal arg_type="dict" arg="{"conf_val":5}"]
+		[end_timeline]
+	- You're right.
+		[signal arg_type="dict" arg="{"conf_val":5}"]
+		Adam: I always am.
+		if {Chars.Adam.is_romance} == true:
+			jump posible end of romance
+		You: You can't look at him in the eyes anymore and you avert your gaze.
+		[end_timeline]

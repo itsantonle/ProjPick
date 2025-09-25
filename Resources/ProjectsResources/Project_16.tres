@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://c52me31xxi5d1"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_su4x5"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_q8pjn"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_40lnt"]
+
+[sub_resource type="Resource" id="Resource_xxw2e"]
+script = ExtResource("1_su4x5")
+energy_val = 0
+conf_val = 50
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_yny12"]
+script = ExtResource("2_q8pjn")
+choice_text = "You organize a rapid-fire feedback session. You gather raw input, sort it on the fly, and push for fast fixes."
+cho_cons = SubResource("Resource_xxw2e")
+active = true
+
+[sub_resource type="Resource" id="Resource_gn2ao"]
+script = ExtResource("1_su4x5")
+energy_val = -20
+conf_val = -10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_2wo8m"]
+script = ExtResource("2_q8pjn")
+choice_text = "You audit every commit, every bug report, and every Slack thread. You document every breakdown and propose pixel-perfect fixes."
+cho_cons = SubResource("Resource_gn2ao")
+active = true
+
+[sub_resource type="Resource" id="Resource_3tr3u"]
+script = ExtResource("1_su4x5")
+energy_val = 5
+conf_val = 7
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_v57gj"]
+script = ExtResource("2_q8pjn")
+choice_text = "Step back and observe the dynamics before acting. (Postmortem Prep)"
+cho_cons = SubResource("Resource_3tr3u")
+active = true
+
+[resource]
+script = ExtResource("3_40lnt")
+id = 16
+title = "Reflection Under Pressure"
+spawn_day = 1
+spawn_time = 13
+deadline_day = 2
+deadline_time = 22
+description = "The sprint is over. The release shipped—but not without friction. Bugs slipped through QA, team morale dipped mid-crunch, and stakeholder feedback was mixed. You’re preparing the postmortem, and the team is bracing for blame. You know this isn’t just about what went wrong—it’s about how you frame it. The way you lead this prep will shape trust, learning, and future velocity."
+collectible1 = 3
+collectible2 = 7
+givenup_collectible = 1
+choice1 = SubResource("Resource_yny12")
+choice2 = SubResource("Resource_2wo8m")
+choice3 = SubResource("Resource_v57gj")

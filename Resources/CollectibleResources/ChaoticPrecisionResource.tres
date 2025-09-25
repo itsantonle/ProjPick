@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="CollectibleItemResource" load_steps=2 format=3 uid="uid://hvgwnfjivvyr"]
+
+[ext_resource type="Script" uid="uid://bh7pgg0dgold2" path="res://Classes/CollectibleItemResource.gd" id="1_3gk5v"]
+
+[resource]
+script = ExtResource("1_3gk5v")
+type = 3
+description = "You thrive in disorder, finding sharp solutions in the noise."
+time_val = 0
+ener_val = -5
+conf_val = 20

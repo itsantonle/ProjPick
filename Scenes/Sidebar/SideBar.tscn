@@ -1,0 +1,34 @@
+[gd_scene load_steps=3 format=3 uid="uid://ddcca77dp8oe6"]
+
+[ext_resource type="Theme" uid="uid://ddnufj5ud4mso" path="res://Resources/Main_Game_UI_Theme.tres" id="1_ndbte"]
+[ext_resource type="Script" uid="uid://0yy806rb54wr" path="res://Scenes/Main/SideBar.gd" id="2_6xspd"]
+
+[node name="SideBar" type="MarginContainer"]
+custom_minimum_size = Vector2(100, 500)
+anchors_preset = 11
+anchor_left = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 8
+theme = ExtResource("1_ndbte")
+script = ExtResource("2_6xspd")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+custom_minimum_size = Vector2(150, 750)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="ButtonContainer" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+theme_override_constants/separation = 20
+
+[node name="Spacer" type="Control" parent="ScrollContainer/ButtonContainer"]
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="BGSound" type="AudioStreamPlayer" parent="."]

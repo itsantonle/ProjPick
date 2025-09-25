@@ -1,0 +1,56 @@
+[gd_scene load_steps=3 format=3 uid="uid://dhy6esl553r3"]
+
+[ext_resource type="Script" uid="uid://gf7d5mb5qymm" path="res://Scenes/TaskListPrompt/TaskListPrompt.gd" id="1_nqk7v"]
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="2_wiyjt"]
+
+[node name="TaskListPrompt" type="MarginContainer"]
+custom_minimum_size = Vector2(0, 400)
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -208.0
+offset_bottom = 208.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+theme_override_constants/margin_top = 0
+script = ExtResource("1_nqk7v")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 2
+color = Color(0, 0, 0, 0.45098)
+
+[node name="VB" type="VBoxContainer" parent="."]
+layout_mode = 2
+
+[node name="DayLabel" type="Label" parent="VB"]
+layout_mode = 2
+theme = ExtResource("2_wiyjt")
+theme_override_font_sizes/font_size = 40
+text = "To Do: Monday"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="VB"]
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/margin_left = 45
+theme_override_constants/margin_top = 20
+
+[node name="ScrollContainer" type="ScrollContainer" parent="VB/MarginContainer"]
+custom_minimum_size = Vector2(500, 320)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="TaskItemContiner" type="VBoxContainer" parent="VB/MarginContainer/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="Go Back" type="Button" parent="VB"]
+layout_mode = 2
+text = "Go Back"
+
+[connection signal="pressed" from="VB/Go Back" to="." method="_on_go_back_pressed"]

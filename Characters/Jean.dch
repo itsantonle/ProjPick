@@ -1,0 +1,74 @@
+{
+"@path": "res://addons/dialogic/Resources/character.gd",
+"@subpath": NodePath(""),
+&"_translation_id": "",
+&"color": Color(1, 1, 1, 1),
+&"custom_info": {
+"sound_mood_default": "",
+"sound_moods": {},
+"style": ""
+},
+&"default_portrait": "Default",
+&"description": "",
+&"display_name": "Jean",
+&"mirror": false,
+&"nicknames": [""],
+&"offset": Vector2(0, 5),
+&"portraits": {
+"Annoyed": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_angry.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Blushing": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_blushiing.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Default": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_default.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Happy": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_happy.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Hopeful": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_hopeful.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+},
+"Worried": {
+"export_overrides": {
+"image": "\"res://Assets/Portraits/Jean/jean_worried.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 0.8
+}

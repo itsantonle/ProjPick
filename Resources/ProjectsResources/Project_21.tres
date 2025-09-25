@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://vgijdff54uhi"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_pjdja"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_4yr6d"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_1mer5"]
+
+[sub_resource type="Resource" id="Resource_wgbwb"]
+script = ExtResource("1_pjdja")
+energy_val = -20
+conf_val = 20
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_qslk5"]
+script = ExtResource("2_4yr6d")
+choice_text = "You reframe the sync as a creative summit.You charm teams into alignment."
+cho_cons = SubResource("Resource_wgbwb")
+active = true
+
+[sub_resource type="Resource" id="Resource_guhko"]
+script = ExtResource("1_pjdja")
+energy_val = 20
+conf_val = -10
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_eoai4"]
+script = ExtResource("2_4yr6d")
+choice_text = "You begin with emotional check-ins. You ask how each team feels about the sprint"
+cho_cons = SubResource("Resource_guhko")
+active = true
+
+[sub_resource type="Resource" id="Resource_xq8cs"]
+script = ExtResource("1_pjdja")
+energy_val = -6
+conf_val = -8
+time_val = -5
+
+[sub_resource type="Resource" id="Resource_p6aol"]
+script = ExtResource("2_4yr6d")
+choice_text = "Step back and observe the dynamics before acting. (Cross-Team Sync)"
+cho_cons = SubResource("Resource_xq8cs")
+active = true
+
+[resource]
+script = ExtResource("3_1mer5")
+id = 21
+title = "Cross-Team Sync"
+spawn_day = 2
+spawn_time = 21
+deadline_day = 2
+deadline_time = 2
+description = "You’re halfway through a milestone sprint. Designers are iterating on features that devs haven’t scoped. QA is testing outdated builds. Marketing is prepping assets for features that aren’t locked. Narrative is rewriting copy that’s already implemented. Everyone’s working—but not together. You’ve called a cross-team sync to realign. The way you lead this moment will shape trust, velocity, and cohesion."
+collectible1 = 4
+collectible2 = 8
+givenup_collectible = 2
+choice1 = SubResource("Resource_qslk5")
+choice2 = SubResource("Resource_eoai4")
+choice3 = SubResource("Resource_p6aol")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://ykg2wy8f67xv"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_r5wdn"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_aenh0"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_mdf5o"]
+
+[sub_resource type="Resource" id="Resource_2wfv4"]
+script = ExtResource("1_r5wdn")
+energy_val = 30
+conf_val = -50
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_bbi6h"]
+script = ExtResource("2_aenh0")
+choice_text = "You check in with the team. You listen to frustrations, validate confusion, and gently guide the freeze forward. You prioritize emotional alignment over speed."
+cho_cons = SubResource("Resource_2wfv4")
+active = true
+
+[sub_resource type="Resource" id="Resource_oqefy"]
+script = ExtResource("1_r5wdn")
+energy_val = -30
+conf_val = 20
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_fa7jo"]
+script = ExtResource("2_aenh0")
+choice_text = "You take control of the freeze personally. You lock branches, reject late commits, and push the stable build yourself."
+cho_cons = SubResource("Resource_oqefy")
+active = true
+
+[sub_resource type="Resource" id="Resource_fmejt"]
+script = ExtResource("1_r5wdn")
+energy_val = 6
+conf_val = -12
+time_val = -4
+
+[sub_resource type="Resource" id="Resource_cbp12"]
+script = ExtResource("2_aenh0")
+choice_text = "Step back and observe the dynamics before acting. (Feature Freeze)"
+cho_cons = SubResource("Resource_fmejt")
+active = true
+
+[resource]
+script = ExtResource("3_mdf5o")
+id = 15
+title = "Feature Freeze-Lock Or Chaos"
+spawn_day = 1
+spawn_time = 15
+deadline_day = 1
+deadline_time = 1
+description = "You’ve declared a feature freeze to stabilize the build before QA and client review. But confusion erupts. Designers are still pushing last-minute tweaks. Devs aren’t sure which branches are approved. QA doesn’t know what to test. Slack is a mess. If you don’t act fast, the freeze will fail—and the sprint will unravel."
+collectible1 = 8
+collectible2 = 6
+givenup_collectible = 3
+choice1 = SubResource("Resource_bbi6h")
+choice2 = SubResource("Resource_fa7jo")
+choice3 = SubResource("Resource_cbp12")

@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://g8a13mqg4y86"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_cpbqm"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_xfeg6"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_qfmfh"]
+
+[sub_resource type="Resource" id="Resource_3nh0q"]
+script = ExtResource("1_cpbqm")
+energy_val = -40
+conf_val = 10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_6nssn"]
+script = ExtResource("2_xfeg6")
+choice_text = "You audit every animation curve, every frame, and every transition."
+cho_cons = SubResource("Resource_3nh0q")
+active = true
+
+[sub_resource type="Resource" id="Resource_d1lgc"]
+script = ExtResource("1_cpbqm")
+energy_val = -50
+conf_val = 10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_alnua"]
+script = ExtResource("2_xfeg6")
+choice_text = "You take the most broken animation and polish it solo. You refine timing, adjust curves, and push updates without waiting for consensus."
+cho_cons = SubResource("Resource_d1lgc")
+active = true
+
+[sub_resource type="Resource" id="Resource_sgm6j"]
+script = ExtResource("1_cpbqm")
+energy_val = 16
+conf_val = -13
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_df5oa"]
+script = ExtResource("2_xfeg6")
+choice_text = "Step back and observe the dynamics before acting. (Animation Polish)"
+cho_cons = SubResource("Resource_sgm6j")
+active = true
+
+[resource]
+script = ExtResource("3_qfmfh")
+id = 30
+title = "Animation Polish"
+spawn_day = 2
+spawn_time = 1
+deadline_day = 3
+deadline_time = 15
+description = "The core animations are implemented—but they feel off. Transitions are abrupt, feedback loops are unclear, and emotional beats don’t land. Some elements jitter, others lag, and a few are invisible unless you already know they’re there. QA is flagging inconsistencies, and players are missing key affordances. You’ve proposed an Animation Polish sprint—and how you lead it will determine whether the product feels alive or mechanical."
+collectible1 = 7
+collectible2 = 6
+givenup_collectible = 8
+choice1 = SubResource("Resource_6nssn")
+choice2 = SubResource("Resource_alnua")
+choice3 = SubResource("Resource_df5oa")

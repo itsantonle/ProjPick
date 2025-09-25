@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ProjectButtonResource" load_steps=10 format=3 uid="uid://dlgfyew6kbwr8"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_pai2f"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_tbggu"]
+[ext_resource type="Script" uid="uid://bsle8siu0otpx" path="res://Classes/ProjectButtonResource.gd" id="3_l5h07"]
+
+[sub_resource type="Resource" id="Resource_0wcdp"]
+script = ExtResource("1_pai2f")
+energy_val = -30
+conf_val = -10
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_esstx"]
+script = ExtResource("2_tbggu")
+choice_text = "You map the visual ecosystem: component inheritance, token usage, animation pacing, and responsive behavior."
+cho_cons = SubResource("Resource_0wcdp")
+active = true
+
+[sub_resource type="Resource" id="Resource_vu60m"]
+script = ExtResource("1_pai2f")
+energy_val = 30
+conf_val = 10
+time_val = -2
+
+[sub_resource type="Resource" id="Resource_ttumv"]
+script = ExtResource("2_tbggu")
+choice_text = "You highlight elegant interactions, emotional clarity, and moments of delight. You inspire the team to care."
+cho_cons = SubResource("Resource_vu60m")
+active = true
+
+[sub_resource type="Resource" id="Resource_gb8ad"]
+script = ExtResource("1_pai2f")
+energy_val = 1
+conf_val = 7
+time_val = -1
+
+[sub_resource type="Resource" id="Resource_gqos2"]
+script = ExtResource("2_tbggu")
+choice_text = "Step back and observe the dynamics before acting. (Visual Polish)"
+cho_cons = SubResource("Resource_gb8ad")
+active = true
+
+[resource]
+script = ExtResource("3_l5h07")
+id = 48
+title = "Visual Polish"
+spawn_day = 4
+spawn_time = 9
+deadline_day = 4
+deadline_time = 3
+description = "The feature is implemented. It works. But it doesn’t feel right. Padding is inconsistent, transitions are abrupt, and the visual hierarchy feels muddy. A tooltip overlaps a button. A modal jitters on resize. You’ve called for a Visual Polish pass to elevate clarity, emotional tone, and systemic cohesion. How you lead this moment will shape player trust, team pride, and design integrity."
+collectible1 = 2
+collectible2 = 4
+givenup_collectible = 5
+choice1 = SubResource("Resource_esstx")
+choice2 = SubResource("Resource_ttumv")
+choice3 = SubResource("Resource_gqos2")

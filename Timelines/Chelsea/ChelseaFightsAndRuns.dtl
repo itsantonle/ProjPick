@@ -1,0 +1,297 @@
+join You center
+set {Chars.Chelsea.talk_times} += 1.0
+join Chelsea (Unimpressed) center [animation="Fade In Down"]
+You: Chelsea couldn't take it.
+update Chelsea (Anger) [animation="Shake X"]
+You: One vs One... She sent me a message saying that I"m a crazy PM who thinks spreadsheets talk.
+leave Chelsea [animation="Bounce Out"]
+if {Chars.Chelsea.ratted_to_adam_times} >= 1.0:
+	You: And that...
+	You: i'm  also a corporate [i]guinea pig [/i]
+	[signal arg_type="dict" arg="{"ener_val":-10}"]
+	You: [wave] Ouch [/wave]
+	jump bails
+label bails
+You: Then she bails...
+- Adam is going to kill me
+	You: Adam is going to kill me. The workload gonna increase just because of her stubborness.
+	You: Ok. Ok. No use in moping.
+	if {Chars.Adam.affection} >= 4.0:
+		You: [i]You remember how much you and Adam have gotten closer... [/i]
+		You: Ugh. I can't let disappoint him,
+		You: Get your head in the game!
+		[signal arg_type="dict" arg="{"conf_val":-30}"]
+		You: Where do you think I can find her?
+	else:
+		You: Where do you think I can find her?
+		jump location
+	label location
+	[signal arg_type="dict" arg="{"bg":"main"}"]
+	join ChelseaHome leftmost [animation="Slide In Right"]
+	join OfficeBuilding center [animation="Slide In Right"]
+	join CafeBuilding rightmost [animation="Slide In Right"]
+	- Her house, duh?
+		set {Chars.Chelsea.looked_for_attempts} += 1.0
+		[signal arg_type="dict" arg="{"bg":"town"}"]
+		leave CafeBuilding [animation="Slide Out Left"]
+		leave OfficeBuilding [animation="Slide Out Left"]
+		update ChelseaHome center [animation="Tada"]
+		You: Her house?
+		You: For grief's sake I"m her project manager not a stalker....
+		- I'm a stalker now
+			update ChelseaHome [animation="Shake X"]
+			You: Yeah, I'm going to wait outside her house.
+			You: Like a weirdo you wait outside her house....
+			You: [i]Time passes by...[/i]
+			[signal arg_type="dict" arg="{"time_val":-1}"]
+			You: She doesn't seem to be at home.
+			- Wait more, genius.
+				update ChelseaHome [animation="Shake X"]
+				set {Chars.Chelsea.waited_outside_house} = true
+				You: [i] This seems to be a  bad idea [/i]
+				[signal arg_type="dict" arg="{"ener_val":-40,"time_val":-2}"]
+				You: You wasted time and energy waiting.
+				if {Chars.Chelsea.affection} >= 4.0:
+					You: [i]You're exhausted but you worry more about her [/i]
+					You: I'm leaving before i get the cops called on me.
+					You: Where should I look next?
+					jump location
+				else:
+					You: I can't do this
+					You: [i]Maybe if you were closer you wouldn't crash out like this [/i]
+					You: I've got more things to do than look for her.
+					Chelsea: -2 ❤︎ Chelsea
+					set {Chars.Chelsea.affection} -= 2.0
+					[end_timeline]
+			- Yeah ok, I'm not doing this
+				You: Where else can I go?
+				if {Chars.Chelsea.affection} >= 4.0:
+					You: [i] You recall how fond Chelsea is of coffee... but where does she get it from?[/i]
+					jump location
+				else:
+					jump location
+		- Yeah, lets not do stalking.
+			[signal arg_type="dict" arg="{"conf_val":-1}"]
+			if {Chars.Chelsea.affection} >= 4.0:
+				You: No. I know her, if she's upset she won't be at home.
+				You: I should look somewhere else.
+				You: So where should I look?
+				jump location
+			else:
+				You: That would be [b]hell[/b] unprofessional...
+				You: Let's look elsewhere.
+				jump location
+	- Cafe somewhere
+		set {Chars.Chelsea.looked_for_attempts} += 1.0
+		[signal arg_type="dict" arg="{"bg":"cafe"}"]
+		leave ChelseaHome [animation="Slide Out Left"]
+		leave OfficeBuilding [animation="Slide Out Left"]
+		update CafeBuilding center [animation="Tada"]
+		if {Chars.Chelsea.affection} >= 4.0:
+			You: [i]You've seen her carry around that obnoxious cafe cup before...[/i]
+			You: Now I just have to figure out which cafe it is...
+			jump usshemadatme
+		else:
+			You: [i]You realize you don't know Chelsea much...[/i]
+			You: She looks like the type to hang out in those cafes
+			You: Okay, I'll do some research and find which cafes  are near the office.
+			jump usshemadatme
+		label usshemadatme
+		- Is she really mad at me? | [if {Chars.Chelsea.affection} >= 4.0] [else="disable" alt_text="You should've tried to get closer with Chelsea"]
+			You: I hope she's alright.
+			You: I don't want her to be mad at me.
+			Chelsea: +2 ❤︎ Chelsea
+			set {Chars.Chelsea.affection} += 2.0
+		- Can't believe I'm finding this chump
+			Chelsea: -1 ❤︎ Chelsea
+			set {Chars.Chelsea.affection} -= 1.0
+			if {Chars.Adam.affection} > {Chars.Jean.affection}:
+				You: If it wasn't for the fact Adam is to explode over this...
+				You: [i] You care a lot about your relationship with Adam... [/i]
+				Adam: +1 ❤︎ Adam
+				set {Chars.Adam.affection} += 1.0
+				jump UGH
+			elif {Chars.Jean.affection}> {Chars.Adam.affection}:
+				You: I'd rather Jean not have a hard time because of her.
+				You: [i] You care a lot about your relationship with Jean... [/i]
+				Jean: +1 ❤︎ Jean
+				set {Chars.Jean.affection} += 1.0
+				jump UGH
+			else:
+				You: This is not good for my mental health...
+			label UGH
+			You: Ugh.
+			You: If she can't take a bet, then she shouldn't have BET with me.
+			[end_timeline]
+	- Check the building.
+		label check_building
+		set {Chars.Chelsea.looked_for_attempts} += 1.0
+		[signal arg_type="dict" arg="{"bg":"office"}"]
+		leave ChelseaHome [animation="Slide Out Left"]
+		leave CafeBuilding [animation="Slide Out Left"]
+		update OfficeBuilding center [animation="Tada"]
+		You: You check the building again
+		You: Chelsea  isn't there. or she hasn't been there.
+		You: Maybe you should ask people at the office?
+		- Adam | [if {Chars.Adam.affection} >= 4.0] [else="disable" alt_text="You're not close enough with Adam to ask."]
+			You: [i] Adam knows right? [/i]
+			leave OfficeBuilding [animation="Slide Out Left"]
+			[signal arg_type="dict" arg="{"bg":"meetingroom"}"]
+			You: You knock on Adam's office door.
+			if {Chars.Adam.asked_abt_chelsea} == true:
+				join Adam (Unimpressed) center [animation="Slide In Right"]
+				Adam: Huh? Back here to see me again?
+				Adam: Get back to work.
+				- Chelsea is missing
+					jump choicechelseamissingadam
+				- Leave
+					You: [i] Adam is giving a stern stare so you decide to leave [/i]
+					leave Adam [animation="Slide Out Right"]
+					jump check_building
+			else:
+				set {Chars.Adam.asked_abt_chelsea} = true
+				jump Adam_normal_convo
+			label Adam_normal_convo
+			join Adam (Default) center [animation="Slide In Right"]
+			if {Chars.Adam.team_brain_nickname} == true:
+				Adam: Hey, [i]Team Brain [/i]
+				Adam: [i]Oh. He seems to have made a nickname for you. [/i]
+				Adam: +1 ❤︎ Adam
+				set {Chars.Adam.affection} += 1.0
+				Adam: What can I do for you today?
+				label ADAMchelseamissing
+				You: Uh...
+				- Chelsea is missing.
+					label choicechelseamissingadam
+					You: Chelsea is missing....
+					[wait time="1.0"]
+					update Adam (Unimpressed) [animation="Shake X"]
+					Adam: What.
+					set {Chars.Chelsea.ratted_to_adam_times} += 1.0
+					if {Chars.Chelsea.ratted_to_adam_times} >= 2.0:
+						You: [i]You've ratted Chelsea out to Adam again. [/i]
+						Chelsea: - 2 ❤Chelsea
+						set {Chars.Chelsea.affection} -= 2.0
+						label ratOUT
+						You: We had a little competition....
+						You: She bailed.
+						update Adam [animation="Shake X"]
+						Adam: This is disapointing.
+						Adam: How could you let this happen?
+						Chelsea: - 1 ❤Adam
+						[signal arg_type="dict" arg="{"ener_val":-20}"]
+						set {Chars.Adam.affection} -= 1.0
+						Adam: [b] Handle[/b] it.  Now.
+						[end_timeline]
+					else:
+						set {Chars.Chelsea.ratted_to_adam_times} += 1.0
+						You: [i] You really did tell on Chelsea[/i]
+						Chelsea: - 1 ❤Chelsea
+						set {Chars.Chelsea.affection} -= 1.0
+						jump ratOUT
+					label ADAMchelseamissing2
+				- I just wanted to see you | [if {Chars.Adam.affection} >= 4.0] [else="disable" alt_text="You need to be closer to Adam....to just 'see' him."]
+					update Adam (Unimpressed)
+					Adam: Huh?
+					[wait time="1.0"]
+					Adam: +1 ❤︎ Adam
+					set {Chars.Adam.affection} += 1.0
+					update Adam [animation="Tada"]
+					Adam: You have better things to do, manager.
+					You: [i] You feel like your relationship with Adam is changing.. [/i]
+					You: [i] You swore you saw a ghost of a grin when you got out... [/i]
+					update Adam (Smirk) [animation="Tada"]
+					Adam: +1 ❤︎ Adam
+					set {Chars.Adam.affection} += 1.0
+					[signal arg_type="dict" arg="{"ener_val":20}"]
+					set {Chars.Adam.is_romance} = true
+					leave Adam [animation="Slide Out Right"]
+					jump location
+				- Nothing...
+					Adam: ....
+					update Adam (Stressed)
+					Adam: Please close the door on your way out.
+					Adam: -2 ❤︎ Adam
+					You: [i] The way he looked at you was so cold you had to leave. [/i]
+					set {Chars.Adam.affection} -= 2.0
+					leave Adam [animation="Slide Out Right"]
+					jump location
+			else:
+				Adam: Yes?
+				jump ADAMchelseamissing
+		- Jean | [if {Chars.Jean.affection} >= 0.0] [else="disable" alt_text="You're not close enough with Jean to ask."]
+			You: Jean has to know right?
+			leave OfficeBuilding [animation="Slide Out Left"]
+			You: You find Jean in the office.
+			join Jean (Hopeful) center [animation="Slide In Right"]
+			if {Chars.Jean.asked_abt_chelsea} == true:
+				update Jean (Worried) [animation="Tada"]
+				Jean: Oh hey!
+				Jean: Have you found Chelsea yet?
+				update Jean (Hopeful)
+				Jean: She usually hangs around cafes!
+				You: Ok, I'll go check!
+				You: Where to go now?
+				leave Jean [animation="Slide Out Right"]
+				jump location
+			else:
+				set {Chars.Jean.asked_abt_chelsea} = true
+				jump jean_normalconvo
+			label jean_normalconvo
+			if {Chars.Jean.affection} >= 4.0:
+				update Jean (Happy) [animation="Tada"]
+				Jean: Oh hi!
+				Jean: [i] Jean really seems to be happy to see you. [/i]
+				You: Jean...
+				- Chelsea is missing...
+					jump JEANchelseamissing
+				- How are you today? | [if {Chars.Jean.affection} >= 4.0]
+					Jean: +1 ❤︎ Jean
+					set {Chars.Jean.affection} += 1.0
+					You: How are you today?
+					update Jean [animation="Tada"]
+					Jean: Good! Good!
+					Jean: Did you need anything?
+					label JEANchelseamissing
+					You: Chelsea is [b] missing.[/b]
+					[wait time="1.0"]
+					update Jean (Worried) [animation="Shake X"]
+					Jean: What??!
+					You: I need to find her quick.
+					You: Do you know where she usually goes to?
+					update Jean [animation="Tada"]
+					Jean: Well... she usually frequents cafes so....
+					You: Oh. I better look for her there there.
+					update Jean (Hopeful) [animation="Tada"]
+					Jean: Good luck!
+					leave Jean [animation="Slide Out Right"]
+					You: Now where should you go look?
+					jump location
+			else:
+				You: I need help...
+				jump JEANchelseamissing
+		- Nah, I'll do it myself
+			You: No this is between me and Chelsea.
+			You: I'll go look elsewhere
+			jump location
+- Jean and team...?
+	- I hope Jean is going to be ok.
+		Jean: +1 ❤︎ Jean
+		set {Chars.Jean.affection} += 1.0
+		You: I hope Jean is going to be ok.
+		You: There's already so much mental pressure from Adam.
+		You: Where should I start looking for Chelsea?
+		jump location
+	- Chelsea is a traitor
+		Chelsea: -1 ❤︎ Chelsea
+		set {Chars.Chelsea.affection} -= 1.0
+		You: Unbelievable! She'd just leave Jean and the others like that.
+		You: If it wasn't for that fact Jean might be in trouble...
+		You: Where should I start looking?
+		jump location
+- Rats! What a coward
+	Chelsea: -1 ❤︎ Chelsea
+	set {Chars.Chelsea.affection} -= 1.0
+	You: Rats! What a coward.
+	You: Where should I even look for her?
+	jump location

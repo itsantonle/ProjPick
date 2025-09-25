@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="SocialButtonResource" load_steps=6 format=3 uid="uid://dxbt72f6mrf35"]
+
+[ext_resource type="Script" uid="uid://do40pvcxlrgeh" path="res://Classes/ChoiceConsquence.gd" id="1_556ej"]
+[ext_resource type="Script" uid="uid://b3fn54j046nnb" path="res://Classes/ChoiceButtonType.gd" id="2_lheuj"]
+[ext_resource type="Script" uid="uid://bih4q3cetue6p" path="res://Classes/SocialButtonResource.gd" id="3_357vs"]
+
+[sub_resource type="Resource" id="Resource_gbljx"]
+script = ExtResource("1_556ej")
+energy_val = -5
+conf_val = -6
+time_val = -3
+
+[sub_resource type="Resource" id="Resource_t0d0q"]
+script = ExtResource("2_lheuj")
+choice_text = "Do you want to engage with Event 3?"
+cho_cons = SubResource("Resource_gbljx")
+active = true
+
+[resource]
+script = ExtResource("3_357vs")
+id = 3
+type = 0
+choice = SubResource("Resource_t0d0q")
+collectible = 8
+event_name = "Meeting Jean - A Developer"
+event_description = "You know one of your lead devs-- Jean. Jean’s been quiet lately. Tasks are getting done, but there’s a tension in the commits—comments are terse, standups are clipped, and the last sprint retro? Jean barely spoke. Maybe she's shy around you? "
+spawn_day = 0
+spawn_time = 10

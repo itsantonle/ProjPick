@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="TaskItemResource" load_steps=2 format=3 uid="uid://dvj10sywtxvss"]
+
+[ext_resource type="Script" uid="uid://cv06h25ghbu1b" path="res://Classes/TaskItemResource.gd" id="1_ebbnv"]
+
+[resource]
+script = ExtResource("1_ebbnv")
+spawn_day = 0
+type = 0
+description = "Handle events with precision."
+amount = 1
+collectible = 3
+event = 3
+char = 3

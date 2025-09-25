@@ -1,0 +1,58 @@
+join Chelsea (Default) center [animation="Slide In Right"]
+[signal arg_type="dict" arg="{"bg":"office"}"]
+set {Chars.Chelsea.talk_times} += 1.0
+Chelsea: The meeting room door flies open. Chelsea storms in like a brainstorm in a blender — three sprints late, two deadlines missed, and one Slack message that just said “lol.”
+Chelsea: Her laptop’s covered in stickers. Her energy? Unfiltered. Her commits? Untraceable. The team braces for impact.
+join You center
+You: You don’t. You lean into the chaos.
+You: I acknowlege her with....
+- SCREAM LIKE A HAWK
+	update Chelsea (Unimpressed) [animation="Shake X"]
+	[signal arg_type="dict" arg="{"conf_val":5}"]
+	set {Chars.Chelsea.affection} += 2.0
+	Chelsea: +2 ❤︎ Chelsea
+	You: *Screams like a hawk.*
+	Chelsea: ...
+	You: ....
+	update Chelsea (Smug) [animation="Tada"]
+	Chelsea: What was that for?
+- Welcome her with a grin and a challenge
+	You: *You grin*
+	You: Late again?
+	label slow
+	You: Looks like someone's a slowpoke...
+	set {Chars.Chelsea.called_slow} += 1.0
+	Chelsea: -2 ❤︎ Chelsea
+	set {Chars.Chelsea.affection} -= 2.0
+	update Chelsea (Unimpressed) [animation="Shake X"]
+	Chelsea: .
+	[wait time="1.0"]
+	update Chelsea (Anger) [animation="Tada"]
+	Chelsea: What.
+- Pull her aside for a reality check
+	You: Ahem.
+	You: You can't be coming in whenever you want.
+	You: That's not how jobs work.
+	update Chelsea (Unimpressed) [animation="Tada"]
+	Chelsea: Huh? Are you telling me what to do?
+	- Yeah. You need to level up.
+		Chelsea: +1 ❤︎ Chelsea
+		set {Chars.Chelsea.affection} += 1.0
+		update Chelsea (Smug) [animation="Bounce"]
+		Chelsea: I'm already at my peak level.
+		You: Oh really?
+	- I guess..
+		update Chelsea (Unimpressed) [animation="Tada"]
+		Chelsea: *She stares at you like you're in her way.*
+	- Adam is telling you what to do. | [if {Chars.Adam.affection} >= 2.0] [else="disable" alt_text="Refer to Adam (Needs more affection) "]
+		set {Chars.Adam.referred_to} += 1.0
+		Chelsea: [i] Chelsea will remember this... [/i]
+		Adam: +1 ❤︎ Adam
+		Chelsea: -2 ❤︎ Chelsea
+		set {Chars.Chelsea.ratted_to_adam_times} += 1.0
+		[signal arg_type="dict" arg="{"conf_val":-5,"ener_val":5}"]
+		set {Chars.Chelsea.affection} -= 2.0
+		set {Chars.Adam.affection} += 1.0
+		update Chelsea (Anger) [animation="Shake X"]
+		Chelsea: Mr. Adam's guinea pig huh?
+		Chelsea: How so typical of a corporate rat you are.

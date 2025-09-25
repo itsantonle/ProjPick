@@ -1,0 +1,85 @@
+[gd_scene load_steps=8 format=3 uid="uid://ctbglsyqypcgg"]
+
+[ext_resource type="Theme" uid="uid://co7n2sg27d3ud" path="res://Resources/FinalGameMainTheme.tres" id="1_jfln8"]
+[ext_resource type="Script" uid="uid://cyowavhcpihxu" path="res://Scenes/GameOver/GameOver.gd" id="1_ow8it"]
+[ext_resource type="Texture2D" uid="uid://2bv8qtrqhrdh" path="res://Assets/Buttons/button_task_list_normal.png" id="2_h2hei"]
+[ext_resource type="Texture2D" uid="uid://b7nse6xy4pfe1" path="res://Assets/Buttons/menu_btn_retry.png" id="3_h2hei"]
+[ext_resource type="Texture2D" uid="uid://bkb8ex1vptmit" path="res://Assets/Buttons/menu_btn_home.png" id="4_ow8it"]
+[ext_resource type="PackedScene" uid="uid://60rwetncf5h7" path="res://Scenes/ActionButton/ActionButton.tscn" id="6_n20py"]
+[ext_resource type="AudioStream" uid="uid://dcgctgvm4pk45" path="res://Assets/Music/647591__collectionofmemories__lo-fi-loop.wav" id="7_ynryb"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ow8it")
+
+[node name="ColorRect" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0.435422, 0.43348, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/separation = 30
+
+[node name="Label2" type="Label" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_jfln8")
+theme_override_font_sizes/font_size = 60
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("2_h2hei")
+expand_mode = 4
+
+[node name="Label" type="Label" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme = ExtResource("1_jfln8")
+text = "You failed to finish
+all your task before
+the day ended"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="ColorRect/MarginContainer/VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="HomeBtn" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("6_n20py")]
+layout_mode = 2
+text = ExtResource("4_ow8it")
+btn_name = "Home"
+
+[node name="RetryBtn" parent="ColorRect/MarginContainer/VBoxContainer/HBoxContainer" instance=ExtResource("6_n20py")]
+layout_mode = 2
+text = ExtResource("3_h2hei")
+btn_name = "Restart"
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("7_ynryb")
+autoplay = true
+
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/HBoxContainer/HomeBtn" to="." method="_on_home_btn_pressed"]
+[connection signal="pressed" from="ColorRect/MarginContainer/VBoxContainer/HBoxContainer/RetryBtn" to="." method="_on_retry_pressed"]
